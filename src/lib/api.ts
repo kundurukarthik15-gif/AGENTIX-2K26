@@ -304,7 +304,7 @@ export const api = {
     }),
   releaseStudentSession: (studentId: string) =>
     request<{ ok: boolean }>(`/api/admin/students/${studentId}/release-session`, {
-      method: 'PUT',
+      method: 'POST',
     }),
   authorizeStudentRetake: (studentId: string, quizId: string, reason?: string) =>
     request<{ authorization: { id: string } }>(
@@ -358,15 +358,14 @@ export const api = {
     }),
   releaseAttemptSession: (attemptId: string) =>
     request<{ ok: boolean }>(`/api/admin/attempts/${attemptId}/release-session`, {
-      method: 'PUT',
+      method: 'POST',
     }),
   deleteAttempt: (attemptId: string) =>
     request<{ ok: boolean }>(`/api/admin/attempts/${attemptId}`, { method: 'DELETE' }),
 
   getAdminLeaderboard: (quizId: string, limit?: number) =>
     request<AdminLeaderboardResponse>(
-      `/api/admin/quizzes/${quizId}/leaderboard${limit !== undefined ? `?limit=${limit}` : ''}`,
-      { method: 'PUT' }
+      `/api/admin/quizzes/${quizId}/leaderboard${limit !== undefined ? `?limit=${limit}` : ''}`
     ),
 
   changeAdminPassword: (currentPassword: string, newPassword: string) =>

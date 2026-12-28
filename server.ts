@@ -3807,7 +3807,7 @@ async function bootstrapServer() {
     const participant: StoredParticipant = {
       id: makeId('stu'),
       specialId,
-      name: '',
+      name: cleanString(req.body?.name, 120),
       registrationNumber: '',
       receiptNumber,
       branch: '',
@@ -3860,6 +3860,9 @@ async function bootstrapServer() {
       }
       student.specialId = nextId;
     }
+    if (req.body?.name !== undefined) {
+      student.name = cleanString(req.body.name, 120);
+    }
     if (req.body?.receiptNumber !== undefined) {
       student.receiptNumber = cleanString(req.body.receiptNumber, 60).toUpperCase();
     }
@@ -3885,7 +3888,7 @@ async function bootstrapServer() {
     res.json({ student: await serializeParticipant(student, true) });
   });
 
-  app.put('/api/admin/students/:studentId/release-session', requireAdmin, async (req, res) => {
+  app.post('/api/admin/students/:studentId/release-session', requireAdmin, async (req, res) => {
     const student = await database.getParticipantById(req.params.studentId);
     if (!student) {
       res.status(404).json({ error: 'Participant not found.' });
@@ -4105,7 +4108,7 @@ async function bootstrapServer() {
     res.json({ ok: true });
   });
 
-  app.put('/api/admin/quizzes/:quizId/leaderboard', requireAdmin, async (req, res) => {
+  app.get('/api/admin/quizzes/:quizId/leaderboard', requireAdmin, async (req, res) => {
     const quiz = await database.getQuizById(req.params.quizId);
     if (!quiz) {
       res.status(404).json({ error: 'Quiz not found.' });
