@@ -1,13 +1,14 @@
-# Free-tier Render Blueprint for ProctorDesk.
-# Free instances use ephemeral storage; database and custom question-bank data can be lost on spin-down,
-# restart, or redeploy. Use this only for demos/testing, not production exams.
+# Render Blueprint for ProctorDesk (AGENTIX-2K26) backed by Supabase PostgreSQL.
+# Serves both the built React frontend (dist/) and the Express API (/api/*) from one URL.
+# Note: Free instances sleep after inactivity and use ephemeral local disk, so keep
+# DB_DRIVER=supabase (persistent data in Supabase) and BACKUP_ENABLED=false.
 
 services:
   - type: web
-    name: proctordesk
+    name: agentix-2k26
     env: node
     plan: free
-    region: oregon  # Change to your preferred region
+    region: singapore  # Change to match your Supabase project region
     buildCommand: "npm ci --include=dev && npm run build"
     startCommand: "npm start"
     healthCheckPath: /api/ready
@@ -21,9 +22,11 @@ services:
       - key: TRUST_PROXY
         value: 1
       - key: DB_DRIVER
-        value: sqlite
-      - key: DB_PATH
-        value: /tmp/proctordesk/agentix.sqlite
+        value: supabase
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
       - key: QUESTION_BANKS_DIR
         value: /tmp/proctordesk/question-banks
       - key: SEED_BUNDLED_BANKS
@@ -45,10 +48,8 @@ services:
       - key: LOG_LEVEL
         value: info
       - key: ADMIN_PASSCODE
-        generateValue: true
-        # IMPORTANT: After first deploy, copy the generated value and set it
-        # as a fixed environment variable in the Render dashboard so it does
-        # not rotate on every redeploy. Must be >= 10 characters.
+        sync: false
+        # Must be >= 10 characters and not a weak/placeholder value.
       - key: ADMIN_LOGIN_ID
         value: ADMIN
     # Render routes external traffic to PORT automatically.
