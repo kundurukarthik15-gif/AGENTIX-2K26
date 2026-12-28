@@ -1,0 +1,112 @@
+# topic: Data Engineering, SQL, Cloud & MLOps
+# prefix: de
+B|SQL stands for:|Structured Query Language|Simple Query Logic|Sequential Question Language|Standard Quick List
+B|Which SQL command retrieves data from a table?|SELECT|INSERT|DELETE|CREATE
+B|Which SQL command adds new rows to a table?|INSERT|SELECT|DROP|GRANT
+B|Which SQL command changes existing rows?|UPDATE|SELECT|CREATE|DROP
+B|Which SQL command removes rows from a table?|DELETE|REMOVE|CLEAR|ERASE
+B|Which SQL clause filters rows?|WHERE|ORDER BY|GROUP BY|LIMIT
+B|Which SQL clause sorts the result set?|ORDER BY|GROUP BY|WHERE|HAVING
+B|A primary key:|uniquely identifies each row in a table|allows duplicate rows with the same key value|stores the images referenced by the table|encrypts the table so only admins can read it
+B|A foreign key:|links a column to the primary key of another table|encrypts a column so ordinary users cannot read it|sorts the table by the values in that column|counts the rows that share the same column value
+B|Which of these is a relational database?|PostgreSQL|Cassandra|ElasticSearch|Neo4j Graph
+B|MongoDB is best described as a:|NoSQL document database|relational database|spreadsheet program|graph database
+B|A JOIN in SQL combines:|rows from two or more tables based on related columns|separate files on disk into a single archive|several databases into one physical server|several queries into one long script
+B|COUNT(*) in SQL returns:|the number of rows|the sum of a column|the average of a column|the maximum of a column
+B|Which SQL function returns the average of a numeric column?|AVG|MID|AVERAGE|MEANVAL
+B|GROUP BY is used to:|group rows with the same values so aggregates can be computed|sort the rows into ascending or descending order|delete the rows that share the same values|join two tables on a shared key column
+B|CSV stands for:|Comma-Separated Values|Computer System Variables|Column Sorted View|Coded Sequence Vector
+B|JSON stands for:|JavaScript Object Notation|Java Standard Object Network|Joined Sequential Object Names|JavaScript Ordered Numbers
+B|An API is:|an interface that lets software systems communicate|a specialised type of database for storing tables|a computer chip that accelerates networking|a monitor used for displaying dashboards
+B|REST APIs normally communicate over:|HTTP|only FTP|only SMTP|only SSH
+B|Which HTTP method is normally used to retrieve data?|GET|POST|DELETE|PATCH
+B|Git is:|a version control system|a database engine for logs|a text editor for source files|a cloud hosting provider
+B|GitHub is:|a platform for hosting Git repositories|a programming language for web applications|an operating system for developer servers|a web browser for viewing source code
+B|Which Git command saves staged changes to the local repository?|git commit|git clone|git fork|git init
+B|Cloud computing provides:|on-demand computing resources over the internet|only local desktop software with no network use|only printing services shared across offices|only offline storage kept in a company basement
+B|AWS, Azure and Google Cloud are examples of:|cloud computing platforms|relational databases|AI models|programming languages
+B|Docker is mainly used to:|package applications into containers|train deep neural networks on large datasets|write SQL queries against a database|draw charts and dashboards from data
+B|A data warehouse is:|a central store of structured data optimised for analysis|a handheld device used by warehouse staff for scanning|a camera that records activity in a warehouse|a game engine for building 3D simulations
+B|ETL stands for:|Extract, Transform, Load|Evaluate, Test, Launch|Encode, Transmit, Log|Edit, Train, Learn
+B|Data cleaning involves:|fixing errors, duplicates and missing values|collecting new readings from physical sensors|only building machine learning models|only deploying finished models to users
+B|A data pipeline:|automates the flow of data from sources to destinations|stores the weights of trained models in a registry|trains neural networks on a cluster of GPUs|prints reports for managers every morning
+B|Hadoop is:|an open-source framework for distributed storage and processing of big data|a programming language designed for statistical analysis and plotting|a charting and dashboard tool for business analysts|a specialised type of GPU for training neural networks
+B|Apache Spark is mainly used for:|fast large-scale distributed data processing|drawing diagrams of system architecture|designing web pages and user interfaces|compiling source code into executables
+B|Which tool is widely used for business-intelligence dashboards?|Tableau|Git|Docker|Nginx
+I|The difference between WHERE and HAVING is that:|WHERE filters rows before grouping and HAVING filters groups after aggregation|HAVING filters rows before grouping and WHERE filters groups|they are identical and can always be swapped|WHERE only works on text columns while HAVING works on numbers
+I|An INNER JOIN returns:|only the rows that match in both tables|all rows of the left table, matched or not|all rows of both tables, matched or not|no rows unless the tables are identical
+I|A LEFT JOIN returns:|all rows from the left table plus matches from the right (NULL if none)|only the rows that have a match in both tables|all rows of the right table plus matches from the left|no rows unless the two tables are identical
+I|SELECT DISTINCT:|removes duplicate rows from the result|sorts the result by every column|counts the number of rows returned|deletes the rows from the table
+I|In SQL, NULL represents:|a missing or unknown value|the numeric value zero|an empty string of length zero|the boolean value false
+I|In SQL, the expression column = NULL evaluates to:|unknown (use IS NULL instead)|true when the column is empty|false for every row in the table|a syntax error raised by the database
+I|A database index:|speeds up reads on the indexed columns at the cost of slower writes|slows down every read while making all writes faster|deletes old data to keep the table small|encrypts the table so that it cannot be read
+I|ACID stands for:|Atomicity, Consistency, Isolation, Durability|Accuracy, Control, Integrity and Durability|Availability, Consistency, Isolation, Distribution|Atomicity, Clustering, Indexing, Durability
+I|Database normalisation aims to:|reduce redundancy by organising data into related tables|add redundancy so that queries become faster|encrypt the data so that it stays confidential|compress the data to reduce the storage used
+I|A view in SQL is:|a stored query presented as a virtual table|a full physical copy of a table stored on disk|an index that speeds up selected columns|a backup file taken of the whole database
+I|What does LIMIT 10 do in a query?|returns at most 10 rows|deletes 10 rows|repeats the query 10 times|sorts the first 10 columns
+I|Which SQL window function numbers rows within a partition?|ROW_NUMBER()|SUBSTRING()|COALESCE()|CONCAT_WS()
+I|A subquery is:|a query nested inside another query|a backup copy of a finished query|a special kind of database view|a type of index on a key column
+I|UNION differs from UNION ALL because UNION:|removes duplicate rows|keeps duplicate rows|sorts by column name|joins on keys
+I|OLTP differs from OLAP in that OLTP:|handles many small transactions while OLAP supports analytical queries on large data|supports large analytical scans while OLAP handles small transactions|is always slower|is only for images
+I|A star schema consists of:|a central fact table linked to dimension tables|a single flat table holding every column|a graph of files linked by hyperlinks|a tree of folders on a file server
+I|A data lake:|stores raw data in many formats at large scale|stores only structured data in tables|stores only CSV files from one source|stores only image and video files
+I|Apache Kafka is mainly used for:|streaming data pipelines and event streaming|designing and publishing responsive web pages|editing and retouching digital images|drawing charts for management reports
+I|Batch processing differs from stream processing in that batch:|processes data in large groups at intervals|processes each event one at a time as it arrives|never writes any data to disk|requires no schedule or trigger at all
+I|Apache Parquet is:|a columnar file storage format|a row-oriented text file format|a relational database engine|an API specification standard
+I|Columnar storage suits analytics because:|queries read only the needed columns and the data compresses well|writes are always faster than in row stores|it stores images natively in each column|it removes the need for any schema at all
+I|Apache Airflow is used to:|orchestrate and schedule workflows|train deep neural networks only|draw dashboards for managers|manage operating system updates
+I|A DAG in Airflow stands for:|a directed acyclic graph of tasks|a database access gate for tasks|a data analysis guide for teams|a deep attention graph of tokens
+I|Data drift means:|the statistical distribution of input data changes over time|a hardware fault occurs in the storage layer|an SQL query fails because of a bad join|a file becomes corrupted while it is being copied
+I|Concept drift means:|the relationship between inputs and the target changes over time|the storage format of the data files changes|the version of the API used by clients changes|a column in the schema is renamed by an engineer
+I|MLOps aims to:|reliably deploy and maintain machine learning models in production|design and manufacture computer chips for training workloads|draw charts and dashboards for business users|write SQL queries against large tables only
+I|A feature store is:|a central place to manage and serve ML features|a warehouse that holds only raw image datasets|a database that holds trained model weights|a version-control tool for source code
+I|A model registry:|stores and versions trained models together with metadata|stores only the datasets used for training|labels data so that models can learn from it|schedules CPU jobs on the training cluster
+I|CI/CD stands for:|Continuous Integration and Continuous Delivery (or Deployment)|Code Inspection and Code Deployment procedures for releases|Cloud Interface and Cloud Data services|Central Index and Central Database layers
+I|Which tool is widely used to track machine learning experiments?|MLflow|Nginx|Redis|Kafka
+I|A Docker image compared with a container is:|a read-only template, while the container is a running instance|the same thing|a running instance, while the container is a template|a text file only
+I|Kubernetes is used to:|orchestrate containerised applications at scale|write application code in several languages|store relational data in replicated tables|design user interfaces for web applications
+I|HTTP status code 404 means:|resource not found|request succeeded|internal server error|access denied
+I|HTTP status code 200 means:|OK (success)|not found|server error|redirect
+I|HTTP status code 500 means:|internal server error|request completed successfully|resource was not found|new resource was created
+I|A Git branch is:|an independent line of development|a short message attached to a commit|a remote server that hosts a repository|a file type used for storing patches
+I|The git clone command:|copies a remote repository to your machine|deletes a repository from the remote server|merges two branches into a single history|commits the staged changes to the history
+I|A pull request is:|a request to merge changes from one branch into another for review|a full download of the repository to your computer|a deletion of a branch after it has been merged|a build log produced by the continuous integration server
+H|The logical evaluation order of an SQL query is:|FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY|SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY|ORDER BY, SELECT, FROM, WHERE|WHERE, FROM, SELECT, GROUP BY
+H|A correlated subquery:|references columns of the outer query and is evaluated per outer row|runs once, completely independently of the outer query|never references any column of the outer query|is just another name for a UNION of two queries
+H|Unlike GROUP BY, a window function:|keeps individual rows while computing aggregates over a window|collapses the rows into one result row per group|removes all duplicate rows from the result|deletes rows that fall outside the window frame
+H|RANK() differs from DENSE_RANK() because RANK():|leaves gaps in the numbering after ties|never produces ties in the ranking|never leaves gaps in the numbering after ties|only works on string columns, not numbers
+H|Which isolation level is the weakest that still prevents dirty reads?|READ COMMITTED|READ UNCOMMITTED|NONE|AUTOCOMMIT OFF
+H|The CAP theorem says a distributed data store cannot at the same time fully guarantee:|consistency, availability and partition tolerance|speed, cost and quality all at once|atomicity, consistency and isolation together|latency, throughput and storage size at once
+H|B-tree indexes are well suited to:|both equality lookups and range queries|only full-text search over long documents|only image similarity search on embeddings|nothing in particular, it is a general format
+H|A hash index is good for:|equality lookups but not range queries|range queries but not equality lookups|sorting results in ascending order|prefix matching on text columns
+H|A database deadlock occurs when:|two transactions each hold a lock the other needs|the CPU stays idle while waiting for the disk|the disk is full and no further writes can occur|a query returns no data because filters are too strict
+H|Eventual consistency means that:|replicas converge to the same value if no new updates arrive|replicas are always identical at every instant|replicas never agree even after updates stop|only one replica exists so no conflicts can occur
+H|Sharding a database means:|partitioning data horizontally across several databases|splitting the columns into new tables only|copying all the data to a backup server|encrypting each row with its own key
+H|Replication in databases is mainly used for:|availability and read scaling by copying data across nodes|splitting data across nodes to hold more rows|compressing data to reduce the storage used|encrypting data so only authorised users can read it
+H|An idempotent operation is one that:|has the same effect whether performed once or many times|changes its result each time it is called|always fails when it is retried after an error|returns a random value on every call
+H|The HTTP method PUT is defined to be:|idempotent|non-idempotent|read-only|bodyless
+H|A Type 2 slowly changing dimension:|keeps history by adding a new row with validity dates|overwrites the old value with the new one|deletes the old row and keeps only the new|ignores changes in the source system entirely
+H|Lazy evaluation in Spark means that:|transformations run only when an action is called|everything runs immediately as each line is typed|nothing ever runs unless the user restarts the job|the execution order is chosen at random
+H|Compared with RDDs, Spark DataFrames:|carry a schema and benefit from the Catalyst optimiser|are always slower because they add overhead|have no schema and hold only untyped Java objects|cannot be distributed across the nodes of a cluster
+H|Data skew in Spark refers to:|uneven partition sizes that cause slow straggler tasks|small data volumes that fit in one partition|hardware failures on one worker node|network encryption slowing down the shuffle
+H|Kafka partitions provide:|parallelism, with ordering guaranteed within a partition|ordering across the entire topic, over all partitions|no ordering guarantee of any kind at all|only encryption of messages while in transit
+H|Under at-least-once delivery, after a failure a consumer may:|receive the same message more than once|never receive duplicates|lose messages silently|receive messages in random order
+H|Training-serving skew refers to:|differences between data or transformations at training time and at serving time|the size of the dataset used for training the model|differences between the hardware used for training and serving|label noise caused by mistakes of human annotators
+H|A canary deployment:|releases a new version to a small share of traffic first|releases to everyone at the same moment|releases to nobody until all tests are complete|deletes the old version before the new one starts
+V|In SQL, COUNT(column) differs from COUNT(*) because COUNT(column):|ignores NULL values in that column|counts only the NULL values in it|always returns zero for any table|raises an error on nullable columns
+V|In SQL, x NOT IN (subquery) returns no rows if the subquery result contains a:|NULL|duplicate|zero|negative number
+V|GROUP BY ROLLUP(a, b) produces:|hierarchical subtotals and a grand total|only the totals for the first column a|only the totals for the second column b|no totals at all, just the detail rows
+V|A "phantom read" is when:|new rows matching a query appear when it is re-run inside the same transaction|uncommitted data written by another transaction is read|an update made by one transaction is overwritten and lost|the same row is read twice within one transaction
+V|MVCC in PostgreSQL lets:|readers avoid blocking writers by keeping multiple row versions|every query locks the full table until it finishes|only one version of each row ever exists at a time|writers must always wait for all readers to finish
+V|Write-ahead logging (WAL) ensures durability by:|logging changes before applying them to the data files|logging changes only after they have been applied to the data files|never logging anything and relying on backups instead|logging only the read queries and not the writes
+V|A database query optimiser uses table statistics to:|estimate cardinalities and choose an execution plan|store the table data in sorted order on the disk pages|encrypt the data before it is written to disk|cache the results of every earlier query forever
+V|A covering index:|contains all columns a query needs, avoiding table lookups|covers only the primary key column of the table|is an index stored in encrypted form on disk|indexes every column of every table in the database
+V|A Bloom filter is a probabilistic structure that can give:|false positives but no false negatives|false negatives but no false positives|only exact answers|neither error type
+V|Consistent hashing is valued because when nodes join or leave it:|remaps only a small fraction of keys|remaps every key in the system|sorts the keys alphabetically first|removes the need for any replication
+V|The Raft protocol is a:|consensus algorithm using leader election and log replication|a sorting algorithm for large distributed files|a compression format for columnar data files|an encryption scheme for data stored on disk
+V|The Lambda architecture combines:|a batch layer and a speed (stream) layer|only a batch layer for history|only a stream layer for live data|two databases of exactly the same type
+V|Delta Lake and Apache Iceberg add which feature to data lakes?|ACID transactions|GPU acceleration|image recognition|encryption only
+V|Great Expectations is a tool for:|testing and documenting data quality|training neural networks on tabular data|drawing dashboards for business users|scheduling containers on a cluster
+V|A cross join of tables with m and n rows (no join condition) returns how many rows?|m times n|m plus n|the larger of m and n|the smaller of m and n
+V|Amdahl's law says that the speed-up from parallelism is limited by:|the serial fraction of the work|the clock speed of the processor only|the amount of memory on the machine only|nothing, since speed-up is unlimited
+V|The three phases of classic MapReduce are:|map, shuffle and reduce|read, write and delete|train, test and deploy|encode, decode and compress

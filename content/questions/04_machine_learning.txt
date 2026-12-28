@@ -1,0 +1,152 @@
+# topic: Classical Machine Learning
+# prefix: ml
+B|Which algorithm groups data into k clusters?|k-means|Linear regression|Naive Bayes|Apriori
+B|Linear regression is used to predict:|a continuous numeric value|a categorical class label|a cluster membership number|a fixed set of if-then rules
+B|Logistic regression is mainly used for:|classification|clustering|dimensionality reduction|image generation
+B|A decision tree makes predictions by:|asking a series of questions that split the data|multiplying large matrices of learned weights|averaging all the training labels together|moving cluster centres until they stop shifting
+B|A random forest is an ensemble made of many:|decision trees|k-means models|linear regressions|neural networks
+B|The k-Nearest Neighbors algorithm classifies a point using:|the labels of its closest neighbours|a fitted straight line through the data|a pre-built tree of learned questions|a margin maximised between two classes
+B|What does SVM stand for in machine learning?|Support Vector Machine|Sequential Vector Model|Statistical Variance Method|Standard Vector Matrix
+B|Naive Bayes assumes that features are:|conditionally independent given the class|perfectly correlated with one another|identical across all of the classes|restricted to continuous numeric values
+B|Principal Component Analysis (PCA) is mainly used for:|dimensionality reduction|generating new text passages|labelling unlabelled examples|scraping content from web pages
+B|A confusion matrix summarises:|the correct and incorrect predictions of a classifier|the memory and processing time used by a trained model|the schema and tables of a relational database|the latency and packet loss seen on a network link
+B|In binary classification, a true positive is:|a positive case correctly predicted as positive|a negative case predicted as positive|a positive case predicted as negative|a negative case predicted as negative
+B|A false positive is:|a negative case wrongly predicted as positive|a positive case wrongly predicted as negative|a positive case correctly predicted|a negative case correctly predicted
+B|Accuracy is calculated as:|correct predictions divided by total predictions|true positives divided by predicted positives|true positives divided by actual positives|false positives divided by actual negatives
+B|Precision is calculated as:|TP divided by (TP + FP)|TP divided by (TP + FN)|TN divided by (TN + FP)|(TP + TN) divided by all cases
+B|Recall (sensitivity) is calculated as:|TP divided by (TP + FN)|TP divided by (TP + FP)|TN divided by (TN + FP)|FP divided by (FP + TN)
+B|The F1 score is the:|harmonic mean of precision and recall|arithmetic mean of accuracy and loss|product of precision and recall|difference between precision and recall
+B|A commonly used train/test split ratio is:|80% / 20%|99% / 1%|10% / 90%|100% / 0%
+B|Cross-validation is mainly used to:|estimate how well a model generalises|speed up the training of the model|enlarge the dataset with new examples|remove uninformative features automatically
+B|In k-fold cross-validation the data is split into k parts and:|each part serves once as the test fold while the rest train|all of the parts are used only for training the model|only the first part is used for testing the model|each part is trained separately without any testing
+B|Which of these is a hyperparameter?|the value of k in k-nearest neighbours|the learned weights of linear regression|the predictions of a model|the training labels
+B|Feature scaling is useful because:|features with large ranges can dominate distance-based algorithms|it creates extra rows so a small dataset becomes larger|it removes the labels so the model cannot overfit them|it enlarges the model so that it can learn more patterns
+B|One-hot encoding converts:|categorical values into binary columns|numeric values into text strings|images into arrays of pixel values|dates into integer timestamps only
+B|Missing values in a dataset can be handled by:|imputation|gradient clipping|pooling|dropout
+B|Min-max scaling rescales features to:|a fixed range, usually 0 to 1|mean zero and variance one|whole numbers only|negative values only
+B|Standardisation (z-score scaling) rescales features to:|mean 0 and standard deviation 1|the fixed range from 0 to 1|median 1 and range equal to 2|a total sum equal to exactly 1
+B|Which of these algorithms is unsupervised?|k-means|Logistic regression|Decision tree classifier|SVM classifier
+B|In k-means, the letter k stands for:|the number of clusters|the number of features|the learning rate|the depth of a tree
+B|Which of these is a regression metric?|Mean squared error|Classification accuracy|Precision of positives|Recall of the positive class
+B|MSE stands for:|Mean Squared Error|Maximum Signal Estimate|Mean Standard Evaluation|Median Square Error
+B|R-squared indicates:|the share of variance in the target explained by the model|the total number of training rows that were used to fit the model|the learning rate chosen for the optimiser during training|the number of features that survived feature selection
+B|A model with high bias typically:|underfits the data|overfits the data|fits perfectly|has unlimited variance
+B|A model with high variance typically:|overfits the training data|underfits the training data|has no trainable parameters|cannot be trained at all
+B|Regularisation is used to:|reduce overfitting|raise the training loss to infinity|add more rows|remove the labels
+B|Ensemble methods work by:|combining several models to improve predictions|using one single large model for every prediction|deleting noisy rows before the model is trained|labelling the unlabelled rows by hand beforehand
+B|"Bagging" is short for:|bootstrap aggregating|batch aggregated gradient|binary aggregation|balanced aggregation
+B|Gradient boosting builds models:|one after another, each correcting its predecessor's errors|all at the same time, independently of each other|by clustering the data and fitting one model per cluster|by randomly guessing the parameters of every model
+B|XGBoost is a popular implementation of:|gradient boosted trees|k-means clustering|principal component analysis|Naive Bayes
+B|A leaf node of a decision tree contains:|a prediction|a split question|the learning rate|the whole dataset
+B|In decision trees, entropy measures:|the impurity or disorder of a node|the total height of the finished tree|the file size of the saved tree model|the time it takes to train each node
+B|Decision trees use Gini impurity to:|choose how to split nodes|scale the features|reduce the dimensions|measure the speed
+B|Outlier detection is the task of finding:|unusual data points|duplicate files|missing labels|slow queries
+B|A dataset where every example has a known target is called:|labelled data|unlabelled data|encrypted data|compressed data
+B|Which score is commonly used to judge the quality of a clustering?|Silhouette score|Overall accuracy|Mean squared error|Positive recall
+B|A scatter plot of predicted versus actual values is mainly used to evaluate:|regression models|database indexes|text encodings|network protocols
+B|Which scikit-learn class implements k-means clustering?|KMeans|Ridge|PCA|LogisticRegression
+I|The ROC curve plots:|true positive rate against false positive rate|precision against recall at every threshold|training accuracy against loss at each epoch|bias against variance for each model size
+I|An AUC (area under the ROC curve) of 0.5 indicates:|performance no better than random guessing|a perfect classifier|a classifier that is always wrong|perfectly calibrated probabilities
+I|When classes are heavily imbalanced, which metric is more informative than accuracy?|F1 score (precision-recall based)|R-squared (variance explained)|Mean squared error (squared residuals)|Total row count (dataset size)
+I|SMOTE is a technique used to:|create synthetic minority-class examples|drop majority-class examples at random|scale numeric features to unit variance|cluster the data into minority groups
+I|L2 regularisation adds to the loss:|the sum of the squared weights|the sum of the absolute weights|the number of non-zero weights|the largest weight
+I|L1 regularisation (Lasso) can:|shrink some coefficients exactly to zero|never shrink coefficients to zero|double all coefficients|always increase variance
+I|Ridge regression uses which penalty?|L2|L1|L0|L-infinity
+I|Elastic Net regularisation combines:|L1 and L2 penalties|L2 and dropout|L1 and batch normalisation|bagging and boosting
+I|Increasing k in k-nearest neighbours generally:|smooths the decision boundary (more bias, less variance)|makes the boundary more jagged and irregular|has no effect on the shape of the boundary|removes the need for any distance measure
+I|By default, scikit-learn's k-NN uses which distance?|Minkowski with p = 2 (Euclidean)|Manhattan distance with p = 1|Cosine distance between the vectors|Hamming distance between the vectors
+I|A kernel in an SVM allows:|an implicit mapping to a higher-dimensional feature space|faster loading of the training data files from disk|automatic clustering of the data before classification|pruning of the decision trees that form the ensemble
+I|In an RBF-kernel SVM, a larger gamma means:|each training example influences only a small neighbourhood|each training example influences the entire input space|the margin becomes infinitely wide for every class|the decision boundary becomes strictly linear
+I|Support vectors are:|the training points closest to the boundary that define the margin|every training point, because all of them define the margin|the outliers that were removed before fitting the model|the held-out test points used to measure accuracy
+I|The parameter C in a soft-margin SVM:|trades margin width against misclassification penalty|sets the number of kernels used by the classifier|sets the maximum depth of each decision tree|sets the learning rate of the gradient updates
+I|A random forest lowers variance by:|averaging many decorrelated trees trained on bootstrap samples|using one single very deep tree that fits all of the data|pruning every tree down to one single split only|boosting the residuals of the earlier trees repeatedly
+I|At each split, a random forest typically considers:|a random subset of the features|all of the features in the dataset|exactly one randomly chosen feature|only the label column of the data
+I|Out-of-bag samples are:|rows left out of a given tree's bootstrap sample|the final held-out test set of the experiment|the detected outliers that were dropped early|the rows that contain missing feature values
+I|AdaBoost works by:|increasing the weights of misclassified samples for later learners|averaging the predictions of many deep independent trees|clustering the data and training one model per cluster|reducing the number of dimensions before every round
+I|In gradient boosting, each new tree is fitted to:|the residual errors (negative gradient) of the current ensemble|the original labels, refitted from scratch for each tree|random noise added to the targets in every round|the raw features only, without using any targets
+I|Which model is most prone to overfitting when left unpruned?|a deep decision tree|linear regression with two features|k-NN with k equal to n|a constant predictor
+I|Pruning a decision tree is done mainly to:|reduce overfitting|increase its depth|add new features|scale the data
+I|Information gain is:|the reduction in entropy produced by a split|the increase in Gini impurity after a split|the depth reached by the tree after the split|the number of leaves created by the split
+I|What is the Gini impurity of a node with 50% class A and 50% class B?|0.5|0|1|0.25
+I|PCA finds new axes that:|capture the maximum variance|minimise the total variance|maximise the class labels|equalise the class sizes
+I|The principal components of PCA are:|orthogonal to each other|parallel to each other|identical|random
+I|Before applying PCA the features should usually be:|centred (and often scaled)|one-hot encoded as binary columns|shuffled into a random row order|dropped whenever any value is missing
+I|t-SNE is mainly used to:|visualise high-dimensional data in 2D or 3D|train supervised classifiers on labelled text|scale numeric features to the unit interval|forecast monthly sales for retail stores
+I|The elbow method is used to help choose:|the number of clusters k|the learning rate eta|the maximum tree depth|the kernel type used
+I|K-means tends to struggle with:|non-spherical clusters of very different sizes|compact spherical clusters of similar sizes|purely numeric data with no missing values|choosing a small number of clusters k
+I|DBSCAN forms clusters based on:|point density, and it can mark noise points|centroid positions, and it cannot mark noise|linear boundaries between the class labels|class labels supplied by a domain expert
+I|Hierarchical clustering produces a:|dendrogram|confusion matrix|ROC curve|loss surface
+I|A Gaussian Mixture Model assigns points to clusters:|with soft, probabilistic membership|with hard, all-or-nothing membership|using only the known class labels|using layers of a neural network
+I|The EM algorithm alternates between:|an expectation step and a maximisation step|an encoding step and a merging step|an embedding step and a masking step|an evaluation step and a mutation step
+I|Which tool detects multicollinearity among features?|Variance Inflation Factor|Area Under the Curve (AUC)|Silhouette score of the clusters|Dropout rate of the network
+I|Which feature selection method repeatedly removes the least important features?|Recursive Feature Elimination|k-means feature clustering|t-SNE feature embedding|Bagging with bootstrap samples
+I|Stratified sampling in a train-test split ensures that:|class proportions are preserved in each split|all of the data goes to the training set|shuffling is disabled so the order is kept|the number of features is equal in each split
+I|Time-series data should be split:|chronologically, so test data comes after training data|randomly, so every row has the same chance of being tested|alphabetically by the name of the first column|by class label, so each class is held out in turn
+I|A scikit-learn Pipeline is useful because it:|chains preprocessing and model steps and helps avoid leakage|speeds up the GPU by compiling each model step ahead of time|labels the data automatically before training starts|exports the finished model files directly to CSV format
+I|Grid search tries:|every combination in a specified hyperparameter grid|only random combinations drawn from the grid|only the one best guess made by the engineer|no combinations, since it uses gradient descent
+I|Random search is often preferred over grid search when:|there are many hyperparameters and only a few matter|there is only one hyperparameter to tune|the dataset is tiny and fits in memory|all of the models being compared are linear
+I|Bayesian optimisation tunes hyperparameters by:|using a surrogate model to pick promising settings|enumerating every possible setting in turn|running k-means over the hyperparameters|running gradient descent on the training data
+I|The bias of an estimator is:|the gap between its expected value and the true value|the variance of its estimates over repeated samples|the standard error of its estimated value|the size of the sample used to compute it
+I|Which pattern indicates overfitting?|training error far lower than validation error|both errors high|both errors equal|validation error far lower than training error
+I|A learning curve where training and validation error both stay high suggests:|high bias (underfitting)|high variance (overfitting)|a perfect fit to the data|data leakage from the test set
+I|Calibration of a classifier is about whether:|predicted probabilities match observed frequencies|training finishes quickly on large datasets|the saved model is small enough to deploy|the number of input features stays small
+I|Log loss penalises most heavily:|confident wrong predictions|all errors equally, regardless of confidence|only the correct predictions of the model|only mistakes in the ranking of the classes
+I|Mean Absolute Error is less sensitive to outliers than:|Mean Squared Error|the median error|the error count|Hamming distance
+I|RMSE is:|the square root of MSE|the square of MSE|the mean of absolute values|the median of squared values
+I|Naive Bayes is called "naive" because it:|assumes features are conditionally independent|uses very little data to train its parameters|ignores the prior class probabilities entirely|is never trained on any labelled examples
+I|Laplace smoothing in Naive Bayes is used to:|avoid zero probabilities for unseen feature values|speed up training when the dataset is very large|reduce the number of features automatically|scale all the numeric values into one range
+I|Linear regression assumes the relationship is linear in the:|parameters|data rows|file format|learning rate
+I|Multicollinearity in linear regression leads to:|unstable and hard-to-interpret coefficient estimates|much faster training of the regression model|lower variance of the coefficient estimates|perfect predictions on all unseen data
+I|Logistic regression turns a linear score into a probability using:|the sigmoid (logistic) function|the ReLU activation function|a hard step threshold function|a softplus function only
+H|For perfectly linearly separable data, unregularised logistic regression:|has weights that grow without bound|converges to zero weights|has several finite optima|reaches zero loss with small finite weights
+H|The width of the margin in a hard-margin SVM equals:|2 divided by the norm of w|the norm of w divided by 2|twice the squared norm of w|w multiplied by the bias b
+H|The SVM kernel trick works because the dual problem depends on the data only through:|dot products between samples|the class labels of the samples|the norms of the samples alone|the number of samples only
+H|A valid kernel function must (Mercer's condition) be:|symmetric positive semi-definite|antisymmetric in its arguments|negative definite and symmetric|diagonal for every pair of inputs
+H|Brute-force k-NN prediction for one query over n points in d dimensions costs about:|O(n times d)|O(1)|O(log n) always|O(d)
+H|KD-trees speed up k-NN but degrade in high dimensions because of:|the curse of dimensionality|the limited GPU memory available|the label noise in the data|vanishing gradients in deep trees
+H|Boosting mainly works by reducing:|bias (and also some variance)|variance only, with no change to bias|only the noise present in the labels|the size of the dataset it must store
+H|Bagging mainly works by reducing:|variance|bias|irreducible error|data size
+H|Random forests de-correlate their trees mainly by:|using random feature subsets at each split|pruning every tree after it is fully grown|boosting the residuals of earlier trees|using larger leaves with more samples each
+H|XGBoost's objective function includes:|a regularisation penalty on the number of leaves and leaf weights|only the training loss term with no penalty on tree complexity|only the learning rate multiplied by the number of rounds|a margin term borrowed from support vector machines
+H|Impurity-based feature importance in trees is biased toward:|high-cardinality features|low-cardinality features|binary features only|features with missing values
+H|Permutation importance measures:|the drop in performance when a feature's values are shuffled|the variance of a feature across the dataset|the correlation of a feature with the label|the depth at which a feature appears in a tree
+H|SHAP values are grounded in:|Shapley values from cooperative game theory|Fourier transforms of the input features|Bayes' theorem applied to feature priors|eigenvalue decomposition of the covariance matrix
+H|LIME explains an individual prediction by:|fitting a simple surrogate model around that instance|extracting global rules from the whole dataset|pruning the model until only one path remains|training a much larger network on the same data
+H|In PCA, the fraction of variance explained by component k is:|eigenvalue k divided by the sum of all eigenvalues|eigenvalue k multiplied by the number k|one divided by the number of components k|eigenvalue k minus the mean eigenvalue
+H|PCA is equivalent to the singular value decomposition of the:|centred data matrix|label vector|confusion matrix|adjacency list
+H|The k-means objective is to minimise:|the within-cluster sum of squared distances|the between-cluster distance of the centroids|the silhouette score of the final clustering|the entropy of the cluster assignments
+H|K-means is guaranteed to:|converge to a local optimum|converge to the global optimum|find the correct k|ignore initialisation
+H|k-means++ improves initialisation by:|spreading initial centroids with probability proportional to squared distance|picking all initial centroids completely at random from the data|using the known class labels to place each of the initial centroids|starting with a single centroid and never adding more
+H|The silhouette coefficient ranges from:|-1 to 1|0 to 100|0 to infinity|minus infinity to infinity
+H|The Adjusted Rand Index is used to compare:|two clusterings, corrected for chance|two regression models, corrected for noise|two decision trees, corrected for depth|two train-test splits, corrected for size
+H|Which clustering method needs no preset number of clusters and handles arbitrary shapes?|DBSCAN|k-means|a Gaussian mixture with fixed K|k-medoids with fixed k
+H|Mahalanobis distance differs from Euclidean distance because it:|accounts for correlations through the covariance matrix|uses only the absolute differences along each coordinate axis|uses only the angle between the two vectors|uses only the signs of the coordinate differences
+H|For imbalanced data the precision-recall curve is preferred to ROC because:|ROC can look overly optimistic when negatives dominate|PR curves are always faster to compute than ROC curves|ROC curves cannot be computed for any binary classifier|PR curves ignore the positive class when scoring
+H|Cohen's kappa measures:|agreement corrected for chance|variance explained by the model|training loss on the final epoch|distance between two feature vectors
+H|The Matthews correlation coefficient is valued because it:|uses all four confusion-matrix cells and stays balanced on imbalanced data|only true positives and false positives, ignoring all negatives|only precision, ignoring all other cells of the confusion matrix|only recall, ignoring all other cells of the confusion matrix
+H|Which is an example of target leakage?|using a feature that is only known after the outcome occurs|using an older feature that was collected last year|using dropout while training a neural network|using feature scaling before fitting the model
+H|Nested cross-validation is used to:|give an unbiased performance estimate while tuning hyperparameters|speed up training by reusing models that were already fitted|enlarge the dataset by resampling every row twice|prune decision trees after they have been fully grown
+H|Stacking combines models by:|training a meta-learner on the base models' predictions|averaging all of the base models with identical weights|using a simple majority vote among the models only|pruning away the weakest base model at each step
+H|OLS is the best linear unbiased estimator when the errors have:|zero mean, constant variance and no correlation|heavy tails and a changing variance|perfect correlation between neighbouring errors|a non-zero mean that varies by observation
+V|For an orthonormal design matrix the Lasso solution is obtained by:|soft-thresholding the OLS coefficients|hard-thresholding the OLS coefficients|squaring the OLS coefficients|inverting the OLS coefficients
+V|In ridge regression, as lambda tends to infinity the coefficients:|shrink toward zero|grow without bound|equal the OLS values|become integers
+V|The effective degrees of freedom of ridge regression equal:|the trace of the hat matrix X(X'X + lambda I)^-1 X'|the number of features in the training dataset|the rank of the design matrix X and nothing else|the numerical value of the penalty term lambda alone
+V|VC-style generalisation bounds say the gap between training and test error:|grows with model complexity and shrinks with sample size|grows with sample size and shrinks with model complexity|is independent of model complexity and of sample size|is always zero for deep neural networks
+V|In a hard-margin SVM the optimal weight vector is a linear combination of:|the support vectors|all training points equally|only the outliers|the test points
+V|For label y in {-1, +1} and score f, the hinge loss is:|max(0, 1 - y times f)|log(1 + exp(-y times f))|(y - f) squared|absolute value of (y - f)
+V|Which loss is smooth (differentiable everywhere) and used by logistic regression?|the logistic (log) loss|the hinge loss used by SVMs|the 0-1 misclassification loss|the absolute error loss
+V|The 0-1 loss is hard to optimise directly because it is:|non-convex and non-differentiable|too simple|too slow to compute|undefined for binary labels
+V|The maximum number of leaves of a fully grown decision tree trained on n samples is:|n|2 to the power n|n squared|log n
+V|The random forest out-of-bag error approximates:|a leave-one-out style estimate of test error|the error measured on the training set|the Bayes error of the underlying problem|the size of the margin between classes
+V|XGBoost's split-gain formula uses:|first- and second-order gradient statistics|only the labels of the examples in each node|only the names of the features in each node|random numbers drawn independently for each split
+V|LightGBM's GOSS sampling keeps:|instances with large gradients and samples from the rest|a random half of the data at every iteration|the instances with the smallest gradients only|all of the instances without any sampling
+V|Histogram-based gradient boosting is faster mainly because it:|bins continuous features into discrete buckets|re-sorts the data at every single split|runs only on GPUs and never on CPUs|prunes rows from the training data first
+V|In a Gaussian process the predictive uncertainty:|grows as you move away from the training data|stays constant everywhere in the input space|is exactly zero outside the training range|shrinks as you move away from the training data
+V|The kernel (covariance function) of a Gaussian process encodes:|assumptions about similarity and smoothness of the function|the learning rate used to optimise the hyperparameters|the batch size used for each gradient update|the class labels of the training examples
+V|In Bayesian linear regression with a Gaussian prior and Gaussian noise, the MAP estimate equals:|the ridge regression solution|the lasso regression solution|the plain OLS regression solution|the k-nearest-neighbour prediction
+V|A Laplace prior on the weights corresponds to:|L1 regularisation|L2 regularisation|no regularisation|dropout
+V|A Gaussian prior on the weights corresponds to:|L2 regularisation|L1 regularisation|elastic net|no regularisation
+V|The EM algorithm guarantees that each iteration:|does not decrease the data likelihood|decreases the likelihood|makes the likelihood oscillate|ignores the likelihood
+V|Spectral clustering relies on the:|eigenvectors of a graph Laplacian|labels of nearest neighbours|splits of a decision tree|gradients of a boosted model
+V|The Johnson-Lindenstrauss lemma says that:|points can be projected to roughly logarithmically many dimensions while approximately preserving distances|principal component analysis is always the optimal way to reduce dimensions|k-means is guaranteed to converge to the global optimum on any data|distances between points are preserved exactly in every lower dimension
+V|How many free parameters does a full-covariance Gaussian in d dimensions have?|d + d(d+1)/2|d squared + 2d|2d + d(d-1)|d(d+1) + d

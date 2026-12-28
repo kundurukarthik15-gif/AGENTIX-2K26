@@ -1,0 +1,13 @@
+node_modules
+dist
+data
+.git
+.github
+.aistudio
+.env
+.env.*
+!.env.example
+tests
+*.log
+Dockerfile
+docker-compose.yml

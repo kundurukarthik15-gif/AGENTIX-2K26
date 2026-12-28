@@ -1,0 +1,92 @@
+# topic: Computer Vision & Reinforcement Learning
+# prefix: cv
+B|A pixel is:|the smallest unit of a digital image|a small lens element inside a digital camera|a file format used for storing digital images|a colour filter placed over a camera sensor
+B|RGB stands for:|Red, Green, Blue|Red, Grey, Black|Rapid Graphics Buffer|Raster Grid Base
+B|A greyscale image has how many colour channels?|1|3|4|2
+B|A standard colour RGB image has how many channels?|3|1|2|8
+B|Image classification assigns:|a label to an entire image|boxes to every object|a label to every pixel|a caption to each region
+B|Object detection finds:|objects together with their locations as bounding boxes|only a single label for the whole image|colour histograms of every region in the image|edges and corners found in the image only
+B|Image segmentation divides an image into:|regions or pixel-level classes|separate files for each colour channel|audio tracks for each visible object|blocks of text found in the image
+B|OpenCV is:|a widely used computer vision library|a relational database for storing images|a general-purpose programming language|a framework for processing text
+B|Face recognition is the task of identifying:|whose face appears in an image|which camera took the image|the file format of the image|the size of the image
+B|Edge detection finds:|boundaries where brightness changes sharply|the average colour of the whole image|the overall pixel dimensions of the image|smooth regions that contain no noise
+B|Which of these is a classic edge detection algorithm?|Canny|PageRank|Apriori|Dijkstra
+B|Image resolution refers to:|the number of pixels in the image|the file format used to store the image|only the colour depth of each pixel|the brand and model of the camera
+B|Which image format typically uses lossy compression?|JPEG|PNG|BMP|TIFF
+B|In reinforcement learning, the feedback signal given to the agent is called:|the reward|the label|the feature|the cluster
+B|In reinforcement learning, the learner that makes decisions is the:|agent|environment|reward|dataset
+B|In reinforcement learning, everything the agent interacts with is the:|environment|policy|value function|action
+B|A policy in reinforcement learning:|maps states to actions|stores all past rewards|labels the data|is the training dataset
+B|In reinforcement learning, a "state" describes:|the current situation of the environment|the final reward received at the end only|the learning rate used by the algorithm|the number of episodes played so far
+B|A reinforcement learning "episode" is:|one run from a start state to a terminal state|a single weight update of the network|one hidden layer of the policy network|one complete dataset of labelled examples
+B|Which famous system used reinforcement learning to beat a Go world champion?|AlphaGo|Deep Blue|Watson|Siri
+B|Which application commonly uses reinforcement learning?|game-playing agents|spell checking|file compression|image resizing
+B|OCR, which reads printed text from images, is an application of:|computer vision|reinforcement learning|speech synthesis|database design
+B|Medical imaging AI is commonly used to:|help detect diseases such as tumours in scans|write prescriptions for patients automatically|schedule the shifts of hospital staff|repair broken medical devices on the ward
+B|A bounding box is:|a rectangle drawn around an object in an image|a type of loss function used in detection|an optimiser that updates the box weights|a folder that contains the image files
+B|Data augmentation for images means:|creating modified copies such as flips and rotations|deleting some of the images to save space|renaming the image files in alphabetical order|compressing the images to make them smaller
+B|A convolution filter that responds to edges is an example of:|feature extraction|clustering|file compression|labelling
+B|Unlocking a phone with your face relies on:|computer vision|text-to-speech|spreadsheets|compilers
+I|Intersection over Union (IoU) measures:|the overlap between a predicted box and the ground-truth box|the average brightness of all of the pixels in the image|the current value of the training loss of the detector model|the colour balance between the channels of the image
+I|The IoU of two identical bounding boxes is:|1|0|0.5|2
+I|Non-maximum suppression in object detection:|removes overlapping duplicate detections and keeps the best one|adds many more candidate boxes around every detected object|resizes the whole image to match the network input size|changes the display colours of all of the bounding boxes
+I|In object detection, mAP stands for:|mean average precision|maximum accuracy percentage|mean activation pooling|multi-attention probability
+I|Faster R-CNN is:|a two-stage detector that uses region proposals|a one-stage detector that predicts boxes directly|a segmentation-only model with no boxes|a plain image classifier with no localisation
+I|YOLO is:|a one-stage detector predicting boxes and classes in a single pass|a two-stage detector that relies on region proposals|a text model that generates image captions|a clustering method for grouping image regions
+I|Mask R-CNN extends Faster R-CNN by adding:|instance segmentation masks|audio output for each object|recurrent layers across image rows|a text generation head
+I|Compared with semantic segmentation, instance segmentation also:|separates individual objects of the same class|ignores the object boundaries completely|labels only whole images, not regions|works only on video, never on still images
+I|Histogram equalisation is used to improve:|image contrast|image resolution|file size|colour depth
+I|A Gaussian blur is used to:|smooth an image and reduce noise|sharpen the edges in an image|detect objects inside an image|classify images into categories
+I|Bilinear interpolation when resizing an image:|uses a weighted average of nearby pixels|copies only the nearest pixel value|deletes pixels to shrink the image|fills the new pixels with random values
+I|A Vision Transformer (ViT) first splits an image into:|fixed-size patches|individual pixels|colour channels only|video frames
+I|ResNet-50 is called that because it has:|50 weight layers|5 convolution layers|50 million parameters|50 output classes
+I|Optical flow estimates:|the motion of pixels between consecutive frames|the colour of the objects in each frame|the depth of every point in the scene|the amount of noise present in an image
+I|Stereo vision estimates depth by using:|two cameras with different viewpoints|a single camera taking one photo only|a gyroscope attached to the camera|a microphone array placed near the scene
+I|LiDAR measures distance using:|laser pulses|radio broadcasts|sound waves|magnetic fields
+I|SLAM stands for:|Simultaneous Localisation and Mapping|Sequential Learning and Memory|Spatial Layer Attention Model|Signal Level Analysis Method
+I|The Haar cascade classifier is an early method for:|face detection|text generation|machine translation|regression
+I|SIFT features are:|scale-invariant keypoint descriptors|neural network layers for classification|audio features for speech recognition|cluster labels produced by k-means
+I|In reinforcement learning, the discount factor gamma determines:|how much future rewards count compared with immediate ones|the learning rate that is used for each parameter update|the total number of states in the environment's state space|the batch size that is used when training the agent
+I|A value function estimates:|the expected cumulative reward from a state|only the immediate reward from the next step|the policy that the agent is following|the loss value of the value network
+I|The Q-value Q(s, a) is:|the expected return of taking action a in state s and then following the policy|the value of the state alone, ignoring which action is taken next|the immediate reward received right after taking the action|the probability of selecting the action in that particular state
+I|SARSA is:|an on-policy temporal-difference control method|an off-policy temporal-difference control method|a supervised learning method using labelled data|a clustering method that groups similar states
+I|Q-learning is:|an off-policy temporal-difference control method|an on-policy temporal-difference control method|a supervised learning method using labelled data|a model-based planner that needs the dynamics
+I|A Deep Q-Network (DQN) uses:|a neural network to approximate Q-values|a lookup table that stores every Q-value|k-means clustering to group similar states|PCA to compress the observation images
+I|Experience replay in DQN:|stores past transitions and samples them randomly to break correlations|stores snapshots of the network weights for later reuse by the agent|resets the whole environment to its start state after every step|scales every reward to lie in the range zero to one
+I|The target network in DQN is:|a slowly updated copy of the Q-network that stabilises training|a held-out test dataset that is used for final evaluation|the goal state that the agent must eventually reach|the policy network that picks the final action to take
+I|Policy gradient methods optimise:|the policy parameters directly|a table of Q-values for every state|the class labels of the training data|the input features used by the network
+I|Actor-critic methods consist of:|an actor (policy) and a critic (value estimator)|two actors that vote on every action|two critics that estimate state values|no policy at all, only a value function
+I|The multi-armed bandit problem is a classic illustration of:|exploration versus exploitation|clustering versus classification|overfitting versus underfitting|forward versus backward propagation
+I|Reward shaping means:|adding extra rewards to guide learning|removing all of the rewards from training|clipping the gradients of the policy network|normalising the input features of the agent
+H|A 224x224 input passes through a 7x7 convolution with stride 2 and padding 3. The output spatial size is:|112x112|111x111|224x224|56x56
+H|A 32x32 input with a 5x5 kernel, padding 2 and stride 1 gives an output of size:|32x32|28x28|30x30|36x36
+H|How many parameters (including biases) does a 5x5 convolution with 6 input channels and 16 filters have?|2416|2400|150|96
+H|A Feature Pyramid Network (FPN) mainly helps detect:|objects at many different scales|only the colours of the objects|only text appearing in the image|only audio events in the scene
+H|Anchor boxes in detectors are:|predefined boxes of several scales and aspect ratios|trained weights that the detector learns for each class|loss functions that penalise localisation errors|class labels assigned to each detected object
+H|Focal loss, introduced with RetinaNet, addresses:|the extreme foreground-background class imbalance|overfitting to the small training set only|high latency when running inference on a phone|low resolution of the input images
+H|DETR is:|a transformer-based end-to-end object detector|a CNN-only two-stage detector with anchors|a clustering algorithm for image regions|a classical hand-crafted feature detector
+H|The Dice coefficient is mainly used to evaluate:|segmentation overlap|classification accuracy|detection speed|ranking quality
+H|Test-time augmentation means:|averaging predictions over augmented copies of the test input|training the network again with much more labelled data|pruning the network after it has finished being trained|labelling the whole test set by hand before scoring it
+H|Grad-CAM produces:|heat maps showing which regions influenced a CNN's prediction|new synthetic images that are generated for training|class labels that are assigned to each region of the image|word embeddings computed for the image captions
+H|The Markov property states that:|the future depends only on the present state, not on the earlier history|the whole past history fully determines the future state|rewards are always exactly zero in every state|states must always be continuous valued variables
+H|The advantage function A(s, a) equals:|Q(s, a) minus V(s)|Q(s, a) plus V(s)|V(s) minus the reward|Q(s, a) times V(s)
+H|The clipped objective of PPO:|limits how far the new policy can move from the old policy in one update|maximises only the entropy of the policy at every single step|adds Gaussian noise to the gradients of the critic network|removes the baseline term from the advantage estimate
+H|The temporal-difference error is:|r + gamma V(s') - V(s)|r - V(s')|V(s') - V(s) only|r times gamma
+H|Compared with Monte Carlo methods, temporal-difference learning:|bootstraps from the next state's estimate instead of waiting for the episode end|waits for the full episode return before making any update|uses no value estimates of any kind in its updates|requires a complete model of the environment dynamics
+H|Off-policy learning means:|learning about a target policy while following a different behaviour policy|learning only from a fixed offline dataset of recorded logs|learning without any policy at all, just from the rewards|learning while using a fixed policy that never changes
+H|Double Q-learning was proposed to fix:|the overestimation bias caused by the max operator|underfitting of the value network on small data|a lack of exploration in sparse reward tasks|poor scaling of the reward signal across tasks
+H|Hindsight experience replay helps with sparse rewards by:|relabelling failed trajectories with the goals they actually achieved|removing all of the rewards from the replay buffer|clipping the rewards to the range minus one to one|adding dropout to the value network of the agent
+V|DDPG is designed for:|continuous action spaces|only discrete action spaces|text generation|clustering
+V|Soft Actor-Critic (SAC) adds to its objective:|an entropy bonus that encourages exploration|an L1 penalty on the weights of the actor|a dropout term applied to the critic network|a hinge loss between the two value estimates
+V|TRPO restricts each policy update using:|a KL-divergence trust region|clipping of the probability ratio alone|an L2 penalty on the weights alone|learning-rate decay over the training run
+V|In the REINFORCE estimator, subtracting a baseline:|reduces variance without adding bias|adds bias|increases variance|removes the need for rewards
+V|For any finite discounted MDP there always exists:|an optimal deterministic stationary policy|only stochastic optimal policies|no optimal policy|only non-stationary optimal policies
+V|The "deadly triad" in reinforcement learning consists of:|function approximation, bootstrapping and off-policy training|exploration, exploitation and reward shaping together|state, action and reward and the next state|actor, critic and baseline networks together
+V|MuZero is notable because it learns:|a model for planning without being given the rules of the environment|only from a large database of human game records|only the rules of the game as given by designers|nothing at all about the dynamics of the environment
+V|AlphaZero combines:|Monte Carlo tree search with a neural network trained by self-play|alpha-beta search with a hand-written evaluation function|supervised learning on a database of human expert games only|random move selection with no learning of any kind
+V|Behavioural cloning in imitation learning suffers from:|compounding errors caused by distribution shift|too little data in every possible case|a missing reward function in all cases|very slow inference on every platform
+V|Inverse reinforcement learning aims to:|infer the reward function from observed expert behaviour|find the best policy for a known reward function|cluster trajectories of similar behaviour|classify the states of the environment
+V|A 3x3 kernel with dilation 2 has an effective kernel size of:|5x5|6x6|3x3|9x9
+V|A Vision Transformer takes a 224x224 image and 16x16 patches. How many patches are produced?|196|256|49|14
+V|Epipolar geometry constrains a matching point in the second image to lie:|along a line|at a single fixed point|on a circle|anywhere in the image
+V|Structure from Motion reconstructs:|3D structure and camera poses from multiple images|audio tracks from a silent piece of video footage|readable text from images of handwriting|class labels from clusters of images

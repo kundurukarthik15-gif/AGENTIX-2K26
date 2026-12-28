@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+coverage/
+.DS_Store
+*.log
+
+# Secrets
+.env*
+!.env.example
+
+# Runtime state: database, question banks created in the app, backups. Never commit participant data.
+data/*
+!data/.gitkeep
+server/question-banks/*.json
+# ...except the shipped championship bank (generated from content/questions by `npm run bank`)
+!server/question-banks/agentix_ai_bank.json

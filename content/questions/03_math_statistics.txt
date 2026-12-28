@@ -1,0 +1,122 @@
+# topic: Mathematics & Statistics for ML
+# prefix: ms
+B|What is the mean of the numbers 2, 4, 6 and 8?|5|4|6|20
+B|What is the median of 3, 1, 7, 5, 9?|5|7|3|25
+B|What is the mode of 2, 3, 3, 4, 5?|3|2|4|5
+B|What is the range of the data 4, 9, 15, 21?|17|21|4|25
+B|What is the probability of getting heads on a fair coin toss?|0.5|0.25|1|0
+B|What is the probability of rolling a 6 on a fair six-sided die?|1/6|1/3|1/2|6
+B|The probabilities of all possible outcomes of an experiment add up to:|1|0|100|0.5
+B|Standard deviation measures:|how spread out the data is around the mean|the middle value when the data is sorted|the value that occurs most often in the data|the total number of observations in the data
+B|Variance is equal to:|the square of the standard deviation|the square root of the standard deviation|the mean divided by n|the median minus the mean
+B|A probability value can never be:|greater than 1|exactly 0.5|exactly 0|exactly 1
+B|The graph of a normal distribution is:|bell-shaped and symmetric|flat and uniform in shape|strongly skewed to the right|U-shaped with two peaks
+B|In a perfectly normal distribution the mean, median and mode are:|equal|all different|undefined|equal to the variance
+B|The dot product of two vectors gives:|a single number (scalar)|another vector|a matrix|a three-dimensional tensor
+B|An identity matrix has ones on:|the main diagonal and zeros elsewhere|the anti-diagonal and zeros elsewhere|the first row and zeros elsewhere|every position in the matrix
+B|The transpose of a matrix:|swaps its rows and columns|inverts every entry of the matrix|doubles each entry of the matrix|adds up all the rows together
+B|Multiplying a 3x2 matrix by a 2x4 matrix gives a matrix of shape:|3x4|2x2|4x3|it cannot be multiplied
+B|What is the derivative of x squared?|2x|x|x squared|2
+B|A derivative measures:|the rate of change of a function|the area under a curve|the average of a set of values|the largest value of a function
+B|What is the slope of the line y = 3x + 2?|3|2|5|1.5
+B|Gradient descent is used to:|minimise a loss function step by step|sort a large dataset step by step|encrypt data before it is stored|draw charts of the training data
+B|In gradient descent, the learning rate controls:|the size of each update step|the number of features|the type of the labels|the size of the dataset
+B|A correlation coefficient of +1 means:|a perfect positive linear relationship|no linear relationship|a perfect negative linear relationship|a proven causal link
+B|A well-known warning in statistics is that correlation does not imply:|causation|covariance|variance|probability
+B|In statistics, a population is:|the entire group being studied|a small sample drawn from that group|a random subset chosen for the survey|a questionnaire given to participants
+B|A sample is:|a subset taken from the population|the whole population being studied|the average value of the data set|a single variable measured on each unit
+B|Outliers are:|data points far away from the rest|values that are missing from the data|rows that are duplicated in the table|labels that name each category
+B|Which of these is a categorical variable?|colour of a car|height of a student|temperature of a room|monthly salary
+B|Which chart best shows the relationship between two numeric variables?|Scatter plot|Pie chart|Word cloud|Treemap
+B|What is 25% of 80?|20|25|40|10
+B|What is the square root of 144?|12|14|72|11
+B|What is log base 10 of 1000?|3|10|100|2
+B|The mathematical constant e is approximately:|2.718|3.141|1.618|1.414
+B|The constant pi is the ratio of a circle's:|circumference to its diameter|area to the length of its radius|radius to the length of its diameter|diameter to the size of its area
+B|For independent events A and B, the probability that both occur is:|P(A) times P(B)|P(A) plus P(B)|P(A) minus P(B)|P(A) divided by P(B)
+B|What is the expected value of one roll of a fair six-sided die?|3.5|4.5|2.5|3.0
+B|A vector is a quantity that has:|both magnitude and direction|only magnitude|only direction|neither magnitude nor direction
+I|Bayes' theorem gives P(A given B) as:|P(B given A) times P(A) divided by P(B)|P(A) times P(B) divided by P(A and B)|P(B given A) divided by P(A) times P(B)|P(A) plus P(B) minus P(A and B)
+I|The standard normal distribution has mean and standard deviation:|0 and 1|1 and 0|0 and 0|1 and 1
+I|Roughly what share of normally distributed data lies within one standard deviation of the mean?|68%|50%|95%|99.7%
+I|About 95% of normally distributed values lie within:|two standard deviations of the mean|one standard deviation of the mean|three standard deviations of the mean|four standard deviations of the mean
+I|A z-score of 2 means a value lies:|two standard deviations above the mean|two raw units above the mean value|at the second percentile of the data|two percent away from the median
+I|The z-score of a value x is computed as:|(x minus the mean) divided by the standard deviation|(x minus the median) divided by the range|the mean divided by the standard deviation|x divided by n
+I|Sample variance divides by n minus 1 in order to:|reduce bias when estimating the population variance|make the computation of variance faster|guarantee that the result is always zero|convert the variance into a standard deviation
+I|A p-value is:|the probability of data at least as extreme as observed if the null hypothesis is true|the probability that the null hypothesis itself is true given the data|the probability of committing a Type II error when running this particular test|one minus the standardised effect size observed in the sample data
+I|A Type I error means:|rejecting a null hypothesis that is actually true|failing to reject a null hypothesis that is false|choosing the wrong statistical test|miscalculating the sample mean
+I|A Type II error means:|failing to reject a null hypothesis that is false|rejecting a null hypothesis that is true|using a biased sample|removing an outlier
+I|A 95% confidence interval means that:|the method captures the true parameter in about 95% of repeated samples|there is a 95% chance the parameter lies in this exact interval|95% of the data lies inside it|the error rate is 95%
+I|The Central Limit Theorem says that sample means tend toward:|a normal distribution as the sample size grows|a uniform distribution over the data range|a skewed distribution like the population|exactly the shape of the population distribution
+I|The determinant of the 2x2 matrix [[a, b], [c, d]] is:|ad minus bc|ad plus bc|ab minus cd|ac minus bd
+I|A square matrix is invertible when:|its determinant is not zero|its determinant is zero|all its entries are positive|it is symmetric
+I|An eigenvector v of matrix A with eigenvalue lambda satisfies:|A v = lambda v|A + v = lambda|A v = transpose of v|transpose of A times v = 0
+I|The rank of a matrix is:|the number of linearly independent rows or columns|the total count of rows present in the matrix|the sum of all entries on the main diagonal|the value of its determinant computed by cofactors
+I|The trace of a square matrix is:|the sum of its diagonal entries|the product of its diagonal entries|its determinant|its largest entry
+I|What is the L2 (Euclidean) norm of the vector (3, 4)?|5|7|25|12
+I|What is the L1 norm of the vector (3, -4)?|7|5|1|12
+I|Cosine similarity between two vectors measures:|the angle between them, i.e. similarity of direction|their Euclidean distance, i.e. how far apart they sit|their lengths, i.e. how large each vector is|their sum, i.e. the combined vector magnitude
+I|For f(x, y) = x squared times y, the partial derivative with respect to x is:|2xy|x squared|2x|x squared plus y
+I|The gradient of a function points in the direction of:|steepest increase|steepest decrease|zero change|the nearest minimum
+I|The chain rule of calculus is the mathematical basis of:|backpropagation|k-means clustering|principal component analysis|bagging
+I|The derivative of the sigmoid function sigma(x) is:|sigma(x) times (1 minus sigma(x))|sigma(x) times (1 plus sigma(x))|sigma(x) divided by (1 minus sigma(x))|1 minus sigma(x) squared
+I|What is the derivative of ln(x)?|1/x|x|ln(x)/x|e to the power x
+I|What is the derivative of e to the power x?|e to the power x|x times e to the power (x-1)|1/x|e
+I|A probability mass function describes:|a discrete random variable|a continuous random variable|a sample mean|a matrix
+I|The Bernoulli distribution models:|a single yes/no trial|the count of successes in many trials|continuous measurements|the waiting time between events
+I|The Binomial distribution models:|the number of successes in n independent trials|the waiting time between two consecutive events|the heights of people in a large population|the outcome of one single coin flip only
+I|The Poisson distribution models:|the number of events in a fixed interval|the height of people|the trials until the first success|a continuous measurement
+I|The exponential distribution is commonly used to model:|the time between events in a Poisson process|the number of events in a fixed interval|sums of squared standard normal variables|proportions of successes in many samples
+I|The expected value of a Bernoulli(p) random variable is:|p|1 minus p|p times (1 minus p)|1
+I|The variance of a Bernoulli(p) random variable is:|p times (1 minus p)|p divided by (1 minus p)|p squared times (1 minus p)|(1 minus p) squared
+I|The covariance of two independent random variables is:|zero|one|always negative|infinite
+I|Which measure of centre is most robust to outliers?|Median|Mean|Range|Variance
+I|Skewness measures:|the asymmetry of a distribution|the spread of a distribution only|the number of modes it contains|the location of its mean value
+I|A right-skewed distribution typically has:|a mean greater than its median|a mean smaller than its median|a mean equal to its median|no defined mean
+I|What is the entropy, in bits, of a fair coin flip?|1|0|0.5|2
+I|Cross-entropy loss measures:|the difference between predicted and true distributions|the size of the saved model file in megabytes|the number of epochs needed to reach convergence|the throughput of training measured in samples per second
+I|Maximum likelihood estimation chooses parameters that:|make the observed data most probable|use the fewest parameters|force the prior to be uniform|set the derivative of the data to one
+I|In how many ways can you choose 2 items from 5 (order ignored)?|10|20|25|5
+I|How many different orderings are there of 3 distinct letters?|6|3|9|27
+H|The sum of the eigenvalues of a square matrix equals its:|trace|determinant|rank|norm
+H|The product of the eigenvalues of a square matrix equals its:|determinant|trace|rank|transpose
+H|The eigenvalues of a real symmetric matrix are always:|real|complex with non-zero imaginary part|negative|integers
+H|A positive semi-definite matrix has eigenvalues that are:|all greater than or equal to zero|all strictly negative real numbers|all complex with non-zero imaginary parts|all exactly equal to one
+H|The singular value decomposition factorises a matrix A as:|U times Sigma times V transpose|L times U, lower times upper triangular|Q times R, orthogonal times upper triangular|L times L transpose, a Cholesky factor product
+H|The Hessian matrix of a function contains its:|second-order partial derivatives|first-order partial derivatives|eigenvectors|covariances
+H|Jensen's inequality for a convex function f states that:|f of E[X] is less than or equal to E of f(X)|f of E[X] is greater than or equal to E of f(X)|f of E[X] always equals E of f(X)|E of f(X) is always zero
+H|The KL divergence between two distributions P and Q is:|non-negative and not symmetric|negative and symmetric|symmetric and bounded by 1|equal to the Euclidean distance
+H|In Bayesian inference the posterior is proportional to:|likelihood times prior|likelihood plus prior|prior divided by likelihood|likelihood alone
+H|Other things equal, increasing the sample size of a hypothesis test generally:|increases the statistical power|decreases the power|has no effect on power|raises the Type I error rate
+H|The Bonferroni correction for m simultaneous tests uses a significance level of:|alpha divided by m|alpha multiplied by m|alpha squared divided by m|alpha plus the number m
+H|The law of total probability states that P(B) equals:|the sum over i of P(B given A_i) times P(A_i)|the product over i of P(B given A_i) times P(A_i)|the sum over i of P(A_i) divided by P(B given A_i)|one minus the sum over i of P(A_i) times P(B given A_i)
+H|Two events A and B are mutually exclusive when:|P(A and B) equals 0|P(A and B) equals P(A) times P(B)|P(A) equals P(B)|P(A or B) equals 0
+H|If X follows the standard normal distribution, X squared follows:|a chi-squared distribution with 1 degree of freedom|a normal distribution with variance equal to two|a Student t-distribution with one degree of freedom|an F-distribution with 1 and 1 degrees of freedom
+H|The Student t-distribution approaches the normal distribution as its degrees of freedom:|increase|decrease|approach zero|become negative
+H|Adding the same constant c to every data value changes the standard deviation by:|nothing, it stays the same|adding c to its value|multiplying it by the constant c|squaring it and then adding c
+H|Multiplying every data value by 3 multiplies the variance by:|9|3|6|one third
+H|What is the expected number of rolls of a fair die needed to see the first 6?|6|3|12|36
+H|What is the probability of at least one head in 3 fair coin tosses?|7/8|1/8|3/8|1/2
+H|What is the probability of drawing an ace from a standard 52-card deck?|1/13|1/52|4/13|1/4
+H|If P(A) = 0.3, P(B) = 0.5 and A, B are independent, what is P(A or B)?|0.65|0.8|0.15|0.2
+H|Matrix multiplication is, in general:|not commutative|commutative|not associative|undefined for square matrices
+H|The derivative of the ReLU function for x greater than 0 is:|1|0|x|undefined
+H|Lagrange multipliers are used to:|optimise a function subject to equality constraints|invert large matrices subject to size constraints|compute the eigenvalues of symmetric matrices|sample from distributions with fixed variance
+V|The maximum likelihood estimate of a normal distribution's mean (variance known) is:|the sample mean|the sample median|the sample mode|the midrange
+V|The maximum likelihood estimate of a normal distribution's variance divides the sum of squared deviations by:|n|n minus 1|n plus 1|2n
+V|The Cramer-Rao bound gives:|a lower bound on the variance of any unbiased estimator|an upper bound on the bias of any biased estimator|a limit on the p-values of a hypothesis test|the maximum attainable value of the likelihood
+V|Fisher information measures:|how much information a sample carries about an unknown parameter|how much storage is needed to keep the observed dataset on disk|the entropy of a fair coin measured over many repeated tosses|the correlation between two features measured across all samples
+V|Among all distributions with a given mean and variance, the one with maximum entropy is the:|Gaussian|uniform|exponential|Poisson
+V|Among all distributions on a bounded interval, the one with maximum entropy is the:|uniform|Gaussian|exponential|Poisson
+V|For jointly Gaussian random variables, being uncorrelated implies they are:|independent|dependent|identically distributed|non-linearly related
+V|The rank of an m by n matrix is at most:|the smaller of m and n|the larger of m and n|m plus n|m times n
+V|The Moore-Penrose pseudoinverse provides:|the minimum-norm least-squares solution|the exact inverse of any square matrix|the determinant of the original matrix|the eigenvalues of the original matrix
+V|The normal equations for ordinary least squares are:|(X transpose X) w = X transpose y|(X X transpose) w = X y transpose|X transpose w = (X transpose X) y|(X transpose X) y = X transpose w
+V|The closed-form solution of ridge regression is:|w = inverse of (X^T X + lambda I) times X^T y|w = inverse of (X^T X) times X^T y|w = inverse of (X^T X - lambda I) times X^T y|w = X^T y divided by lambda
+V|L1 regularisation tends to produce sparse solutions because:|its constraint region has corners on the coordinate axes|it squares the weights, which pulls all of them toward zero|it is differentiable at every point including zero|it removes the loss term from the objective entirely
+V|A very large condition number of a matrix indicates that:|the problem is ill-conditioned and sensitive to small perturbations|the matrix is the identity, so solving is perfectly stable and exact|solutions are always exact regardless of any rounding errors|the matrix is diagonal with all diagonal entries exactly equal
+V|A convex function has the property that:|every local minimum is a global minimum|it has local minima that are not global|its gradient is zero everywhere|its Hessian is negative definite
+V|Newton's method for optimisation updates parameters using:|the inverse Hessian multiplied by the gradient|only the gradient, scaled by a learning rate|only the determinant of the Hessian matrix|random steps chosen from a normal distribution
+V|The stochastic gradient estimated from a random mini-batch is:|unbiased but noisy|biased but exact|exact and unbiased|always zero
+V|The bias-variance decomposition of expected squared error is:|bias squared plus variance plus irreducible noise|bias plus variance with no irreducible noise term|bias squared plus variance squared plus noise|variance minus bias squared minus irreducible noise
+V|What is the expected value of the sum of 10 rolls of a fair die?|35|30|60|10

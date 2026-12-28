@@ -1,0 +1,42 @@
+# topic: AI World, People & Industry
+# prefix: gk
+B|Along with Geoffrey Hinton and Yoshua Bengio, which researcher is known as a "godfather of deep learning"?|Yann LeCun|Elon Musk|Bill Gates|Tim Berners-Lee
+B|The 2017 Transformer paper "Attention Is All You Need" came from researchers at:|Google|OpenAI|Meta|Microsoft
+B|Which award is often called the "Nobel Prize of computing"?|The Turing Award|The Fields Medal|The Pulitzer Prize|The Booker Prize
+B|Which programming language is most widely used for machine learning today?|Python|COBOL|Fortran|Pascal
+B|Which company makes the GPUs most widely used for training AI models?|Nvidia|Adobe|Oracle|Spotify
+B|The word "robot" first appeared in a 1920 play by:|Karel Capek|Isaac Asimov|Jules Verne|H. G. Wells
+B|Isaac Asimov is famous in AI circles for:|the Three Laws of Robotics|the original Turing machine design|the first working perceptron model|the Transformer attention mechanism
+B|Siri is a voice assistant developed by:|Apple|Google|Amazon|Microsoft
+B|Alexa is a voice assistant from:|Amazon|Apple|Samsung|Meta
+B|Which of these is an AI image generation service?|Midjourney|Microsoft Excel|Microsoft Outlook|Windows Notepad
+B|A "deepfake" is:|AI-generated or manipulated realistic fake media|an extremely large database stored across data centres|a specialised type of GPU for rendering video|an encryption method used to protect video files
+B|Kaggle is best known as:|a platform for data science competitions and datasets|a programming language for statistical computing|a manufacturer of graphics processing hardware|a messaging app used by data science teams
+I|Geoffrey Hinton and John Hopfield shared the 2024 Nobel Prize in:|Physics|Chemistry|Medicine|Literature
+I|The 2024 Nobel Prize in Chemistry honoured work that included:|protein structure prediction and design|improvements in lithium-ion battery chemistry|gene editing with the CRISPR technique|catalysts for recycling plastic waste
+I|The 2018 Turing Award went to Geoffrey Hinton, Yann LeCun and:|Yoshua Bengio|Andrew Ng|Fei-Fei Li|Ian Goodfellow
+I|The ImageNet project was led by:|Fei-Fei Li|Andrew Ng|Yann LeCun|Demis Hassabis
+I|Andrew Ng co-founded which online learning platform?|Coursera|Udemy|edX|Khan Academy
+I|Which Indian city is widely nicknamed the "Silicon Valley of India"?|Bengaluru|Mumbai|Delhi|Kolkata
+I|India's national programme to build AI compute, datasets and skills is called the:|IndiaAI Mission|Digital Gyan Yojana|AI Seva Abhiyan|Bharat Brain Project
+I|CAPTCHA stands for:|Completely Automated Public Turing test to tell Computers and Humans Apart|Computerised Automated Program To Check Human Access and Credentials|Controlled Automated Process To Count Human Actions per Session|Coded Access Protocol To Challenge Hackers and Automated Robots
+I|Mistral AI is a company based in:|France|Japan|Brazil|Canada
+I|GitHub Copilot is an AI tool that mainly helps with:|writing code|drawing pictures|accounting|translating speech
+I|Moore's law states that:|the number of transistors on a chip roughly doubles about every two years|processor clock speed doubles roughly every single year for decades|memory chip prices fall by half roughly every single month|the accuracy of AI models doubles roughly every ten years
+I|TPU stands for:|Tensor Processing Unit|Text Processing Unit|Training Power Unit|Token Prediction Unit
+I|In AI, FLOPs is a measure of:|floating-point operations, i.e. amount of computation|files processed per second, i.e. data throughput|frames rendered per second, i.e. display smoothness|feature layers per stage, i.e. network depth
+I|The MMLU benchmark tests language models on:|broad multi-subject knowledge and reasoning|image generation quality across many styles|response speed under heavy request load|memory size and long-context recall only
+H|The "AI effect" describes the tendency that:|once an AI task is solved it is often no longer considered "real AI"|AI systems always outperform humans once they are trained well enough|AI systems consume far too much energy to be useful at all|AI results are always wrong when tested on unfamiliar data
+H|In which year was the Transformer paper published?|2017|2015|2019|2013
+H|Which model won the ImageNet (ILSVRC) 2015 challenge with 152 layers?|ResNet|VGG|AlexNet|GoogLeNet
+H|AlphaGo's famous "Move 37" was played in which game of the Lee Sedol match?|Game 2|Game 1|Game 4|Game 5
+H|The 1973 report that contributed to the first AI winter in the UK was written by:|James Lighthill|Marvin Minsky|Alan Turing|John McCarthy
+H|The 1969 book "Perceptrons", which highlighted limits of single-layer networks, was written by:|Marvin Minsky and Seymour Papert|Frank Rosenblatt and Bernard Widrow|Geoffrey Hinton and David Rumelhart|Yann LeCun and Yoshua Bengio
+H|Generative Adversarial Networks were introduced by Ian Goodfellow and colleagues in:|2014|2010|2018|2006
+H|The SQuAD benchmark is used for:|reading-comprehension question answering|image classification on natural photographs|speech recognition for noisy audio clips|machine translation between language pairs
+V|AlexNet's top-5 error rate in the 2012 ImageNet challenge was about:|15.3%|5.1%|28.4%|40.2%
+V|LeNet-5 (1998) was developed for:|handwritten digit recognition|ImageNet classification|machine translation|playing chess
+V|The 1986 paper that popularised backpropagation was written by:|Rumelhart, Hinton and Williams|Rosenblatt, Widrow and Hoff|Minsky, Papert and Selfridge|Vapnik, Chervonenkis and Cortes
+V|Sepp Hochreiter's analysis of the vanishing gradient problem dates to:|1991|2005|2015|1975
+V|AlphaGo Zero learned to play Go:|purely from self-play with no human game data|only from a database of human expert games|only by studying images of printed Go boards|from a mix of human expert games and handcrafted rules
+V|The soft-margin support vector machine was introduced by Cortes and Vapnik in:|1995|1985|2005|1975

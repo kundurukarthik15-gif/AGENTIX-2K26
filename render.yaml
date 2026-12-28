@@ -1,0 +1,55 @@
+# Free-tier Render Blueprint for ProctorDesk.
+# Free instances use ephemeral storage; database and custom question-bank data can be lost on spin-down,
+# restart, or redeploy. Use this only for demos/testing, not production exams.
+
+services:
+  - type: web
+    name: proctordesk
+    env: node
+    plan: free
+    region: oregon  # Change to your preferred region
+    buildCommand: "npm ci --include=dev && npm run build"
+    startCommand: "npm start"
+    healthCheckPath: /api/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: 1
+      - key: DB_DRIVER
+        value: sqlite
+      - key: DB_PATH
+        value: /tmp/proctordesk/agentix.sqlite
+      - key: QUESTION_BANKS_DIR
+        value: /tmp/proctordesk/question-banks
+      - key: SEED_BUNDLED_BANKS
+        value: true
+      - key: BACKUP_ENABLED
+        value: false
+      - key: BACKUP_INTERVAL_HOURS
+        value: 6
+      - key: BACKUP_KEEP
+        value: 28
+      - key: TRASH_RETENTION_DAYS
+        value: 30
+      - key: COOKIE_SECURE
+        value: always
+      - key: COOKIE_SAMESITE
+        value: Strict
+      - key: ALLOW_EMBEDDING
+        value: false
+      - key: LOG_LEVEL
+        value: info
+      - key: ADMIN_PASSCODE
+        generateValue: true
+        # IMPORTANT: After first deploy, copy the generated value and set it
+        # as a fixed environment variable in the Render dashboard so it does
+        # not rotate on every redeploy. Must be >= 10 characters.
+      - key: ADMIN_LOGIN_ID
+        value: ADMIN
+    # Render routes external traffic to PORT automatically.
+    # The app listens on HOST=0.0.0.0 with PORT from env (Render sets it).

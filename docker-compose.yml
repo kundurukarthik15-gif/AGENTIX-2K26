@@ -1,0 +1,20 @@
+services:
+  proctordesk:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # Set in your shell or an .env file next to this compose file. The app refuses to start without it.
+      ADMIN_PASSCODE: ${ADMIN_PASSCODE:?Set ADMIN_PASSCODE (min 10 chars) before starting}
+      ADMIN_LOGIN_ID: ${ADMIN_LOGIN_ID:-ADMIN}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      # Uncomment ONLY for a plain-HTTP LAN deployment without TLS:
+      # COOKIE_SECURE: never
+    volumes:
+      # Database, question banks (answer keys) and automatic backups all live here. Back this volume up.
+      - proctordesk-data:/app/data
+    stop_grace_period: 20s
+
+volumes:
+  proctordesk-data:

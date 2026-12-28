@@ -1,0 +1,152 @@
+# topic: NLP, LLMs & Generative AI
+# prefix: nl
+B|What does LLM stand for in AI?|Large Language Model|Linear Learning Machine|Logical Language Module|Layered Latent Model
+B|The paper that introduced the Transformer architecture is titled:|Attention Is All You Need|Deep Residual Learning for Image Recognition|Generative Adversarial Nets|Playing Atari with Deep Reinforcement Learning
+B|Tokenisation is the process of:|splitting text into smaller units called tokens|translating text into another language|compressing text files|encrypting text messages
+B|A prompt is:|the input text given to a language model|the output the model produces|the dataset used for training|the file that stores the weights
+B|Machine translation is the task of converting:|text from one language into another|speech recordings into still images|source code into machine binary|digits and numbers into spelled words
+B|Sentiment analysis tries to determine:|the emotional tone of a text, such as positive or negative|the grammatical structure of each sentence in a text|the identity of the person who wrote the text|the language in which the text has been written
+B|Named Entity Recognition identifies:|names of people, places and organisations in text|only the verbs that appear in each sentence|the total length of every sentence in words|spelling mistakes that need to be corrected
+B|Stop words are:|very common words such as "the" and "is" that are often removed|rare technical words that appear only once in a corpus|misspelled words that need to be corrected first|all of the nouns that appear in a given text
+B|Stemming reduces words to:|a root form by chopping off suffixes|their synonyms found in a thesaurus|their translations in another language|numeric codes that identify each word
+B|Lemmatisation reduces a word to:|its dictionary base form (lemma)|a random shorter version of itself|only its first two letters|its translation in another language
+B|In NLP, a corpus is:|a large collection of text|a single word from a sentence|a trained language model|a special type of GPU chip
+B|The bag-of-words representation describes text by:|word counts, ignoring word order|exact word order within every sentence|syntax trees built for every sentence|dense embeddings learned by a neural network
+B|TF-IDF stands for:|Term Frequency - Inverse Document Frequency|Text Frequency - Inverse Data Format|Token Filter - Index Data Frame|Term Fit - Information Density Factor
+B|Word embeddings represent words as:|dense numeric vectors|grey-scale images of letters|single bits in a binary code|plain strings of characters
+B|Which of these is a popular open-source NLP library?|spaCy|OpenCV|Pandas|Bootstrap
+B|Hugging Face is best known for:|a hub of pretrained models and the Transformers library|a relational database system for storing text documents|a web browser designed for machine learning researchers|a chip maker producing hardware for AI training
+B|BERT stands for:|Bidirectional Encoder Representations from Transformers|Binary Encoded Recurrent Text Transformers|Basic Embedding Retrieval Tool for Text|Batch Encoded Representation Transformer
+B|GPT stands for:|Generative Pre-trained Transformer|General Purpose Tensor|Gradient Propagation Technique|Graph Processing Tool
+B|Which company created ChatGPT?|OpenAI|Google|Meta|Intel
+B|Claude is an AI assistant created by:|Anthropic|OpenAI|Google|Microsoft
+B|Gemini is a family of AI models from:|Google|Meta|Amazon|Apple
+B|Llama is a family of open-weight language models from:|Meta|Google|OpenAI|Amazon
+B|Prompt engineering is:|crafting inputs that guide a model toward better outputs|training a language model completely from scratch|compiling a model into optimised machine code|labelling a dataset for supervised training
+B|A zero-shot prompt gives the model:|no examples of the task|many examples of the task|only examples and no instruction|a labelled dataset
+B|Few-shot prompting means the prompt contains:|a few worked examples of the task|no instructions at all in the prompt|millions of labelled training examples|only the data used for fine-tuning
+B|The context window of an LLM is:|the maximum amount of text (tokens) it can consider at once|the amount of time and compute needed to train the model|the size of the screen on which answers appear|the total number of transformer layers in the model
+B|The temperature setting in text generation controls:|how random the output is|the length of the output|the speed of the GPU|the price per request
+B|A very low temperature (near 0) makes outputs:|more deterministic and focused|more random and highly creative|much longer and more detailed|empty or completely blank
+B|Text summarisation produces:|a shorter version that keeps the key points|a translation into a different language|a longer version with added detail|source code that implements the text
+B|Question answering systems:|answer questions asked in natural language|only translate text between languages|only sort files into labelled folders|only compress text to save storage
+B|Phone keyboard autocomplete suggestions are an example of:|language modelling|image classification|clustering|file compression
+B|A language model predicts:|the next token given the previous text|the label of an image from its pixels|the next pixel of a partially drawn image|the temperature of the GPU during training
+B|Which of these is a well-known machine translation service?|Google Translate|Microsoft Excel|Adobe Photoshop|Windows Notepad
+B|Converting speech into text is called:|automatic speech recognition|optical character recognition|named entity recognition|text-to-speech
+B|OCR stands for:|Optical Character Recognition|Optimal Character Recovery|Optical Colour Rendering|Online Content Reader
+B|Text-to-speech (TTS) converts:|written text into spoken audio|speech into written text|images into text|audio into images
+B|An embedding model is used to:|turn text into vectors for search and similarity|write long essays from short instructions|compile source code into executable binaries|resize images to a smaller resolution
+B|Semantic search finds results based on:|meaning rather than exact keyword matches|exact keyword matches and nothing else|alphabetical order of the document titles|the file size of each stored document
+B|RAG stands for:|Retrieval-Augmented Generation|Rapid Answer Generator|Recurrent Attention Graph|Random Access Gateway
+B|A vector database stores:|embeddings for similarity search|only spreadsheets of numeric records|only video files and their thumbnails|only encrypted passwords and access keys
+B|Fine-tuning an LLM means:|training a pretrained model further on task-specific data|using it exactly as released, without changing its weights|deleting some of its layers to make it smaller|compiling it into machine code for speed
+B|In LLMs, a token is typically:|a chunk of text such as a word or sub-word|a password used to log in to the API|an image patch fed into the model|one processing core of the GPU chip
+B|"Hallucination" in LLMs means:|generating plausible-sounding but false information|the model crashing and shutting down unexpectedly|unusually slow response times from the server|answers that are much longer than expected
+B|A "system prompt" is:|instructions that set the assistant's role and behaviour|the question that the user has just typed into the chat box|the final answer that the assistant returns to the user|the error log that the server produces when requests fail
+B|Which of these is a text-to-image model family?|Stable Diffusion|Word2Vec Skip-gram|Gradient Boosting|Random Forest
+I|The Transformer architecture relies primarily on:|self-attention|recurrence|convolution|decision trees
+I|In self-attention, each token is projected into:|query, key and value vectors|only key vectors per token|only value vectors per token|square patches of pixels
+I|Scaled dot-product attention divides the scores by:|the square root of the key dimension|the length of the input sequence|the number of attention heads used|the batch size of the training run
+I|Multi-head attention lets the model:|attend to different representation subspaces in parallel|spread the computation over many more GPUs at once|skip whole layers when they are not needed|shrink the vocabulary size of the tokenizer
+I|Positional encodings are added to Transformers because:|self-attention by itself has no notion of token order|they compress the embeddings to save memory|they speed up training by skipping layers|they reduce the loss on rare vocabulary items
+I|BERT's pretraining objective includes:|masked language modelling|next-token prediction only|image captioning|clustering
+I|BERT is an:|encoder-only transformer|decoder-only transformer|RNN|CNN
+I|GPT-style models are:|decoder-only transformers trained to predict the next token|encoder-only transformers trained with masked words|convolutional networks trained on token sequences|recurrent networks trained one step at a time
+I|T5 frames every NLP task as:|text-to-text|classification only|image generation|numeric regression
+I|Byte Pair Encoding (BPE) builds a vocabulary by:|repeatedly merging the most frequent symbol pairs|splitting text on whitespace and punctuation|stemming every word down to its root form|translating the text into a pivot language
+I|WordPiece tokenisation is used by:|BERT|Word2Vec|k-means|Naive Bayes
+I|The two Word2Vec architectures are:|CBOW and Skip-gram|LSTM and GRU cells|BERT and GPT stacks|CNN and RNN models
+I|GloVe embeddings are built from:|global word co-occurrence statistics|the pixel values of images of words|decision trees grown on word counts|convolution filters applied over letters
+I|The out-of-vocabulary problem is reduced by:|sub-word tokenisation|larger images|stemming only|removing stop words
+I|For a language model, perplexity:|is better when it is lower|is better when it is higher|measures inference speed|counts the parameters
+I|The BLEU score is used to evaluate:|machine translation quality|image generation quality|clustering quality scores|training speed per epoch
+I|ROUGE is commonly used to evaluate:|text summarisation|speech synthesis|image captioning only|clustering
+I|Cosine similarity between two embeddings measures:|their semantic closeness|their file sizes|their string lengths|their training time
+I|In a RAG system the retrieved documents are:|added to the prompt as context for generation|used to retrain the model weights overnight|deleted immediately after being retrieved|translated into vectors and then discarded
+I|Chunking in RAG means:|splitting documents into smaller passages for embedding and retrieval|merging all of the documents into one very large file for indexing|compressing every document so that it takes less storage space|translating all of the documents into a single target language
+I|Top-k sampling:|restricts sampling to the k most probable next tokens|picks k tokens completely at random from the vocabulary|returns k separate complete answers to the user|sorts the whole vocabulary alphabetically first
+I|Top-p (nucleus) sampling samples from:|the smallest set of tokens whose cumulative probability exceeds p|the p most frequent tokens in the whole vocabulary|p tokens chosen at random from the vocabulary|the least probable tokens whose probabilities sum to p
+I|Greedy decoding:|always picks the most probable next token|samples every next token at random|picks the least probable next token|picks the tokens in alphabetical order
+I|Beam search:|keeps several candidate sequences at each step|keeps only a single sequence at each step|picks every next token completely at random|ignores the token probabilities when ranking
+I|LoRA fine-tuning:|adds small trainable low-rank matrices while freezing the base weights|updates every single weight of the model during the fine-tuning run|deletes whole layers from the base model to make it much smaller|only quantises the weights to fewer bits without training anything
+I|RLHF stands for:|Reinforcement Learning from Human Feedback|Recurrent Learning with Hidden Features|Randomised Loss for High Fidelity|Rapid Language Handling Framework
+I|Instruction tuning fine-tunes a model on:|instruction and response pairs|raw images with no captions|random tokens drawn from noise|numeric tables of sensor readings
+I|Chain-of-thought prompting encourages:|step-by-step reasoning before the final answer|hiding the reasoning steps from the user|answers produced only from images|the shortest possible final answers only
+I|In-context learning means that the model:|adapts to a task from examples in the prompt without weight updates|updates its weights by running gradient descent on the examples|is retrained from scratch whenever the prompt changes|prunes its layers to fit the examples in memory
+I|Prompt injection is an attack where:|malicious instructions in the input try to override intended behaviour|a GPU inside the data centre is physically tampered with by an intruder|the model weights are stolen from the training server by an attacker|a database table is dropped by a malicious SQL query
+I|A common way to reduce hallucinations in an LLM application is:|grounding answers in retrieved documents|raising the sampling temperature to the maximum|removing all of the context from the prompt|making every prompt as short as possible
+I|An LLM "agent" typically:|uses an LLM to choose actions and call tools in a loop|only chats with the user and never uses any tools|is a specialised type of relational database|is a specialised type of graphics card
+I|Function (tool) calling lets an LLM:|produce structured requests to external functions|access the GPU hardware directly from the prompt|fine-tune itself on the user's conversation|compile and run its own source code on demand
+I|The Model Context Protocol (MCP) is:|an open standard for connecting AI assistants to tools and data sources|an instruction set for GPUs to speed up matrix multiplication|a file format for storing token sequences on disk|a template language for writing system prompts
+I|Multimodal models can process:|more than one kind of data, such as text and images|only plain text such as articles and emails|only audio such as speech and music clips|only numeric tables such as spreadsheets
+I|CLIP learns:|a joint embedding space for images and text|only image features for classification tasks|only audio features for speech tasks|translations between pairs of languages
+I|Whisper is a model for:|speech recognition|image generation|code translation|recommendation
+I|Latent diffusion models such as Stable Diffusion work mainly in:|a compressed latent space|raw pixel space only|text space only|audio space only
+I|The parameters of a model are its:|learned weights|hyperparameters|tokens|prompts
+I|An "open-weight" model is one whose:|trained weights can be downloaded|weights are deleted after release|API calls are free of charge|hosting on one provider is mandatory
+I|Quantising an LLM to 4-bit mainly:|reduces memory use and speeds inference at some cost in accuracy|increases accuracy at the cost of using a lot more memory|adds extra parameters on top of the original model weights|trains the model for several more epochs on fresh data
+I|LLMs are typically trained on:|large clusters of GPUs or TPUs|a single smartwatch processor|small microcontroller boards|ordinary office printers
+I|Tokens per second is a measure of:|generation speed|accuracy|context length|licence cost only
+I|The "knowledge cutoff" of an LLM is:|the date after which its training data has no information|the date on which the user's paid subscription ends|its maximum number of tokens per answer|its limit on GPU time per request
+I|A "stop sequence" in text generation:|tells the model to stop when that text appears|makes the model begin generating text|repeats the prompt back to the user|translates the output into another language
+I|The dimensionality of an embedding is:|the length of the vector representing each item|the number of words in a document|the batch size used for training|the number of epochs run in training
+I|A Transformer encoder layer contains:|self-attention and a feed-forward network with residuals and normalisation|only convolution layers applied directly over the token embeddings|only recurrent cells that carry state from token to token|only pooling layers that reduce the sequence length step by step
+I|Cross-attention in an encoder-decoder model lets:|the decoder attend to the encoder outputs|the encoder attend to the target labels|only self-attention operate in the layer|no attention be computed at all
+I|Causal (masked) self-attention prevents:|a token from attending to later tokens|a token from attending to earlier tokens|a token from attending to itself|any attention at all
+I|Sentence-BERT is used to:|produce sentence embeddings for similarity tasks|classify photographs into many object categories|perform optical character recognition on scans|synthesise natural speech from written text
+I|Entity-level F1 for NER is computed from:|precision and recall over whole entities|BLEU scores between reference sentences|perplexity values of the language model|token-level accuracy alone, ignoring entity spans
+I|Language identification detects:|which language a text is written in|the author who wrote the text|the topic of the text only|the sentiment of the text only
+I|Coreference resolution determines:|which expressions in a text refer to the same entity|the grammar errors found in a piece of text|the order in which words appear in sentences|spelling mistakes that should be corrected
+H|The computational cost of self-attention with respect to sequence length n is:|O(n squared)|O(n)|O(log n)|O(n cubed)
+H|Attention scores are divided by the square root of d_k to:|stop large dot products from pushing softmax into tiny-gradient regions|prevent integer overflow in the tensor of token indices|reduce the number of tokens that must be processed|speed up the tokenizer when reading long text
+H|The KV cache in autoregressive decoding:|stores past keys and values to avoid recomputing them|stores the generated text so it can be shown again|caches the model weights between separate requests|stores only the prompt tokens and discards the rest
+H|Rotary position embeddings (RoPE) encode position by:|rotating the query and key vectors|appending absolute indices|using a learned lookup table only|masking future tokens
+H|ALiBi adds to the attention scores:|a bias that depends on token distance|a convolution over neighbouring tokens|an extra learned embedding per position|a dropout mask over the attention matrix
+H|FlashAttention is faster mainly because it:|tiles the computation to cut slow memory reads and writes|approximates attention by sampling random sparse entries|uses only lower numerical precision for every operation|removes the softmax step from the attention computation
+H|Grouped-query attention reduces:|the KV-cache memory by sharing keys and values across heads|the number of parameters in the feed-forward blocks|the number of Transformer layers in the model|the size of the vocabulary used by the tokenizer
+H|Mixture-of-Experts models:|activate only a subset of expert sub-networks for each token|activate every single expert for every token in the sequence|contain no experts at all and use one big dense network|use a single shared layer that processes all tokens identically
+H|The training loss of a decoder-only language model is:|cross-entropy on next-token prediction|mean squared error on embeddings|hinge loss|triplet loss
+H|Perplexity equals:|the exponential of the average negative log-likelihood per token|the logarithm of the average training loss per batch|the classification accuracy on the test set|the arithmetic mean of the token probabilities
+H|Chinchilla-style scaling laws suggest that, for a fixed compute budget:|model size and training tokens should be scaled together|bigger models are always better regardless of data|more training data never helps beyond a point|the number of training tokens is irrelevant
+H|Neural scaling-law studies found that loss falls as a power law in:|model size, data and compute|hardware brand only|the number of layers only|random seeds
+H|"Emergent abilities" of LLMs refers to:|capabilities that seem to appear only at larger scale|software bugs that only show up in large models|training collapse that appears when models grow large|quantisation errors that accumulate across layers
+H|An RLHF reward model is trained on:|human preference comparisons between model outputs|next-token targets taken from raw internet text|pairs of images and their text captions|accuracy labels on multiple-choice benchmarks
+H|In RLHF, PPO is used to:|optimise the policy against the reward model with a clipped objective|train the reward model on pairs of human preference comparisons|tokenise the raw text before it is fed into the model during training|prune the network after supervised fine-tuning has finished
+H|Direct Preference Optimization (DPO):|optimises preferences directly without a separate reward model or RL loop|requires full PPO training against a separate learned reward model|uses no preference data at all and trains only on raw text corpora|requires image inputs alongside the text prompts and answers
+H|The KL penalty used in RLHF prevents:|the policy drifting too far from the reference model|the tokens in the vocabulary from overfitting|the generated outputs from becoming very long|the weights from being quantised to low precision
+H|In LoRA, the rank r controls:|the capacity of the low-rank update|the batch size used during fine-tuning|the context length the model can read|the vocabulary size of the tokenizer
+H|QLoRA combines:|a 4-bit quantised base model with LoRA adapters|pruning with distillation to shrink the model|retrieval with human feedback to ground answers|mixture-of-experts with direct preference optimisation
+H|Prompt-tuning and prefix-tuning learn:|continuous prompt vectors while the model stays frozen|all of the model weights while the prompt is fixed|new tokenizers for every downstream task|new datasets generated by the model itself
+H|Compared with BM25, dense embedding retrieval is better at:|capturing semantic similarity rather than exact term overlap|exact keyword matching better than lexical search|speed on tiny corpora with few documents|ignoring the meaning of the query entirely
+H|Hybrid search combines:|lexical search such as BM25 with vector search|two separate vector databases queried together|two different LLMs asked the same question|a CPU and a GPU used for the same query
+H|HNSW indexes for approximate nearest-neighbour search are based on:|hierarchical navigable small-world graphs|hash tables built over exact word matches only|k-d trees built on the raw text of documents|support vector machines trained on embeddings
+H|A cross-encoder reranker:|jointly encodes the query and document to score relevance more accurately|embeds the query and the document separately in order to be faster|skips encoding altogether and compares the raw strings character by character|builds the vector index that is used for the first retrieval pass
+H|Increasing the tokenizer vocabulary size generally:|shortens sequences but enlarges the embedding matrix|has no effect on sequence length or memory|shrinks the embedding matrix and lengthens sequences|removes the need for sub-word tokenisation entirely
+H|Byte-level BPE has the advantage that it:|can encode any text without unknown tokens|needs no vocabulary of any kind to work|only works for text written in English|cannot encode emojis or rare symbols at all
+H|Gradient accumulation is used to:|simulate a larger batch size by summing gradients over several steps|clip the gradients so that their norm stays within a fixed limit|shuffle the order of the training data between epochs|decay the learning rate gradually as training proceeds
+H|ZeRO and FSDP save memory by:|sharding optimiser states, gradients and parameters across GPUs|compressing the dataset so it fits in memory|shortening the prompts that are fed to the model|dropping tokens from every sequence in the batch
+H|Speculative decoding speeds up inference by:|letting a small draft model propose tokens that the large model verifies|pruning the large model until it is small enough to be fast|quantising the prompt to fewer bits per token|caching the prompts of earlier requests for reuse
+H|A subword tokeniser might split the word "unhappiness" into:|pieces such as un, happi and ness|single characters such as u, n, h only|nothing, the word is always kept whole|an image patch of the written word
+V|How many layers did the encoder of the base model in the original 2017 Transformer paper have?|6|12|24|3
+V|In the original base Transformer, the number of attention heads was:|8|12|16|4
+V|A standard Transformer layer has roughly how many parameters, in terms of the model width d?|about 12 times d squared|about d times the vocabulary size|about d cubed divided by 12|about 2 times d plus 12
+V|Sinusoidal positional encodings use wavelengths that form:|a geometric progression|an arithmetic progression|a constant value|random values
+V|Dividing attention logits by the square root of d_k is motivated by the fact that:|the variance of a dot product grows linearly with d_k|the memory used by attention grows with d_k in every layer|GPUs can only multiply numbers that are smaller than one|tokens become longer as the key dimension d_k increases
+V|With a KV cache, the attention cost of generating each new token grows:|linearly with the number of cached tokens|quadratically with the cached tokens|not at all|logarithmically with the vocabulary
+V|KV-cache memory per token is proportional to:|2 x layers x heads x head dimension x bytes per value|layers x heads x sequence length x bytes per value|head dimension x bytes per value, regardless of depth|2 x bytes per value x vocabulary size
+V|The perplexity of a model that predicts uniformly over a vocabulary of size V equals:|V|log V|1|V squared
+V|GPT-2's byte-level BPE vocabulary has about:|50 thousand tokens|5 thousand tokens|500 thousand tokens|5 million tokens
+V|GPT-3 had roughly how many parameters?|175 billion|1.5 billion|17.5 billion|1.75 trillion
+V|BERT-base has roughly how many parameters?|110 million|11 million|1.1 billion|340 million
+V|Word2Vec negative sampling approximates:|the full softmax over the vocabulary|a decision tree|k-means clustering|principal component analysis
+V|Hierarchical softmax reduces the cost of the output layer from O(V) to about:|O(log V)|O(1)|O(V squared)|O(V log V)
+V|The "attention sink" observation in LLMs is that:|the first tokens receive disproportionately large attention|the last token in the sequence is always ignored|attention is spread perfectly uniformly over all tokens|attention weights are always exactly zero for the first token
+V|RoPE gives relative position information because:|the dot product of rotated queries and keys depends on the position difference|it looks up each position in a learned table of position vectors|it adds a fixed bias term to the scores that grows with distance|it masks out all of the tokens that are far from the query token
+V|With top-2 routing, a Mixture-of-Experts layer uses far less compute per token than a dense model of the same total size because:|only two experts are active for each token|every expert is active|the experts are removed at inference|there is only one expert
+V|Grouped-query attention with 32 query heads and 8 key-value heads shrinks the KV cache by a factor of:|4|8|32|2
+V|At each step, beam search with beam width B and vocabulary size V considers:|B times V candidates and keeps the best B|only B candidates across the whole vocabulary|only V candidates, ignoring the beam|a single candidate, like greedy decoding
+V|Length normalisation in beam search corrects for:|the bias toward shorter sequences caused by summing log-probabilities|a bias toward producing sequences that are too long|the large size of the vocabulary that is being used|memory limits on the GPU while the model is decoding
+V|The InfoNCE contrastive loss used in CLIP-style training:|pulls matched image-text pairs together and pushes mismatched pairs apart|minimises the pixel-level reconstruction error of the images|applies a hinge loss to the class labels of each image|only predicts the next token of each caption in turn
+V|The "lost in the middle" finding about long contexts is that LLMs tend to:|use information at the start and end better than in the middle|use information in the middle of the context best of all|use information at all positions in the context equally well|ignore information at the start of the context entirely
+V|Constitutional AI (as described by Anthropic) trains models using:|a written set of principles to guide AI-generated feedback|only human-written preference labels collected for every example|random reward signals that follow no written principles|no feedback of any kind at any stage of training

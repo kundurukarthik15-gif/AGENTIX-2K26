@@ -1,0 +1,102 @@
+# topic: AI Foundations, History & Ethics
+# prefix: ai
+B|Who is credited with coining the term "artificial intelligence" for the 1956 workshop proposal?|John McCarthy|Alan Turing|Geoffrey Hinton|Claude Shannon
+B|The 1956 workshop that launched AI as a research field was held at which institution?|Dartmouth College|Stanford University|Carnegie Mellon University|Harvard University
+B|The Turing Test is designed to judge whether a machine can:|behave in conversation indistinguishably from a human|solve any arithmetic problem faster than a calculator|store and recall more facts than any human could|win every game of chess against a grandmaster
+B|Which type of learning trains a model using labeled examples?|Supervised learning|Unsupervised learning|Reinforcement learning|Evolutionary learning
+B|Grouping customers by buying behaviour without any predefined labels is an example of:|Unsupervised learning|Supervised classification|Linear regression|Reinforcement learning
+B|Predicting the selling price of a house from its size and location is a:|Regression problem|Clustering problem|Classification problem|Ranking problem
+B|Deciding whether an email is spam or not spam is a:|Classification problem|Regression problem|Clustering problem|Compression problem
+B|What does NLP stand for in the context of AI?|Natural Language Processing|Neural Layer Programming|Numerical Logic Processing|Network Learning Protocol
+B|What does CNN usually stand for in deep learning?|Convolutional Neural Network|Cyclic Node Network|Conditional Neural Number|Connected Neuron Node
+B|Which research lab built AlphaGo, the program that defeated Go champion Lee Sedol?|DeepMind|Netflix Research|Intel Labs|Oracle Labs
+B|In 1997, IBM's Deep Blue became famous for defeating which chess world champion?|Garry Kasparov|Magnus Carlsen|Viswanathan Anand|Anatoly Karpov
+B|A chatbot is software mainly designed to:|simulate conversation with users|compress video files for streaming|encrypt network traffic between servers|schedule processes on the CPU
+B|In machine learning, the data used to teach a model is called the:|training data|source code|hardware log|license file
+B|Data held back to measure how well a model works on unseen examples is called the:|test set|training set|loss curve|gradient
+B|Which of these is a popular Python library for classical machine learning?|scikit-learn|Bootstrap Grid|jQuery Mobile|Laravel Blade
+B|Which of the following is NOT a recognised type of machine learning?|Compiled learning|Supervised learning|Unsupervised learning|Reinforcement learning
+B|In machine learning, a "feature" is:|an input variable used to make a prediction|the final prediction produced by the model|the hardware used to train the model|a software bug found during testing
+B|In supervised learning, a "label" is:|the correct output for a training example|the name of the file holding the dataset|a type of layer inside a neural network|the speed at which the model learns
+B|A model that performs very well on training data but poorly on new data is said to be:|overfitting|underfitting|converged|normalised
+B|Converting spoken audio into written text is called:|speech recognition|image segmentation|data warehousing|object tracking
+B|Which AI field enables computers to interpret and understand images and video?|Computer vision|Cryptography|Compiler design|Network routing
+B|Self-driving cars mainly use cameras, radar and lidar to:|perceive their surroundings|play music for the passengers|print documents while driving|charge the car battery faster
+B|Artificial neural networks are loosely inspired by:|the neurons of the brain|electrical power grids|library catalogues|road networks
+B|What does GPU stand for?|Graphics Processing Unit|General Purpose Utility|Graphical Program Updater|Global Processing Unit
+B|Why are GPUs widely used for training deep learning models?|They perform many calculations in parallel|They have unlimited memory capacity built in|They need no electricity to operate|They remove the need for any training data
+B|"Big data" is often described by volume, velocity and:|variety|virality|verbosity|vacancy
+B|Generative AI is best described as AI that:|creates new content such as text, images or audio|only sorts and filters existing database records|only monitors network traffic for intrusions|only compresses large files to save storage
+B|ChatGPT is an example of a:|large language model based chatbot|relational database management system|desktop operating system for laptops|web browser for viewing websites
+B|What does the abbreviation "AI" stand for?|Artificial Intelligence|Automated Interface|Analytical Integration|Applied Informatics
+B|Suggested videos on a streaming platform are an example of a:|recommendation system|battery indicator|file compression utility|screen brightness control
+I|Alan Turing proposed his famous imitation game in which 1950 paper?|Computing Machinery and Intelligence|A Mathematical Theory of Communication|On Computable Numbers|Perceptrons
+I|The first mathematical model of an artificial neuron (1943) was proposed by:|McCulloch and Pitts|Rosenblatt and Minsky|Hinton and LeCun|Newell and Simon
+I|The Perceptron learning machine (1958) was invented by:|Frank Rosenblatt|Marvin Minsky|John Hopfield|Yann LeCun
+I|The periods of reduced funding and interest in AI during the 1970s and late 1980s are known as:|AI winters|AI springs|data droughts|neural eclipses
+I|Expert systems of the 1980s mostly relied on:|hand-written if-then rules from domain experts|deep convolutional networks|unsupervised clustering of images|reinforcement learning with self-play
+I|Which search algorithm is guaranteed to find the shortest path in an unweighted graph?|Breadth-first search|Depth-first search|Greedy best-first search|Hill climbing
+I|A* search ranks nodes using the evaluation function f(n) equal to:|g(n) + h(n)|g(n) - h(n)|g(n) multiplied by h(n)|h(n) alone
+I|A heuristic is "admissible" in A* search when it:|never overestimates the true cost to the goal|always equals the true cost to the goal|is always zero for every node|always exceeds the cost so far
+I|In supervised learning, "ground truth" means:|the verified correct outputs for the data|the model's own predicted outputs|the initial random weights|the validation loss value
+I|The main goal of a reinforcement learning agent is to:|learn a policy that maximises cumulative reward|minimise the distance within each cluster|reduce the number of dimensions of the images|label unlabelled text with topic tags
+I|Which of the following is an unsupervised learning task?|Clustering|Spam classification|House price regression|Labelled sentiment analysis
+I|Semi-supervised learning combines:|a little labelled data with a lot of unlabelled data|only labelled data collected from a single source|only reward signals received from an environment|two supervised models that are trained separately
+I|Transfer learning means:|reusing a model trained on one task as the starting point for another|copying all data from one server to another over a network|converting a trained model from one file format into another|training a model from scratch without using any data at all
+I|The "No Free Lunch" theorem implies that:|no single learning algorithm is best for every problem|all algorithms perform identically on every problem|more data always guarantees better accuracy|deep learning always beats other methods
+I|Which of these is an ethical concern directly linked to training data?|Dataset bias causing unfair outcomes|Higher clock speed on the processor|A larger display on the developer's desk|Lower cloud storage prices per gigabyte
+I|Explainable AI (XAI) mainly aims to:|make model decisions understandable to humans|make models run faster on cheaper hardware|shrink model files so they fit on phones|encrypt model weights against theft
+I|Which EU regulation takes a risk-based approach to regulating AI systems?|The EU AI Act|PCI DSS|HIPAA|The Sarbanes-Oxley Act
+I|In the name GPT, the letter G stands for:|Generative|General|Graph|Gradient
+I|A "rational agent" in AI is one that:|acts to maximise its expected performance measure|always acts at random to avoid predictability|never uses sensors so it stays unbiased|only obeys fixed commands given by its designer
+I|In the PEAS framework for describing agents, the S stands for:|Sensors|Software|Search|Supervision
+I|In a sequential environment, the agent's current decision:|can affect all of its future decisions|has no effect on any later decision|only changes how its sensors are calibrated|resets the world to its initial state each step
+I|Which of these is a fully observable environment for an agent?|A game of chess|A hand of poker|Driving in dense fog|Trading with hidden information
+I|Minimax search is mainly used for:|two-player zero-sum games|segmenting images pixel by pixel|indexing records inside a database|synthesising speech from written text
+I|Alpha-beta pruning is used to:|skip branches in minimax without changing the result|deepen the game tree artificially to find better moves|randomise the moves chosen at every game step|train the evaluation neural network more quickly
+I|The original AlphaGo was trained using:|supervised learning on human games plus self-play reinforcement learning|only handcrafted rules written by Go masters and engineers|unsupervised clustering of millions of recorded board positions|genetic algorithms that evolved move-selection strategies over generations
+I|AlphaFold is best known for predicting:|3D protein structures from amino-acid sequences|future stock prices from historical market charts|regional weather patterns from satellite images|spoken-language translations from raw audio streams
+I|Which metric describes the overall fraction of predictions a classifier gets right?|Accuracy|Latency|Throughput|Bandwidth
+I|A model too simple to capture the patterns in the data suffers from:|underfitting|overfitting|data leakage|label noise
+I|Data leakage happens when:|information from outside the training data improperly influences training|the trained model is accidentally copied onto too many servers|graphics processors overheat and corrupt the training run|labels are shuffled at random before the data is split
+I|"Hallucination" in generative AI refers to:|confident output that is fabricated or factually wrong|visual glitches caused by a failing graphics card|the model politely refusing to answer a question|generated images that come out at low resolution
+I|Which company released the Transformer-based BERT language model in 2018?|Google|Microsoft|Amazon|Apple
+I|The 2012 ImageNet victory of AlexNet is credited with igniting:|the deep learning boom in computer vision|the invention of the modern internet browser|the first AI winter of the 1970s|the arrival of practical quantum computers
+I|Federated learning trains models by:|keeping raw data on devices and sharing only model updates|pooling all raw data on one central server for training|training only on synthetic data generated by a simulator|using no training data and relying on hand-made rules
+I|AI that could match human ability across virtually any intellectual task is called:|Artificial General Intelligence|Narrow Artificial Intelligence|a Rule-Based Expert System|Robotic Process Automation
+I|Almost all AI systems deployed today are best classified as:|narrow (weak) AI|artificial super intelligence|sentient AI|conscious AI
+H|John Searle's Chinese Room argument was meant to show that:|running a program alone does not suffice for genuine understanding|machines can never perform calculations|consciousness is always computable|the Turing Test is a sufficient proof of understanding
+H|The "frame problem" in classical AI is about:|representing efficiently what stays unchanged when an action happens|rendering smooth video frames for an AI game agent in real time|splitting a large training dataset into frames for batch training|counting how many frames per second a vision model can process
+H|In logic-based AI, the resolution rule is mainly used for:|proving unsatisfiability by refutation|optimising smooth numerical objective functions|clustering large collections of records|sampling values from probability distributions
+H|Uniform-cost search expands the node with the lowest path cost g(n). Which statement is correct?|It is optimal when all step costs are non-negative|It uses a heuristic to guide the search|It is incomplete on finite graphs|It always needs less memory than depth-first search
+H|Hill climbing can get stuck at:|local maxima, plateaus and ridges|only the global maximum|only the starting state|nowhere, since it is globally optimal
+H|Simulated annealing escapes local optima by:|sometimes accepting worse moves with a probability that decreases over time|restarting the search from scratch exactly once at the beginning|never moving to a state that is worse than the current one|computing the exact gradient of the objective at every step
+H|In a genetic algorithm, "crossover" means:|combining parts of two parent solutions to create offspring|randomly flipping a single bit in one parent solution|deleting the least fit individual from the population|sorting the whole population by its fitness scores
+H|A Markov Decision Process is defined by states, actions, transition probabilities, rewards and a:|discount factor|convolution kernel|attention matrix|dropout rate
+H|The Bellman optimality equation writes the value of a state as:|the maximum over actions of reward plus discounted next-state value|the average of every reward the agent has ever received|the minimum of all future costs along a single trajectory|the sum of all gradients computed during network training
+H|Q-learning is best classified as:|an off-policy temporal-difference control method|an on-policy Monte Carlo prediction method|a model-based dynamic programming planner|a supervised regression method on labelled data
+H|Which technique is commonly used to balance exploration and exploitation in RL?|Epsilon-greedy action selection|Batch normalisation of the hidden layers|Dropout applied to the policy network|Early stopping on the validation reward
+H|The "curse of dimensionality" refers to:|data becoming sparse and distances less meaningful as dimensions grow|internet speeds slowing down when datasets become very large|neural networks growing far too many layers to train|computers being unable to store integer values accurately
+H|The universal approximation theorem states that:|a one-hidden-layer network with a suitable non-linearity can approximate any continuous function on a compact set|any neural network, however large, can be trained to optimality in polynomial time|a network with more hidden layers always generalises better than a shallower one|a feedforward network with a single hidden layer can never represent the XOR function
+H|Which logical function famously cannot be learned by a single-layer perceptron?|XOR|AND|OR|NOT
+H|Goodhart's law, often cited for AI metrics, states that:|when a measure becomes a target it stops being a good measure|the algorithm with the lowest latency is always the best choice|models always improve when they are given more training data|a high accuracy score automatically guarantees a fair outcome
+H|Which fairness criterion demands equal true positive rates across groups?|Equal opportunity|Demographic parity|Calibration within groups|Counterfactual fairness
+H|Differential privacy guarantees that:|any one person's presence changes the output distribution only slightly|no personal data is ever stored anywhere in the whole system|a trained model can never overfit to its training data|all of the data is encrypted while it sits on the disk
+H|The "alignment problem" in AI safety concerns:|making AI pursue goals consistent with human intentions and values|aligning columns of text neatly in automatically generated reports|matching the clock frequencies of GPUs in a training cluster|balancing the request load evenly across a fleet of servers
+H|Which 1956 program by Newell and Simon is often called the first AI program?|Logic Theorist|Samuel's Checkers|Shakey Robot|MYCIN System
+H|ELIZA, the 1966 chatbot imitating a psychotherapist, was created by:|Joseph Weizenbaum|Terry Winograd|Edward Feigenbaum|Herbert Simon
+V|Moravec's paradox observes that:|reasoning needs little computation while sensorimotor skills need enormous computation|computers can never carry out formal mathematical reasoning at any scale|robots are always cheaper to build and run than human workers|perception and movement are the easiest problems for machines to solve
+V|In PAC learning with a finite hypothesis class in the realisable case, the required sample size grows with the hypothesis-class size:|logarithmically|linearly|quadratically|not at all
+V|The VC dimension of linear classifiers (hyperplanes) in d-dimensional space is:|d + 1|d|2d|d squared
+V|Value iteration converges for a discounted MDP (gamma below 1) because the Bellman operator is:|a gamma-contraction in the max norm|a linear identity map|non-expansive only in the L1 norm|an unbounded operator
+V|Deciding whether a propositional formula is satisfiable (SAT) is:|NP-complete|solvable in polynomial time|undecidable|only PSPACE-complete
+V|The time complexity of plain minimax with branching factor b and depth m is:|O(b^m)|O(b times m)|O(m^b)|O(log(b^m))
+V|With perfect move ordering, alpha-beta pruning reduces the effective search cost to about:|O(b^(m/2))|O(b^m)|O(b times m)|O(m log b)
+V|If a heuristic is consistent, then A* graph search:|never needs to re-expand a closed node|may be incomplete|always expands more nodes than Dijkstra|requires the heuristic to be zero everywhere
+V|Solomonoff induction is best described as:|an incomputable but theoretically optimal prediction scheme based on algorithmic probability|a practical convolutional network architecture widely used for large-scale image recognition|a deep reinforcement learning algorithm that learns policies from pixel inputs|a fast clustering method for very large high-dimensional datasets
+V|The Kolmogorov complexity of a string is:|the length of the shortest program that outputs it|its Shannon entropy measured per symbol|its size after being compressed with gzip|the number of distinct characters in it
+V|Which statement about the halting problem is correct?|No algorithm can decide halting for every program and input|It is decidable for all programs containing loops|It is solvable in exponential time|It is undecidable only on quantum computers
+V|In Bayesian networks, d-separation is used to determine:|which conditional independences the graph implies|the best learning rate for training the network|the number of free parameters in the model|the magnitude of gradients during training
+V|The policy gradient theorem lets us estimate the gradient of expected return without:|differentiating the state distribution (the environment dynamics)|collecting any sampled trajectories from the environment at all|having a differentiable parameterised policy with trainable weights|observing any reward signal after taking each action
+V|A Pareto-optimal solution in multi-objective optimisation is one that:|cannot improve any objective without worsening another|is the best possible value on every objective at once|has the median value across all of the objectives|was discovered through a purely random search procedure
+V|The minimum description length (MDL) principle prefers the hypothesis that:|minimises the description length of the model plus the data given the model|maximises the number of parameters so the data is fit exactly|ignores the observed data and relies on the prior alone|has the highest possible variance across all datasets

@@ -1,0 +1,132 @@
+# topic: Deep Learning
+# prefix: dl
+B|An artificial neuron computes:|a weighted sum of its inputs passed through an activation function|only the largest value among all of the inputs it receives|the average of the labels in the current mini-batch|a database query that returns the stored weights
+B|Which layer of a neural network receives the raw input data?|The input layer|The output layer|A hidden layer|A pooling layer
+B|The layers between the input and output layers are called:|hidden layers|label layers|buffer layers|output layers
+B|A neural network with many hidden layers is called a:|deep neural network|shallow decision tree|linear model|lookup table
+B|The ReLU activation function outputs:|max(0, x)|1 / (1 + e^-x)|tanh(x)|x squared
+B|The sigmoid activation function outputs values between:|0 and 1|-1 and 1|0 and infinity|minus infinity and infinity
+B|Softmax is typically used in the output layer for:|multi-class classification probabilities|plain regression of continuous target values|unsupervised clustering of the input samples|randomly dropping units while training
+B|Which activation is typically used for the output of a binary classifier?|Sigmoid|ReLU|Identity|Max pooling
+B|Backpropagation is used to:|compute gradients so the weights can be updated|collect more labelled data for the next epoch|draw graphs of the loss after every epoch|label images that have not been annotated yet
+B|One epoch is:|one full pass through the training dataset|processing one single mini-batch of samples|updating one single weight in the network|training one individual layer of the network
+B|Batch size is:|the number of samples processed before each weight update|the total number of epochs run during training|the number of layers stacked in the network|the number of distinct classes in the dataset
+B|A loss function measures:|how far predictions are from the true values|the total size of the trained model in memory|the size of the dataset used for training|the step size used when updating the weights
+B|Which loss function is typical for regression?|Mean squared error|Binary cross-entropy|Categorical hinge loss|Gini impurity score
+B|Which loss function is typical for classification?|Cross-entropy|R-squared|Silhouette score|RMSE
+B|Adam is:|an adaptive learning-rate optimisation algorithm|a type of convolutional layer for images|a labelled dataset of handwritten digits|a loss function used for classification
+B|TensorFlow and PyTorch are:|deep learning frameworks|relational databases|web servers|operating systems
+B|PyTorch was originally developed by:|Meta (Facebook) AI Research|Google Brain and DeepMind|Microsoft Research in Redmond|IBM Research's Watson lab
+B|TensorFlow was originally developed by:|Google Brain|Meta AI Research|Amazon Web Services|Nvidia Research
+B|Keras is:|a high-level API for building neural networks|a specialised type of GPU for training|a labelled dataset of natural photographs|an optimiser that adapts the learning rate
+B|Convolutional neural networks are mainly used for:|image and other grid-like data|only plain tabular data rows|only raw audio recordings|only free-form text documents
+B|A convolutional layer works by:|sliding filters (kernels) across the input|looking values up in a fixed table of weights|sorting the input values from smallest to largest|joining database tables on shared key columns
+B|Pooling layers are used to:|reduce the spatial size of feature maps|increase the resolution of the input image|attach class labels to each feature map|encrypt the features before they are stored
+B|Max pooling keeps, for each window:|the maximum value|the average value|the minimum value|the sum of values
+B|Recurrent neural networks are designed for:|sequential data such as text or time series|static images of a fixed resolution only|tabular data with independent rows only|building indexes for relational databases
+B|LSTM stands for:|Long Short-Term Memory|Linear Sequential Time Model|Layered Stochastic Training Method|Large Scale Text Mapper
+B|Dropout is a technique that:|reduces overfitting by randomly switching off neurons during training|speeds up inference by removing layers after training is done|adds extra layers to the network so it becomes deeper|labels data automatically during the training phase
+B|Transfer learning in deep learning usually means:|fine-tuning a pretrained model on a new task|always training a new model entirely from scratch|using a network that has no pretrained weights|training with randomly assigned labels on new data
+B|A GAN consists of:|a generator and a discriminator|a tokenizer and a decoder|a router and a switch|a compiler and a linker
+B|Autoencoders learn to:|compress and then reconstruct their input|classify each input into one of many labels|only cluster the data into groups of similar points|generate synthetic audio clips from text prompts
+B|How many input values does a flattened 28x28 greyscale image have?|784|56|28|1568
+B|Which dataset consists of handwritten digits?|MNIST|ImageNet|CIFAR-10|IMDB reviews
+B|GPU memory most often limits:|the batch size and model size|only the number of epochs|only the labels|the Python version
+B|In a neural network, a weight is:|a learnable parameter that scales an input|the label attached to a training example|the name given to a layer of the network|the loss value computed for one mini-batch
+B|The bias term of a neuron:|lets the activation be shifted|scales the loss by a constant factor|counts the epochs completed so far|stores the labels of the training data
+B|Which technique stops training when the validation loss stops improving?|Early stopping|Dropout|Pooling|Batch normalisation
+B|Data augmentation for images includes operations like:|flipping, rotating and cropping|deleting labels and shuffling classes|converting images into CSV text files|zipping the files into compressed archives
+B|Underfitting in a deep network can often be reduced by:|using a larger, more expressive model|removing layers to make the model smaller|reducing the amount of training data|removing the bias terms from every neuron
+B|A learning rate that is far too high can cause:|the loss to oscillate or diverge|slow but stable convergence|a perfect fit|no learning ever to be needed
+B|ImageNet is:|a large image dataset used for visual recognition benchmarks|a social network for sharing machine learning models|a neural network library for training vision models|a programming language designed for image processing
+I|The vanishing gradient problem means that:|gradients become extremely small in early layers during backpropagation|gradients become infinitely large in the early layers|all of the weights in the network become identical|the training data disappears from memory during training
+I|ReLU helps reduce vanishing gradients because:|its gradient is 1 for positive inputs|it saturates between zero and one|its output is always bounded above|it is a periodic function of its input
+I|The "dying ReLU" problem refers to:|neurons that output zero for all inputs and stop learning|neurons whose outputs explode to very large values|weights that are all strongly negative at the start|input data that is very sparse and mostly zeros
+I|Leaky ReLU differs from ReLU because it:|allows a small non-zero slope for negative inputs|zeroes out every positive input it receives|bounds its output between zero and one|normalises its input to unit variance first
+I|Batch normalisation:|normalises layer inputs across the mini-batch to stabilise training|normalises the labels of each mini-batch before use|prunes the smallest weights at each training step|augments the data with randomly transformed copies
+I|Xavier (Glorot) initialisation aims to:|keep activation variance stable across layers|set every weight in the network to exactly zero|set every weight in the network to exactly one|randomise the labels before every epoch
+I|Initialising all weights to zero makes:|neurons in a layer learn identical features (symmetry problem)|training to converge much faster than usual|the whole model to become sparse automatically|gradients to explode in the first few layers
+I|SGD with momentum:|accumulates a velocity of past gradients to smooth updates|discards every gradient that is close to zero|uses only the sign of the gradient to update|restarts the training randomly after each epoch
+I|The Adam optimiser combines:|momentum with RMSProp-style adaptive learning rates|dropout with pooling to shrink the feature maps|bagging with boosting to combine many weak learners|PCA with k-means to reduce and cluster the inputs
+I|A learning-rate schedule:|changes the learning rate during training|changes the batch size during training|changes the labels during training|schedules the GPU jobs across a cluster
+I|Gradient clipping is used to:|prevent exploding gradients|speed up inference at test time|label unlabelled training data|enlarge a small training dataset
+I|Exploding gradients are most common in:|deep or recurrent networks|linear regression models|k-means clustering runs|shallow decision trees
+I|L2 weight decay:|penalises large weights|removes neurons|increases the learning rate|doubles the epochs
+I|A 3x3 kernel applied to a 5x5 input with stride 1 and no padding gives an output of size:|3x3|5x5|4x4|2x2
+I|The purpose of "same" padding in a convolution is to:|preserve the spatial dimensions|add extra colour channels|shrink the output feature map|normalise the pixel values
+I|How many parameters (including biases) does a conv layer with 3x3 kernels, 3 input channels and 16 filters have?|448|432|144|48
+I|A convolution with stride 2:|moves the filter two pixels at a time, roughly halving the output size|doubles the output height and width compared with stride 1|leaves the output size exactly unchanged compared with stride 1|adds extra channels to the output volume without changing size
+I|1x1 convolutions are mainly used to:|change the channel depth cheaply|detect edges in the input image|enlarge images by interpolation|pool values across neighbouring pixels
+I|Global average pooling:|averages each feature map down to a single value|picks the maximum value of each feature map|flattens the image into a long vector of pixels|resizes the image to a smaller resolution
+I|ResNet introduced:|skip (residual) connections|self-attention blocks|dropout regularisation|max-pooling layers
+I|VGG networks are known for:|stacking many 3x3 convolution layers|using self-attention instead of convolutions|using recurrence over image rows|using capsules with dynamic routing
+I|Inception modules use:|parallel convolutions of different sizes|only residual links between distant layers|only recurrent cells over the image rows|no convolutions, just fully connected layers
+I|YOLO is a model family used for:|real-time object detection|neural machine translation|speech synthesis from text|tabular regression on spreadsheets
+I|Semantic segmentation assigns:|a class label to every pixel|a single label per image|only bounding boxes|a caption per image
+I|U-Net is widely used for:|biomedical image segmentation|neural machine translation|tabular data prediction|automatic speech recognition
+I|A bidirectional RNN processes a sequence:|in both forward and backward directions|from the first token to the last only|from the last token to the first only|in a random order at each step
+I|Compared with an LSTM, a GRU has:|fewer gates and parameters|more gates and parameters|no gating mechanism at all|no memory between time steps
+I|An LSTM cell uses which gates?|input, forget and output gates|encode, decode and merge gates|add and multiply gates|read and write gates
+I|A sequence-to-sequence model is made of:|an encoder and a decoder|an encoder with no decoder|a decoder with no encoder|two independent classifiers
+I|Teacher forcing means:|feeding the ground-truth previous token as input during training|removing the teacher labels from the training dataset|feeding random inputs to the decoder at each step|forcing the decoder to stop generating early
+I|The attention mechanism lets a model:|focus on the most relevant parts of the input|ignore the input and rely only on its memory|read the training data from disk faster|compress its weights to save memory
+I|Embeddings map:|discrete items to dense vectors|vectors to discrete items|images to text only|text to audio only
+I|Word2Vec learns word embeddings by:|predicting words from their context (or the reverse)|counting how many letters each word contains|clustering similar images by their pixels|sorting all words alphabetically in the corpus
+I|In Keras, model.compile() is used to specify:|the optimiser, loss and metrics|the dataset used for training|the GPU used for computation|the file path of the saved model
+I|In PyTorch, loss.backward() computes:|gradients of the loss with respect to the parameters|the numerical value of the loss for the current batch|the next mini-batch to load from disk|the optimiser step that updates the weights
+I|In PyTorch, optimizer.zero_grad() is called to:|clear the accumulated gradients|set all the weights to zero|set the loss value to zero|reset the dataset iterator
+I|torch.no_grad() is used to:|disable gradient tracking, e.g. during inference|turn off the GPU to save electricity during inference|speed up the backward pass in training|save the trained model to disk
+I|In PyTorch, model.eval():|sets dropout and batch norm layers to evaluation behaviour|computes accuracy on the validation set automatically|deletes the model from memory after use|trains the model for one extra epoch on the test data
+I|Mixed precision training uses:|lower-precision floats (such as FP16) together with FP32 where needed|only 8-bit integers throughout every layer of the whole network|only 64-bit doubles everywhere to maximise numerical accuracy|no floating-point numbers at all, just fixed-point arithmetic
+I|Model checkpointing means:|saving weights during training so it can be resumed|deleting old weights to free up disk space|encoding the labels as one-hot vectors|pruning layers that no longer improve loss
+I|Compared with fine-tuning, feature extraction with a pretrained model:|keeps the pretrained weights frozen|updates every pretrained weight|deletes the pretrained weights|retrains from scratch
+I|Class imbalance in deep learning can be handled with:|class weights or oversampling|using larger convolution kernels|training for fewer epochs only|removing all bias terms
+I|Image normalisation typically means:|scaling pixel values, e.g. to 0-1 or by mean and standard deviation|adding random Gaussian noise to every single pixel of each image|converting every image to greyscale by dropping colour channels|applying lossy JPEG compression to each image before training
+I|What is the softmax of the vector [1, 1, 1]?|[1/3, 1/3, 1/3]|[0.5, 0.25, 0.25]|[0.2, 0.3, 0.5]|[0.6, 0.2, 0.2]
+I|What is the binary cross-entropy (natural log) for a true label of 1 and a predicted probability of 0.5?|about 0.693|about 0.301|about 1.386|about 0.500
+I|Multi-label classification typically uses an output layer with:|a sigmoid for each label|a single softmax|a linear activation|an argmax layer
+H|How many parameters (with bias) does a dense layer from 100 inputs to 50 units have?|5050|5000|150|100
+H|Two stacked 3x3 convolutions (stride 1) have a receptive field of:|5x5|6x6|9x9|3x3
+H|Subtracting the maximum logit before computing softmax is done to:|avoid numerical overflow without changing the result|speed up the computation of the exponentials|change the output probabilities toward uniform|centre the outputs around zero for stability
+H|For softmax with cross-entropy, the gradient with respect to the logits is:|predicted probabilities minus the one-hot target|predicted probabilities times the target|the logarithm of the probabilities|the sum of the logits
+H|He (Kaiming) initialisation is designed mainly for:|ReLU activations|sigmoid activations|softmax outputs|linear regression
+H|Layer normalisation differs from batch normalisation because it:|normalises across the features of each sample rather than across the batch|normalises each feature across all epochs of the training run|normalises across the layers of the whole network|normalises only the target labels of each mini-batch
+H|Transformers prefer LayerNorm over BatchNorm mainly because it:|does not depend on batch size or variable sequence lengths|is always cheaper to compute than batch normalisation|needs the labels of each example to work|has no learnable scale or shift parameters
+H|Residual connections help deep networks train because:|gradients can flow directly through the identity path|they reduce the depth of the network to one layer|they add extra pooling to every layer|they shrink the weights to exactly zero
+H|Depthwise separable convolutions cut computation by:|separating spatial filtering from channel mixing|removing all of the channels entirely|adding a pooling layer after every convolution|applying dropout inside every convolution
+H|Dilated convolutions:|enlarge the receptive field without extra parameters or downsampling|shrink the kernel so that it covers fewer pixels of the input|increase the stride so that more positions are skipped|remove the padding from the borders of the input image
+H|Transposed convolutions are mainly used for:|upsampling feature maps|downsampling feature maps|classifying images|computing attention
+H|With inverted dropout and rate p = 0.5, activations kept during training are scaled by:|2 (that is 1 / (1 - p))|0.5 (that is p itself)|1 (no scaling is needed)|0.25 (that is p squared)
+H|Label smoothing:|replaces hard 0/1 targets with softened values to reduce overconfidence|removes the labels so the model is trained without supervision|makes the targets harder by adding extra artificial classes|augments the images with random crops, flips and rotations
+H|The lottery ticket hypothesis suggests that:|dense networks contain sparse subnetworks that can train to similar accuracy|all of the weights in a network are always required|pruning always hurts accuracy by a large margin|training should always use a lottery-style sampling of rows
+H|Knowledge distillation trains:|a small student model to imitate a larger teacher|an image compressor to shrink photographs|a quantiser to lower weight precision|a data scaler to normalise input features
+H|Quantisation of a neural network means:|reducing the numerical precision of weights and activations|increasing the number of layers in the network|removing whole layers from the network|increasing the number of bits in each label
+H|Neural architecture search aims to:|automate the design of network architectures|label very large datasets completely automatically|prune rows from the training dataset|choose the cheapest GPU for training
+H|Increasing the batch size while keeping the learning rate fixed generally:|reduces the noise of the gradient estimates|increases the noise of the gradient estimates|has no effect at all|makes training impossible
+H|The linear scaling rule suggests that when the batch size is multiplied by k, the learning rate should be:|multiplied by k|divided by k|kept the same|squared
+H|Very large batch training is often reported to generalise worse because it tends to find:|sharper minima|flatter minima|no minima|only saddle points
+H|A ResNet-50 bottleneck block uses which sequence of convolutions?|1x1, then 3x3, then 1x1|three consecutive 3x3 convolutions|two consecutive 5x5 convolutions|pooling layers only, with no convolutions
+H|Gradient checkpointing trades:|extra computation for lower memory use|memory for higher accuracy of the model|accuracy for faster inference time|speed for more training data
+H|In GANs, "mode collapse" means that:|the generator produces only a limited variety of outputs|the discriminator becomes too weak to be trained at all|training ran for far too many epochs in total|all gradients are exactly zero throughout training
+H|Wasserstein GANs improve stability by using:|an earth-mover distance with a Lipschitz-constrained critic|plain binary cross-entropy with a sigmoid critic|k-means clustering of the real and fake samples|a hinge loss computed directly on the class labels
+H|A variational autoencoder is trained by optimising:|the ELBO (reconstruction term plus KL regularisation)|only the mean squared error of the reconstruction|only the cross-entropy of the class labels|an adversarial loss from a separate discriminator
+H|Why is the sigmoid activation rarely used in deep hidden layers today?|its gradient saturates toward zero for large positive or negative inputs|it is not differentiable at any point of its domain, so gradients fail|it outputs only whole numbers, which makes gradients meaningless|it can only be evaluated when the inputs carry class labels
+V|The evidence lower bound (ELBO) is a lower bound on:|the log marginal likelihood of the data|the KL divergence of the posterior|the gradient norm of the encoder|the classification accuracy of the decoder
+V|The reparameterisation trick makes it possible to:|backpropagate through a sampling step in a VAE|sample from the posterior distribution much faster|train GANs without a discriminator network|prune the encoder after training finishes
+V|Diffusion models generate data by:|learning to reverse a gradual noising process|playing an adversarial game between two networks|clustering the training data into prototypes|compressing the training data into a codebook
+V|The neural tangent kernel describes:|the training dynamics of infinitely wide networks|the tangent functions used inside activations|how convolution kernels respond to image edges|the quantisation of weights to few bits
+V|The "double descent" phenomenon is that:|test error can fall again as model size grows past the interpolation threshold|test error always keeps rising as the model size is increased further|it only occurs in linear models, never in deep neural networks|training error also rises steadily as the model size is increased
+V|At inference time, batch normalisation uses:|running estimates of the mean and variance collected in training|the mean and variance computed from the current test batch|a fixed zero mean and unit variance for every feature|the median and range of the examples in the current batch
+V|How many multiply-accumulates does a 3x3 convolution with 16 input and 32 output channels need for a 10x10 output map (no bias)?|460,800|46,080|4,608|14,400
+V|The function computed by a ReLU network is:|piecewise linear|smooth everywhere|periodic|discontinuous
+V|Adam applies bias correction because:|its moment estimates start at zero and are biased early in training|it needs to inject extra noise into the parameter updates|it makes the training loop run faster on modern GPUs|it removes the momentum term from the update entirely
+V|AdamW differs from Adam in that it:|decouples weight decay from the gradient-based update|removes the momentum term from every update|removes the second-moment variance estimate|uses a much larger default learning rate
+V|The derivative of ReLU at exactly x = 0 is:|undefined (a sub-gradient is chosen by convention)|exactly 1 (the slope of the positive side)|exactly -1 (the slope of the negative side)|infinite (the function has a sharp spike)
+V|Cross-entropy is preferred over MSE for sigmoid outputs in classification because it:|avoids tiny gradients when saturated predictions are confidently wrong|is far cheaper to compute than squared error on modern GPUs and TPUs|has gradients that never depend on the predicted probability at all|uses much less memory than squared error during backpropagation
+V|Exploding gradients in vanilla RNNs arise mainly from:|repeated multiplication by the recurrent weight matrix|having far too much training data in every single batch|the bias terms that are added at each time step|pooling layers inserted between consecutive time steps
+V|Orthogonal initialisation of recurrent weights helps by:|preserving gradient norms over many time steps|speeding up disk reads during data loading|increasing the variance of the hidden states|making all recurrent weights sparse
+V|The straight-through estimator:|passes gradients through a non-differentiable operation as if it were the identity|prunes the network by deleting every weight that is close to zero|clips the gradient norm to a fixed maximum value before updating|removes the loss function from the backward pass altogether
+V|Gumbel-softmax provides:|a differentiable approximation to sampling discrete variables|a very fast sorting method for large numeric arrays|a pooling operator for convolutional networks|a weight quantisation scheme for deployment
+V|Capsule networks aim to:|preserve part-whole spatial relationships using vector outputs|cut the number of training epochs needed in half|cluster the data without using any labels|process only audio signals instead of images
+V|Spectral normalisation constrains:|the largest singular value of weight matrices (a Lipschitz bound)|the dropout rate that is applied during training|the batch size used for each mini-batch|the bias values added to every neuron
+V|The noise scale of SGD is roughly proportional to:|the learning rate divided by the batch size|the learning rate times the batch size|the batch size alone|the learning rate squared

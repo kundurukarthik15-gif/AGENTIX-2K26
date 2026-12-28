@@ -1,0 +1,5 @@
+{
+  "name": "ProctorDesk",
+  "description": "Fullscreen proctored classroom quiz platform with special ID login, live timer, tab-switch monitoring, server-side grading, and an admin dashboard.",
+  "requestFramePermissions": []
+}

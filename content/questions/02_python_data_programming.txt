@@ -1,0 +1,112 @@
+# topic: Python, NumPy & pandas
+# prefix: py
+B|Which keyword is used to define a function in Python?|def|func|function|define
+B|Which symbol begins a single-line comment in Python?|#|//|--|/*
+B|What does 3 / 2 evaluate to in Python 3?|1.5|1|2|0.5
+B|What does 7 // 2 evaluate to in Python?|3|3.5|4|2
+B|What does 7 % 3 evaluate to in Python?|1|2|0|3
+B|Which of these Python data types is immutable?|tuple|list|dict|set
+B|How do you create an empty list in Python?|[]|{}|()|<>
+B|Which built-in function returns the number of items in a list?|len()|size()|count()|length()
+B|What is the result of "ab" * 3 in Python?|ababab|ab3|ab ab ab|an error
+B|Which Python library is mainly used for fast numerical arrays?|NumPy|Flask|Pygame|Requests
+B|Which library provides the DataFrame data structure?|pandas|NumPy|Matplotlib|Pillow
+B|Which library is the standard foundation for plotting in Python?|Matplotlib|Pillow|Django|SQLAlchemy
+B|What is pip used for in Python?|Installing Python packages|Compiling C programs|Formatting source code|Running web servers
+B|Which file extension do Python scripts normally use?|.py|.pt|.pyt|.python
+B|What is the index of the first element of a Python list?|0|1|-1|It depends on the list
+B|Which statement pair is used to handle exceptions in Python?|try and except|catch and throw|on and error|begin and rescue
+B|Which keyword brings a module into a Python program?|import|include|using|require
+B|Which of these is a valid Python variable name?|my_var|2var|my-var|class
+B|Jupyter Notebook is mainly used for:|mixing runnable code, text and charts|hosting large relational databases online|editing and rendering video footage|routing network traffic between servers
+B|Which list method adds an item to the end of the list?|append()|add()|push_back()|insert_end()
+B|What does bool(0) return in Python?|False|True|None|0
+B|Which built-in Python type stores key-value pairs?|dict|list|tuple|range
+B|What does list(range(3)) produce?|[0, 1, 2]|[1, 2, 3]|[0, 1, 2, 3]|[3]
+B|Which loop keeps repeating while a condition stays true?|while|foreach|repeat|loop
+B|What does len("hello") return?|5|4|6|"hello"
+B|In pandas, which method shows the first five rows of a DataFrame by default?|head()|top()|first()|peek()
+B|Which pandas function reads a CSV file into a DataFrame?|read_csv()|load_table()|open_csv()|import_csv()
+B|What is the main array type of NumPy called?|ndarray|matrix_list|vector|tensorbox
+B|What does the statement import numpy as np do?|Imports NumPy under the short name np|Installs NumPy from the internet|Deletes NumPy from the system|Renames a file called numpy
+B|Which operator checks whether two values are equal in Python?|==|=|===|eq
+B|Which Python type represents text?|str|int|bool|bytes
+B|Which function reads a line typed by the user from the keyboard?|input()|scan()|read()|get()
+B|Which Python data type represents the values True and False?|bool|bit|flag|logic
+I|What does [x*x for x in range(4)] produce?|[0, 1, 4, 9]|[1, 4, 9, 16]|[0, 1, 2, 3]|[0, 2, 4, 6]
+I|What is the value of "hello"[1:3] in Python?|"el"|"he"|"ell"|"ello"
+I|What does "hello"[::-1] return?|"olleh"|"hello"|"ollhe"|an error
+I|The Python operator "is" compares:|object identity|value equality|only the type names|string lengths
+I|Given d = {"a": 1}, which expression raises a KeyError?|d["b"]|d.get("b")|d.get("b", 0)|"b" in d
+I|Which keyword makes a function a generator that produces values lazily?|yield|return|lambda|pass
+I|A lambda in Python is:|an anonymous function limited to one expression|a loop construct that repeats a block of code|a class decorator that registers subclasses|a module alias created at import time
+I|Why is def f(x, lst=[]) considered risky?|The same default list object is reused across calls|Lists cannot be used as default argument values|The default list is copied afresh on every single call|Python forbids default arguments in function definitions
+I|In a function signature, *args collects:|extra positional arguments into a tuple|extra keyword arguments into a dict|all global variables|the return values
+I|In a function signature, **kwargs collects:|extra keyword arguments into a dict|extra positional arguments into a tuple|class attributes|environment variables
+I|What is the shape of np.zeros((3, 4))?|(3, 4)|(4, 3)|(12,)|(3,)
+I|What does np.arange(0, 10, 2) return?|array([0, 2, 4, 6, 8])|array([0, 2, 4, 6, 8, 10])|array([2, 4, 6, 8, 10])|array([0, 5, 10])
+I|NumPy broadcasting lets arrays of different shapes combine when their dimensions are:|equal or one of them is 1|of identical data types|both one-dimensional|always square
+I|Which operator performs matrix multiplication of NumPy arrays (Python 3.5+)?|@|*|**|%
+I|In pandas, df.shape returns:|a tuple of (rows, columns)|the list of column names|the data type of each column|the memory used
+I|Which pandas method removes rows that contain missing values?|dropna()|fillna()|isnull()|drop_duplicates()
+I|What does df.groupby("city")["sales"].sum() compute?|the total sales for each city|a single overall sales total|the number of cities|sales sorted alphabetically by city
+I|In pandas, df.loc[...] selects data primarily by:|labels|integer positions only|column data types|memory addresses
+I|What does df.iloc[0:2] select?|the first two rows by position|rows labelled 0 to 2 inclusive|the first two columns|the last two rows
+I|Which pandas function joins two DataFrames on a key column?|merge()|stack()|melt()|sample()
+I|Which pandas function builds a spreadsheet-style summary table?|pivot_table()|value_counts()|drop_duplicates()|select_dtypes()
+I|By default df.describe() summarises numeric columns with:|count, mean, std, min, quartiles and max|only the missing-value counts per column|only the data types of each column|only the index labels of the frame
+I|Which Matplotlib call displays the current figure?|plt.show()|plt.display()|plt.render()|plt.open()
+I|Which chart is best for the distribution of one numeric variable?|Histogram|Pie chart|Radar chart|Gantt chart
+I|When opening a file, the with statement mainly guarantees:|the file is closed properly afterwards|the file is read faster than normal|the file contents are encrypted on disk|the file is parsed automatically as text
+I|Which standard module converts Python objects to and from JSON text?|json|csv|sqlite3|zipfile
+I|A virtual environment mainly provides:|isolated package dependencies per project|a faster processor for running Python code|cloud hosting for deploying Python projects|obfuscation of the source code for security
+I|What is the average time complexity of a dict key lookup in Python?|O(1)|O(n)|O(log n)|O(n log n)
+I|What is the time complexity of x in my_list for a list of n items?|O(n)|O(1)|O(log n)|O(n squared)
+I|In Python, a decorator is used to:|wrap a function to extend its behaviour|compile code ahead of time for speed|declare the data type of a variable|delete a function from the namespace
+I|What does list(zip([1, 2], [3, 4])) give?|[(1, 3), (2, 4)]|[(1, 2), (3, 4)]|[1, 2, 3, 4]|[(1, 4), (2, 3)]
+I|What does list(enumerate(["a", "b"])) give?|[(0, 'a'), (1, 'b')]|[('a', 0), ('b', 1)]|['a', 'b']|[(1, 'a'), (2, 'b')]
+I|Which expression makes a shallow copy of a list named my_list?|my_list.copy()|new = my_list|del my_list|my_list.link()
+I|What does set([1, 2, 2, 3]) evaluate to?|{1, 2, 3}|{1, 2, 2, 3}|[1, 2, 3]|{1: 2, 2: 3}
+I|In scikit-learn, which method trains an estimator on data?|fit()|train()|learn()|build()
+I|In scikit-learn, estimator.predict(X) returns:|the predicted outputs for X|the learned model weights|the training score|the train and test split
+I|Which scikit-learn function splits data into training and test subsets?|train_test_split|split_train_test|cross_split_data|divide_train_test
+I|A Python docstring is:|a string literal that documents a module, function or class|a debug print statement used while testing a program|a type hint attached to a function parameter|an import alias given to a long module name
+H|What does print(0.1 + 0.2 == 0.3) output in Python?|False|True|an error|None
+H|What does bool([]) return?|False|True|None|an error
+H|After a = [1, 2, 3]; b = a; b.append(4), what does print(a) show?|[1, 2, 3, 4]|[1, 2, 3, 3]|[4, 1, 2, 3]|[1, 2, 4, 3]
+H|What is the pitfall of building a matrix with [[0] * 3] * 2?|Both rows refer to the same inner list object|It creates three rows instead of two|It fills the matrix with floats|It raises an error at runtime
+H|The Global Interpreter Lock (GIL) in CPython:|lets only one thread run Python bytecode at a time|prevents the use of multiple processes at all|makes multi-threaded programs run much faster|locks files on disk while a script runs
+H|Which statement about NumPy slicing is correct?|Basic slicing returns a view that shares memory with the original|Slicing always copies the data into a new block of memory|Fancy indexing always returns a view of the original array|reshape always copies the data into a new array object
+H|What is the shape of np.array([1, 2, 3]) + np.array([[10], [20]])?|(2, 3)|(3, 2)|(3,)|it raises an error
+H|What is the shape of np.ones((2, 3, 4)).sum(axis=1)?|(2, 4)|(2, 3)|(3, 4)|(4,)
+H|The pandas SettingWithCopyWarning usually warns that you:|may be assigning to a copy of a slice rather than the original|have missing values that will silently break the calculation|have duplicate index labels that will cause lookups to fail|are running out of memory while loading the data frame
+H|df.apply(func, axis=1) calls func on:|each row|each column|each single cell|the index only
+H|Which merge option keeps every row of the left DataFrame?|how="left"|how="inner"|how="cross"|how="exact"
+H|What does pd.concat([df1, df2], axis=1) do?|places the frames side by side aligned on the index|stacks the frames on top of each other as extra rows|merges the frames on a shared key column, like a database join|removes duplicate rows from both frames before combining
+H|For two separately created lists a = [1] and b = [1], what do a == b and a is b give?|True and False|True and True|False and False|False and True
+H|After def f(x, lst=[]): lst.append(x); return lst, what does the second call f(2) return following f(1)?|[1, 2]|[2]|[1]|an error
+H|What does sorted(["b", "a", "C"]) return?|['C', 'a', 'b']|['a', 'b', 'C']|['a', 'C', 'b']|['C', 'b', 'a']
+H|What does print(type(1/2), type(1//2)) show in Python 3?|<class 'float'> <class 'int'>|<class 'int'> <class 'int'>|<class 'float'> <class 'float'>|<class 'int'> <class 'float'>
+H|After x = [1, 2, 3]; y = x[:]; y.append(4), what is x?|[1, 2, 3]|[1, 2, 3, 4]|[4]|an error is raised
+H|Which structure offers O(1) average-time membership tests?|set|list|tuple|a plain string
+H|Which statement about Python integers is true?|They have arbitrary precision|They overflow at 2 to the power 31|They are limited to 64 bits|They are always stored as floats
+H|What does np.random.seed(42) achieve?|makes the random sequence reproducible|selects exactly 42 random numbers|sets the length of the array to 42|encrypts the random number generator
+H|In scikit-learn why call fit_transform on training data but only transform on test data?|to avoid leaking test-set statistics into preprocessing|because the test set is always much smaller than the training set|because transform runs faster than fit on large data|because fit cannot run on data that has no labels
+H|Which approach is typically fastest for element-wise maths on a million numbers?|vectorised NumPy operations|a plain Python for loop|a recursive function|a list comprehension that appends
+V|What is the amortised time complexity of list.append in CPython?|O(1)|O(n)|O(log n)|O(n log n)
+V|In CPython, what does a = 256; b = 256; print(a is b) print?|True|False|an error|None
+V|After x = (1, [2, 3]); x[1].append(4), what happens?|it works and x becomes (1, [2, 3, 4])|a TypeError is raised because tuples are immutable|a new tuple is created and x is unchanged|a SyntaxError is raised
+V|functools.lru_cache provides:|memoisation of results with a bounded cache|parallel execution of many calls on several cores|static type checking of function arguments|memory profiling of long-running functions
+V|Which pandas dtype was introduced to hold integers together with missing values?|nullable Int64 (capital I)|plain int64 (lowercase i)|float128 extended floats|uint32 with a sentinel value
+V|Why prefer df.loc[mask, "col"] = v over chained indexing df[mask]["col"] = v?|chained indexing may modify a temporary copy so the assignment is lost|loc is the only indexer able to read data from a DataFrame|chained indexing is always slower because it sorts the index first|loc forbids boolean masks and only accepts integer positions
+V|The default memory layout of a NumPy ndarray is:|C order (row-major)|Fortran order (column-major)|Z-order curve|a random layout
+V|Looping over the last axis of a C-ordered 2-D array is faster because:|neighbouring elements sit next to each other in memory (cache friendly)|each row is stored on a separate disk and read in parallel|the GIL is automatically released while looping over axes|NumPy sorts the data first so the loop finishes sooner
+V|What does np.einsum('ij,jk->ik', A, B) compute?|the matrix product of A and B|the element-wise product|the sum of all elements|the transpose of A
+V|A Python closure captures variables from the enclosing scope:|by reference (late binding)|by copying their value at definition time|only if they are constants|never, it uses globals only
+V|What does fs = [lambda: i for i in range(3)]; [f() for f in fs] return?|[2, 2, 2]|[0, 1, 2]|[1, 1, 1]|[0, 0, 0]
+V|The asyncio library mainly provides:|single-threaded cooperative concurrency using an event loop|true parallel execution of CPU-bound code on many cores|distributed computing across a cluster of machines|GPU acceleration for numerical array computation
+V|Which tool lets CPU-bound Python code use several cores despite the GIL?|multiprocessing|threading.Thread|asyncio.gather|generator.send
+V|A Python metaclass controls:|how classes themselves are created|how instances are printed|how modules are imported|how fast garbage collection runs
+V|The __slots__ declaration in a class is mainly used to:|restrict instance attributes and save memory|declare an iterator for use in a for loop|define custom operator overloads for a class|create thread locks that guard shared state
+V|Memory management in CPython is mainly based on:|reference counting plus a cyclic garbage collector|a tracing garbage collector with no reference counting|manual malloc and free calls written by the programmer|region allocation that frees whole arenas at once
+V|What is the worst-case time complexity of sorted() in CPython (Timsort)?|O(n log n)|O(n)|O(n squared)|O(log n)

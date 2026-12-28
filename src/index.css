@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Deep Navy & Midnight Black Foundation */
+  --color-canvas: #060A14;
+  --color-surface: #0C1324;
+  --color-surface-elevated: #111B33;
+  --color-surface-muted: #15223E;
+  --color-border-hairline: #1E2F52;
+  --color-border-strong: #2E4675;
+
+  /* Ice-White Typography */
+  --color-ink: #F1F5FF;
+  --color-ink-secondary: #B8C7E2;
+  --color-ink-muted: #7F95BA;
+
+  /* Electric Blue, Cyan & Purple Accents */
+  --color-accent: #2563EB;
+  --color-accent-hover: #1D4ED8;
+  --color-accent-soft: rgba(37, 99, 235, 0.16);
+  --color-electric: #3B82F6;
+  --color-cyan: #22D3EE;
+  --color-cyan-soft: rgba(34, 211, 238, 0.12);
+  --color-purple: #A78BFA;
+  --color-purple-deep: #7C3AED;
+  --color-purple-soft: rgba(124, 58, 237, 0.16);
+
+  /* Semantic Status (high contrast on dark navy) */
+  --color-nominal: #34D399;
+  --color-nominal-soft: rgba(16, 185, 129, 0.14);
+  --color-warning: #FBBF24;
+  --color-warning-soft: rgba(245, 158, 11, 0.14);
+  --color-critical: #F87171;
+  --color-critical-soft: rgba(239, 68, 68, 0.14);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+
+  select option {
+    background-color: #0C1324;
+    color: #F1F5FF;
+  }
+}
+
+/* Subtle non-distracting dark arena ambiance for portal, login, leaderboard & admin */
+.bg-arena-canvas {
+  background-color: #060A14;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% -5%, rgba(37, 99, 235, 0.18), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 88% 8%, rgba(124, 58, 237, 0.15), transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 100%, rgba(34, 211, 238, 0.08), transparent 60%);
+}
+
+/* Subtle architectural card gradient border treatment */
+.card-dark {
+  background: linear-gradient(180deg, rgba(16, 25, 45, 0.96) 0%, rgba(10, 16, 30, 0.98) 100%);
+  border: 1px solid var(--color-border-hairline);
+}
+
+/* Primary electric-blue to purple competitive button */
+.btn-electric {
+  background: linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%);
+  color: #F8FAFC;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  box-shadow: 0 4px 16px -4px rgba(37, 99, 235, 0.45);
+  transition: filter 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-electric:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 20px -4px rgba(34, 211, 238, 0.35);
+}
+
+.btn-electric:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Subtle top hairline gradient bar for headers and active cards */
+.accent-rule {
+  height: 2px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.8) 0%, rgba(59, 130, 246, 0.85) 50%, rgba(167, 139, 250, 0.8) 100%);
+}
+
+/* Subtle text gradient strictly for AGENTIX 2K26 mark */
+.text-brand-gradient {
+  background: linear-gradient(95deg, #F1F5FF 0%, #7DD3FC 48%, #C4B5FD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom sleek dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060A14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2F52;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2E4675;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.exam-protected {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
