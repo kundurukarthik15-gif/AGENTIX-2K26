@@ -2,7 +2,13 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { QuestionBankStore, sanitizeBankFilename, type BankQuestion } from './questionBank.ts';
+import {
+  QuestionBankStore,
+  normalizeDifficultyTier,
+  resolveCorrectOptionIndex,
+  sanitizeBankFilename,
+  type BankQuestion,
+} from './questionBank.ts';
 import { createDefaultQuizConfig, normalizeQuizConfig, type QuizChannelConfig } from './quizConfig.ts';
 import { config } from './config.ts';
 
@@ -527,14 +533,23 @@ export class SupabaseQuizDatabase {
       const q = questions[i];
       const rowNum = i + 1;
       const qId = String(q.id ?? '').trim();
-      const difficulty = String(q.difficulty ?? '').trim().toLowerCase();
-      const prompt = String(q.question ?? '').trim();
-      const options = Array.isArray(q.options) ? q.options.map((o: any) => String(o).trim()) : [];
-      const answer = String(q.answer ?? '').trim();
+      const rawDiff = String(q.difficultyTier ?? q.difficulty_tier ?? q.difficulty ?? '').trim().toLowerCase();
+      const difficultyTier = normalizeDifficultyTier(rawDiff);
+      const validDiffs = ['easy', 'medium', 'hard', 'challenging', 'basic', 'intermediate', 'very_hard', 'veryhard'];
+      const diffKey =
+        difficultyTier === 'basic'
+          ? 'easy'
+          : difficultyTier === 'intermediate'
+            ? 'medium'
+            : difficultyTier === 'hard'
+              ? 'hard'
+              : 'challenging';
+      const prompt = String(q.question ?? q.prompt ?? '').trim();
+      const options = Array.isArray(q.options) ? q.options.map((o: unknown) => String(o ?? '').trim()) : [];
       if (!qId) { errors.push(`Row ${rowNum}: Missing question ID.`); continue; }
       if (seenIds.has(qId)) { errors.push(`Row ${rowNum}: Duplicate question ID "${qId}".`); continue; }
-      if (!['easy', 'medium', 'hard', 'challenging'].includes(difficulty)) {
-        errors.push(`Row ${rowNum}: Invalid difficulty "${difficulty}".`); continue; }
+      if (!rawDiff || !validDiffs.includes(rawDiff.replace(/[\s-]+/g, '_'))) {
+        errors.push(`Row ${rowNum}: Invalid difficulty "${rawDiff}".`); continue; }
       if (!prompt) { errors.push(`Row ${rowNum}: Missing question text.`); continue; }
       if (options.length !== 4) {
         errors.push(`Row ${rowNum}: Must have exactly 4 options (found ${options.length}).`);
@@ -542,16 +557,17 @@ export class SupabaseQuizDatabase {
       const uniqueOptions = new Set(options);
       if (uniqueOptions.size !== 4) {
         errors.push(`Row ${rowNum}: Options must be distinct.`); continue; }
-      const correctIndex = options.indexOf(answer);
+      const correctIndex = resolveCorrectOptionIndex(q as Record<string, unknown>, options);
       if (correctIndex === -1) {
         errors.push(`Row ${rowNum}: Correct answer does not match any option.`); continue; }
       seenIds.add(qId);
-      difficultyStats[difficulty as keyof typeof difficultyStats] = (difficultyStats[difficulty as keyof typeof difficultyStats] || 0) + 1;
+      difficultyStats[diffKey] = (difficultyStats[diffKey] || 0) + 1;
       validated.push({
-        id: qId, prompt, options, correctOptionIndex: correctIndex, difficulty,
-        points: difficulty === 'easy' ? 1 : difficulty === 'medium' ? 2 : difficulty === 'hard' ? 3 : 4,
+        id: qId, prompt, options, correctOptionIndex: correctIndex,
+        difficulty: diffKey, difficultyTier,
+        points: difficultyTier === 'basic' ? 1 : difficultyTier === 'intermediate' ? 2 : difficultyTier === 'hard' ? 3 : 4,
         category: q.category ?? 'General',
-        setId: q.set_id ?? payload.filename.replace(/\.json$/i, ''),
+        setId: q.set_id ?? q.setId ?? payload.filename.replace(/\.json$/i, ''),
         sourceFile: payload.filename, explanation: q.explanation ?? undefined,
       });
     }
@@ -588,7 +604,7 @@ export class SupabaseQuizDatabase {
     const questionRows = validated.map((q, idx) => ({
       id: makeId('q'), bank_id: bankId, prompt: q.prompt, options: q.options,
       correct_option_index: q.correctOptionIndex, points: q.points, difficulty: q.difficulty,
-      difficulty_tier: q.difficulty, category: q.category, set_id: q.setId,
+      difficulty_tier: q.difficultyTier, category: q.category, set_id: q.setId,
       source_file: q.sourceFile, explanation: q.explanation, created_at: now,
     }));
     const { error: qError } = await this.sb.from('questions').insert(questionRows);

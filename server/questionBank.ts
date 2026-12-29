@@ -162,6 +162,66 @@ function tierToLegacyDifficulty(tier: DifficultyTier): QuestionDifficulty {
   return 'medium';
 }
 
+/**
+ * Resolves a question's correct 0-based option index across standard and custom JSON bank formats:
+ * - 0-based `correctOptionIndex` / `correct_option_index`
+ * - `answer` / `correctAnswer` / `correct_answer` as exact option text, letter A–D, or 1-based index
+ * Returns -1 when no valid match can be determined (callers validate or handle explicitly).
+ */
+export function resolveCorrectOptionIndex(
+  raw: Record<string, unknown>,
+  options: string[]
+): number {
+  if (options.length === 0) return -1;
+
+  // 1. Explicit 0-based index fields
+  const idxRaw = raw.correctOptionIndex ?? raw.correct_option_index;
+  if (idxRaw !== undefined && idxRaw !== null && String(idxRaw).trim() !== '') {
+    const num = Number(idxRaw);
+    if (Number.isInteger(num) && num >= 0 && num < options.length) {
+      return num;
+    }
+    if (Number.isInteger(num) && num >= 1 && num <= options.length) {
+      return num - 1;
+    }
+  }
+
+  // 2. Answer value fields (exact text, case-insensitive text, letter A–D, or 1-based index)
+  const ansRaw = raw.correctAnswer ?? raw.correct_answer ?? raw.answer;
+  if (ansRaw === undefined || ansRaw === null) return -1;
+
+  if (typeof ansRaw === 'number' && Number.isInteger(ansRaw)) {
+    if (ansRaw >= 1 && ansRaw <= options.length) return ansRaw - 1;
+    if (ansRaw === 0) return 0;
+    return -1;
+  }
+
+  const ansStr = String(ansRaw).trim();
+  if (!ansStr) return -1;
+
+  // Exact match (case-sensitive, then case-insensitive)
+  const exactIdx = options.indexOf(ansStr);
+  if (exactIdx !== -1) return exactIdx;
+  const lowerAns = ansStr.toLowerCase();
+  const ciIdx = options.findIndex((o) => o.toLowerCase() === lowerAns);
+  if (ciIdx !== -1) return ciIdx;
+
+  // Single letter A–D (or option letter up to options.length)
+  if (/^[A-Za-z]$/.test(ansStr)) {
+    const letterIdx = ansStr.toUpperCase().charCodeAt(0) - 65;
+    if (letterIdx >= 0 && letterIdx < options.length) return letterIdx;
+  }
+
+  // Numeric string (1-based index fallback when options aren't literal digits)
+  if (/^\d+$/.test(ansStr)) {
+    const n = Number(ansStr);
+    if (n >= 1 && n <= options.length) return n - 1;
+    if (n === 0) return 0;
+  }
+
+  return -1;
+}
+
 function normalizeQuestion(
   raw: unknown,
   index: number,
@@ -169,24 +229,24 @@ function normalizeQuestion(
 ): BankQuestion {
   const q = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const id = typeof q.id === 'string' && q.id.trim() ? q.id.trim().slice(0, 80) : `q_${index + 1}`;
-  const prompt = typeof q.prompt === 'string' ? q.prompt.trim() : '';
+  const rawPrompt = typeof q.prompt === 'string' ? q.prompt : typeof q.question === 'string' ? q.question : '';
+  const prompt = rawPrompt.trim();
   const options = Array.isArray(q.options)
     ? q.options.map((opt) => String(opt ?? '').trim()).filter((opt) => opt.length > 0)
     : [];
-  const rawCorrect = Number(q.correctOptionIndex);
+  const resolvedCorrect = resolveCorrectOptionIndex(q, options);
   const correctOptionIndex =
-    Number.isInteger(rawCorrect) && rawCorrect >= 0 && rawCorrect < options.length
-      ? rawCorrect
-      : 0;
+    resolvedCorrect >= 0 && resolvedCorrect < options.length ? resolvedCorrect : 0;
   const rawPoints = Number(q.points);
   const points = Number.isFinite(rawPoints) && rawPoints > 0 ? rawPoints : 10;
-  const difficultyTier = normalizeDifficultyTier(q.difficultyTier ?? q.difficulty);
+  const difficultyTier = normalizeDifficultyTier(q.difficultyTier ?? q.difficulty_tier ?? q.difficulty);
   const category =
     typeof q.category === 'string' && q.category.trim()
       ? q.category.trim().slice(0, 80)
       : defaults.category;
+  const rawSetId = q.setId ?? q.set_id;
   const setId =
-    typeof q.setId === 'string' && q.setId.trim() ? q.setId.trim().slice(0, 80) : defaults.setId;
+    typeof rawSetId === 'string' && rawSetId.trim() ? rawSetId.trim().slice(0, 80) : defaults.setId;
   const explanation =
     typeof q.explanation === 'string' && q.explanation.trim()
       ? q.explanation.trim()

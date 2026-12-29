@@ -656,6 +656,101 @@ describe('audit trail', () => {
   });
 });
 
+describe('custom JSON bank normalization & difficulty grading', () => {
+  it('maps easy/medium/hard/challenging, resolves text/letter/1-based answers, and grades accurately with negative marking', async () => {
+    const { resolveCorrectOptionIndex, normalizeDifficultyTier } = await import('../server/questionBank.ts');
+    const { getQuestionMarks, createDefaultQuizConfig } = await import('../server/quizConfig.ts');
+
+    // Tier aliases
+    assert.equal(normalizeDifficultyTier('easy'), 'basic');
+    assert.equal(normalizeDifficultyTier('medium'), 'intermediate');
+    assert.equal(normalizeDifficultyTier('hard'), 'hard');
+    assert.equal(normalizeDifficultyTier('challenging'), 'very_hard');
+
+    // Answer formats
+    assert.equal(resolveCorrectOptionIndex({ answer: 'Paris' }, ['Berlin', 'Paris', 'Rome', 'Madrid']), 1);
+    assert.equal(resolveCorrectOptionIndex({ correctAnswer: 'c' }, ['A1', 'B1', 'C1', 'D1']), 2);
+    assert.equal(resolveCorrectOptionIndex({ answer: 4 }, ['W', 'X', 'Y', 'Z']), 3);
+    assert.equal(resolveCorrectOptionIndex({ correctOptionIndex: 2 }, ['W', 'X', 'Y', 'Z']), 2);
+
+    // Difficulty-weighted marks with negative marking ON & unansweredMarks = 0
+    const cfg = createDefaultQuizConfig({ showResultsAfterSubmit: true });
+    cfg.marking.mode = 'difficulty';
+    cfg.marking.negativeMarkingEnabled = true;
+    cfg.marking.unansweredMarks = 0;
+    cfg.marking.byDifficulty = {
+      basic: { positive: 1, negative: 0.25 },
+      intermediate: { positive: 2, negative: 0.5 },
+      hard: { positive: 3, negative: 1 },
+      very_hard: { positive: 4, negative: 1 },
+    };
+
+    const sampleQuestions = [
+      { id: 'c1', prompt: 'E1', options: ['a', 'b', 'c', 'd'], correctOptionIndex: 1, points: 1, difficulty: 'easy' as const, difficultyTier: 'basic' as const, category: 'G', setId: 's', sourceFile: 's.json' },
+      { id: 'c2', prompt: 'M1', options: ['a', 'b', 'c', 'd'], correctOptionIndex: 2, points: 2, difficulty: 'medium' as const, difficultyTier: 'intermediate' as const, category: 'G', setId: 's', sourceFile: 's.json' },
+      { id: 'c3', prompt: 'H1', options: ['a', 'b', 'c', 'd'], correctOptionIndex: 3, points: 3, difficulty: 'hard' as const, difficultyTier: 'hard' as const, category: 'G', setId: 's', sourceFile: 's.json' },
+      { id: 'c4', prompt: 'C1', options: ['a', 'b', 'c', 'd'], correctOptionIndex: 0, points: 4, difficulty: 'challenging' as const, difficultyTier: 'very_hard' as const, category: 'G', setId: 's', sourceFile: 's.json' },
+      { id: 'c5', prompt: 'E2', options: ['a', 'b', 'c', 'd'], correctOptionIndex: 0, points: 1, difficulty: 'easy' as const, difficultyTier: 'basic' as const, category: 'G', setId: 's', sourceFile: 's.json' },
+    ];
+    // Simulate: c1 correct (+1), c2 correct (+2), c3 WRONG (-1), c4 correct (+4), c5 unanswered (0) => 6
+    const simulatedAnswers: Record<string, number | undefined> = { c1: 1, c2: 2, c3: 0, c4: 0 };
+    let total = 0;
+    for (const q of sampleQuestions) {
+      const m = getQuestionMarks(q, cfg.marking);
+      const sel = simulatedAnswers[q.id];
+      if (typeof sel !== 'number') total += m.unanswered;
+      else if (sel === q.correctOptionIndex) total += m.positive;
+      else total -= m.negative;
+    }
+    assert.equal(total, 6);
+
+    // End-to-end HTTP grading through createAndStartQuiz with shuffled options & showResultsAfterSubmit ON
+    const bankFile = `custom_score_${Math.random().toString(36).slice(2, 8)}.json`;
+    const created = await admin.post('/api/admin/quizzes', {
+      title: 'Custom Difficulty Scoring Test',
+      subject: 'General',
+      durationMinutes: 30,
+      questionBankFile: bankFile,
+      questions: [
+        { id: 'cs1', prompt: 'Q Easy', options: ['1', '2', '3', '4'], correctOptionIndex: 1, points: 1, difficulty: 'easy' },
+        { id: 'cs2', prompt: 'Q Med', options: ['w', 'x', 'y', 'z'], correctOptionIndex: 2, points: 2, difficulty: 'medium' },
+        { id: 'cs3', prompt: 'Q Hard', options: ['p', 'q', 'r', 's'], correctOptionIndex: 3, points: 3, difficulty: 'hard' },
+        { id: 'cs4', prompt: 'Q Chal', options: ['aa', 'bb', 'cc', 'dd'], correctOptionIndex: 0, points: 4, difficulty: 'very_hard' },
+      ],
+      config: {
+        retrieval: {
+          mode: 'difficulty_balanced',
+          selectedFiles: [bankFile],
+          questionCount: 4,
+          difficultyCounts: { basic: 1, intermediate: 1, hard: 1, very_hard: 1 },
+        },
+        marking: cfg.marking,
+        features: { shuffleQuestions: true, shuffleOptions: true, displayMarksAfterSubmit: true, cancelOnTabSwitch: false },
+        schedule: { startAtUtc: iso(-60_000), globalDeadlineUtc: iso(3_600_000) },
+      },
+    });
+    assert.equal(created.status, 201, JSON.stringify(created.body));
+    const qid = created.body.quiz.id as string;
+    assert.equal((await admin.put(`/api/admin/quizzes/${qid}/start`)).status, 200);
+    await addParticipant('SCORE-1', 'SC-1');
+    const { client } = await studentLogin('192.168.1.99', 'SCORE-1', 'SC-1');
+    const started = await client.post(`/api/student/quizzes/${qid}/start`, { acknowledgedInstructions: true });
+    assert.equal(started.status, 201);
+    const attId = started.body.attempt.id as string;
+    const keyMap: Record<string, string> = { 'Q Easy': '2', 'Q Med': 'y', 'Q Hard': 's', 'Q Chal': 'aa' };
+    for (const q of started.body.attempt.questions as Array<{ id: string; prompt: string; options: string[] }>) {
+      if (q.prompt === 'Q Hard') continue; // leave blank => 0 (no negative)
+      const correctDispIdx = q.options.indexOf(keyMap[q.prompt]);
+      assert.ok(correctDispIdx >= 0);
+      assert.equal((await client.put(`/api/student/attempts/${attId}/answer`, { questionId: q.id, selectedOptionIndex: correctDispIdx })).status, 200);
+    }
+    const sub = await client.post(`/api/student/attempts/${attId}/submit`, { reason: 'manual' });
+    assert.equal(sub.status, 200);
+    assert.equal(sub.body.attempt.score, 7); // +1 easy + 2 medium + 4 very_hard + 0 unanswered hard
+    assert.equal(sub.body.attempt.totalPoints, 10);
+  });
+});
+
 describe('production configuration guard', () => {
   function runProd(env: Record<string, string | undefined>): Promise<{ code: number | null; out: string }> {
     return new Promise((resolve) => {

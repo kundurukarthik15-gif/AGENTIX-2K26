@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import {
   DIFFICULTY_TIERS,
   computeQuestionsFingerprint,
+  normalizeDifficultyTier,
   type BankQuestion,
   type DifficultyTier,
   type LoadedQuestionBank,
@@ -533,14 +534,22 @@ export function getQuestionMarks(
   question: BankQuestion,
   marking: MarkingSchemeConfig
 ): { positive: number; negative: number; unanswered: number } {
+  const tier = normalizeDifficultyTier(question.difficultyTier ?? question.difficulty);
   const rule =
     marking.mode === 'difficulty'
-      ? marking.byDifficulty[question.difficultyTier]
+      ? (marking.byDifficulty[tier] ?? marking.uniform)
       : marking.uniform;
+  const safePositive = Number.isFinite(rule?.positive) && rule.positive > 0
+    ? rule.positive
+    : Number.isFinite(question.points) && question.points > 0
+      ? question.points
+      : 1;
+  const safeNegative = Number.isFinite(rule?.negative) && rule.negative >= 0 ? rule.negative : 0;
+  const safeUnanswered = Number.isFinite(marking.unansweredMarks) ? marking.unansweredMarks : 0;
   return {
-    positive: roundMark(rule.positive),
-    negative: marking.negativeMarkingEnabled ? roundMark(rule.negative) : 0,
-    unanswered: roundMark(marking.unansweredMarks),
+    positive: roundMark(safePositive),
+    negative: marking.negativeMarkingEnabled ? roundMark(safeNegative) : 0,
+    unanswered: roundMark(safeUnanswered),
   };
 }
 
