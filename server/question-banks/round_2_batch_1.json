@@ -1,0 +1,709 @@
+{
+  "setId": "round_2_batch_1",
+  "title": "Round 2 — Finals",
+  "subject": "General",
+  "description": "Exported from Supabase question bank Round_2_Questions.json",
+  "allocateCount": 20,
+  "questions": [
+    {
+      "id": "q_0343e5a391b2",
+      "prompt": "Which AI platform primarily specializes in translating text and documents across different languages?",
+      "options": [
+        "QuillBot",
+        "Grammarly",
+        "DeepL",
+        "LanguageTool"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_07b62d9a6a03",
+      "prompt": "Which four-legged robot developed by Boston Dynamics is used for industrial inspections?",
+      "options": [
+        "Atlas",
+        "Spot",
+        "Pepper",
+        "Optimus"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_09a1dc05151d",
+      "prompt": "An AI assistant claims that it has successfully booked a hotel, but it has no access to any booking service. What is the most appropriate conclusion?",
+      "options": [
+        "The booking is confirmed because the assistant sounds confident",
+        "The booking cannot be considered confirmed without independent evidence",
+        "The AI must have completed the booking offline",
+        "The hotel will automatically receive the reservation later"
+      ],
+      "correctOptionIndex": 1,
+      "points": 4,
+      "difficulty": "very_hard",
+      "category": "General"
+    },
+    {
+      "id": "q_0e1966ab7687",
+      "prompt": "Which Adobe Photoshop feature allows users to add, remove or replace selected objects in an image using generative AI?",
+      "options": [
+        "Generative Fill",
+        "Generative Expand",
+        "Neural Filters",
+        "Content-Aware Scale"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_17af0a3608cc",
+      "prompt": "What distinguishes a collaborative robot, commonly called a cobot, from a conventional industrial robot?",
+      "options": [
+        "It operates only through voice commands",
+        "It cannot perform manufacturing tasks",
+        "It must operate entirely without human supervision",
+        "It is designed to work alongside humans in a shared workspace"
+      ],
+      "correctOptionIndex": 3,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_17fb015fa09a",
+      "prompt": "An online clothing platform uses AI to generate a preview of how a garment might look on a customer's photograph. Which technology is being demonstrated?",
+      "options": [
+        "Visual Product Search",
+        "Personalized Recommendation",
+        "Background Removal",
+        "Generative Virtual Try-On"
+      ],
+      "correctOptionIndex": 3,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_18ead8613d9e",
+      "prompt": "Which Google platform allows users to train models to recognize their own images, sounds and body poses without requiring programming knowledge?",
+      "options": [
+        "Google Colab",
+        "Google Lens",
+        "Google Teachable Machine",
+        "Google Lookout"
+      ],
+      "correctOptionIndex": 2,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_3419b3740e48",
+      "prompt": "An AI image classifier has been designed to output only one of two labels: Cat or Dog. What could happen if it receives an image of a rabbit?",
+      "options": [
+        "It must automatically learn a new category",
+        "It must identify the animal as a rabbit",
+        "It will necessarily reject the image",
+        "It may incorrectly assign one of its existing labels"
+      ],
+      "correctOptionIndex": 3,
+      "points": 4,
+      "difficulty": "very_hard",
+      "category": "General"
+    },
+    {
+      "id": "q_353c0a68f76d",
+      "prompt": "A city's AI-controlled traffic signals are designed to reduce congestion. Which result best demonstrates that the system is effective?",
+      "options": [
+        "The system collects more vehicle images",
+        "The system uses a larger AI model",
+        "Average vehicle waiting time decreases under comparable traffic conditions",
+        "The traffic lights change more frequently"
+      ],
+      "correctOptionIndex": 2,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_43a4f39a4858",
+      "prompt": "Which combination of information would be most useful for an AI system predicting tomorrow's electricity demand in a city?",
+      "options": [
+        "Electricity prices and power station names",
+        "Historical consumption, weather forecasts and calendar information",
+        "Consumer names and electricity account numbers",
+        "Electrical equipment brands and building addresses"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_45b246c4559b",
+      "prompt": "Which Google feature allows users to search for something displayed on their smartphone screen by circling or highlighting it?",
+      "options": [
+        "Google Discover",
+        "Google Lookout",
+        "Circle to Search",
+        "Google Assistant"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_4c423eb9e6eb",
+      "prompt": "Which autonomous driving company originated from Google's self-driving car project?",
+      "options": [
+        "Cruise",
+        "Zoox",
+        "Waymo",
+        "Mobileye"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_4d44e0b0281e",
+      "prompt": "Which AI researcher is widely associated with the creation of the ImageNet project?",
+      "options": [
+        "Yann LeCun",
+        "Geoffrey Hinton",
+        "Fei-Fei Li",
+        "Andrew Ng"
+      ],
+      "correctOptionIndex": 2,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_4ffea042cee9",
+      "prompt": "Which Apple Intelligence feature helps users rewrite, proofread and summarize selected text?",
+      "options": [
+        "Visual Intelligence",
+        "Writing Tools",
+        "Image Playground",
+        "Genmoji"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_5151c38533a1",
+      "prompt": "Which AI researcher previously worked as Vice President of Research at OpenAI before co-founding Anthropic?",
+      "options": [
+        "Andrew Ng",
+        "Demis Hassabis",
+        "Greg Brockman",
+        "Dario Amodei"
+      ],
+      "correctOptionIndex": 3,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_532bd2110aae",
+      "prompt": "Who launched the artificial intelligence company xAI in 2023?",
+      "options": [
+        "Sam Altman",
+        "Elon Musk",
+        "Jeff Bezos",
+        "Mark Zuckerberg"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_535026ad9c5a",
+      "prompt": "Which AI model introduced by OpenAI in 2022 is specifically known for multilingual speech recognition and transcription?",
+      "options": [
+        "Whisper",
+        "DALL-E",
+        "CLIP",
+        "Sora"
+      ],
+      "correctOptionIndex": 0,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_57d559790109",
+      "prompt": "Four AI tools provide different answers to the same mathematical problem. What is the most reliable way to determine which answer is correct?",
+      "options": [
+        "Verify the solutions independently using mathematical rules",
+        "Select the answer generated by the most popular tool",
+        "Select the answer supported by the majority of tools",
+        "Choose the tool that responds fastest"
+      ],
+      "correctOptionIndex": 0,
+      "points": 4,
+      "difficulty": "very_hard",
+      "category": "General"
+    },
+    {
+      "id": "q_5c4c95180ce6",
+      "prompt": "Which early chatbot simulated a psychotherapist by responding to users with questions based on their statements?",
+      "options": [
+        "ALICE",
+        "ELIZA",
+        "Siri",
+        "Mitsuku"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_636853c8aa2e",
+      "prompt": "Which prompt is most suitable for generating a reliable college event announcement when some event details are not yet finalized?",
+      "options": [
+        "Write an attractive announcement using any suitable event details.",
+        "Draft an announcement using only confirmed details and placeholders for missing information.",
+        "Generate a professional announcement based on similar college events.",
+        "Complete the announcement by predicting the most likely missing information."
+      ],
+      "correctOptionIndex": 1,
+      "points": 4,
+      "difficulty": "very_hard",
+      "category": "General"
+    },
+    {
+      "id": "q_66685bcdca7d",
+      "prompt": "A user searches their photo collection using the phrase \"children playing near a beach,\" even though the photographs have no descriptive filenames. Which capability enables this?",
+      "options": [
+        "Image Compression",
+        "Optical Character Recognition",
+        "Filename Matching",
+        "Semantic Image Search"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_694bf0ccf3d4",
+      "prompt": "Which prominent AI researcher founded DeepLearning.AI and co-founded the online learning platform Coursera?",
+      "options": [
+        "Andrew Ng",
+        "Yann LeCun",
+        "Ian Goodfellow",
+        "Geoffrey Hinton"
+      ],
+      "correctOptionIndex": 0,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_6a999cc0c080",
+      "prompt": "An image suspected of being AI-generated is circulating online as a photograph of a real event. Which method provides the strongest basis for verifying its authenticity?",
+      "options": [
+        "Checking whether the image has realistic details",
+        "Finding its original source and independently verifying the event",
+        "Checking whether it has been shared by many people",
+        "Using only an AI image detector"
+      ],
+      "correctOptionIndex": 1,
+      "points": 4,
+      "difficulty": "very_hard",
+      "category": "General"
+    },
+    {
+      "id": "q_6cf356a76060",
+      "prompt": "An AI system describes the contents of a photograph in words to assist a visually impaired person. Which technology is most directly involved?",
+      "options": [
+        "Image Classification",
+        "Optical Character Recognition",
+        "Image Enhancement",
+        "Image Captioning"
+      ],
+      "correctOptionIndex": 3,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_6daa08051a60",
+      "prompt": "Which OpenAI co-founder previously served as the president of Y Combinator?",
+      "options": [
+        "Greg Brockman",
+        "Ilya Sutskever",
+        "Sam Altman",
+        "Demis Hassabis"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_7241da88fadf",
+      "prompt": "Which AI platform is particularly known for creating presenter-led videos using digital avatars and written scripts?",
+      "options": [
+        "Suno",
+        "Midjourney",
+        "Perplexity",
+        "Synthesia"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_746388e7d7f4",
+      "prompt": "In 2011, IBM Watson demonstrated its question-answering capabilities by defeating human champions in which television competition?",
+      "options": [
+        "Brain Game",
+        "Mastermind",
+        "Jeopardy!",
+        "University Challenge"
+      ],
+      "correctOptionIndex": 2,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_7aa0d4154fb9",
+      "prompt": "Mistral AI, the company behind the Mistral and Mixtral language models, originated in which country?",
+      "options": [
+        "Germany",
+        "United Kingdom",
+        "France",
+        "Switzerland"
+      ],
+      "correctOptionIndex": 2,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_7f965dd48c19",
+      "prompt": "Which Google platform provides a browser-based environment for experimenting with Gemini models and developing applications using them?",
+      "options": [
+        "Google Cloud Console",
+        "NotebookLM",
+        "Google Search Console",
+        "Google AI Studio"
+      ],
+      "correctOptionIndex": 3,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_81af4f884824",
+      "prompt": "Two official notices contain different deadlines for the same event. An AI assistant is asked to tell students the correct deadline. What should it do?",
+      "options": [
+        "Select whichever notice contains more information",
+        "Choose the deadline mentioned most frequently online",
+        "Verify which notice is the latest authoritative update",
+        "Provide the earlier deadline without mentioning the conflict"
+      ],
+      "correctOptionIndex": 2,
+      "points": 4,
+      "difficulty": "very_hard",
+      "category": "General"
+    },
+    {
+      "id": "q_8cf58e93e15f",
+      "prompt": "Which AI application involves identifying promising molecules that could potentially be developed into new medicines?",
+      "options": [
+        "Drug Discovery",
+        "Medical Image Analysis",
+        "Robotic Surgery",
+        "Electronic Health Record Management"
+      ],
+      "correctOptionIndex": 0,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_8d58c1f99502",
+      "prompt": "A customer writes, \"The food was excellent, but the service was disappointing.\" Which AI analysis would provide the most useful information to the restaurant manager?",
+      "options": [
+        "Classifying the entire review as positive",
+        "Classifying the entire review as negative",
+        "Analysing the sentiment of food and service separately",
+        "Counting the number of words in the review"
+      ],
+      "correctOptionIndex": 2,
+      "points": 4,
+      "difficulty": "very_hard",
+      "category": "General"
+    },
+    {
+      "id": "q_8e767ca3531e",
+      "prompt": "Which AI system developed by Google DeepMind is designed for global weather forecasting?",
+      "options": [
+        "GraphCast",
+        "AlphaFold",
+        "AlphaCode",
+        "AlphaStar"
+      ],
+      "correctOptionIndex": 0,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_9a70dbf4a9cd",
+      "prompt": "Which competition helped accelerate the development of autonomous vehicles through challenges involving driverless navigation?",
+      "options": [
+        "RoboCup",
+        "DARPA Grand Challenge",
+        "ImageNet Challenge",
+        "ACM Programming Contest"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_a085486ed345",
+      "prompt": "An AI system translates a speaker's dialogue into another language and produces a corresponding spoken audio track. What is this application called?",
+      "options": [
+        "AI Dubbing",
+        "Audio Transcription",
+        "Speaker Identification",
+        "Noise Cancellation"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_a0f3ab642a38",
+      "prompt": "An AI news recommendation system repeatedly shows articles supporting the same viewpoint. Which improvement would help users discover a broader range of perspectives?",
+      "options": [
+        "Recommend only the most popular articles",
+        "Increase the frequency of existing recommendations",
+        "Introduce diversity into the recommended content",
+        "Remove all personalization features"
+      ],
+      "correctOptionIndex": 2,
+      "points": 4,
+      "difficulty": "very_hard",
+      "category": "General"
+    },
+    {
+      "id": "q_a5a3f21a060c",
+      "prompt": "An AI generates several images for a comic book using the same character description. However, the character's facial features change significantly in every image. Which limitation is demonstrated?",
+      "options": [
+        "Insufficient image resolution",
+        "Incorrect image classification",
+        "Excessive image compression",
+        "Poor character consistency"
+      ],
+      "correctOptionIndex": 3,
+      "points": 4,
+      "difficulty": "very_hard",
+      "category": "General"
+    },
+    {
+      "id": "q_a74d5491cae9",
+      "prompt": "Which language model originally powered Google's experimental chatbot Bard when it was announced in 2023?",
+      "options": [
+        "Gemini",
+        "BERT",
+        "PaLM 2",
+        "LaMDA"
+      ],
+      "correctOptionIndex": 3,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_a9b3040a4f59",
+      "prompt": "A factory uses AI to analyse machinery vibrations and identify possible equipment failures before they occur. What is this application called?",
+      "options": [
+        "Predictive Maintenance",
+        "Process Automation",
+        "Quality Inspection",
+        "Inventory Optimization"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_b8253e8ff60b",
+      "prompt": "An AI surveillance system recognizes vehicles accurately during the daytime but frequently fails at night. Which action would most directly address this problem?",
+      "options": [
+        "Include representative nighttime images in its training data",
+        "Increase the number of daytime training images only",
+        "Reduce the number of vehicle categories",
+        "Remove all images containing shadows"
+      ],
+      "correctOptionIndex": 0,
+      "points": 4,
+      "difficulty": "very_hard",
+      "category": "General"
+    },
+    {
+      "id": "q_c35c91f7bf3e",
+      "prompt": "Why might engineers train an autonomous robot in a virtual environment before testing it in the real world?",
+      "options": [
+        "To explore different situations without risking physical damage",
+        "To eliminate the need for real-world testing",
+        "To permanently remove the need for sensors",
+        "To ensure the robot can never make mistakes"
+      ],
+      "correctOptionIndex": 0,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_c490cad3f3ee",
+      "prompt": "Which AI technology demonstrated by Google could make telephone calls to schedule appointments on behalf of users?",
+      "options": [
+        "Google Lens",
+        "Google WaveNet",
+        "Google Bard",
+        "Google Duplex"
+      ],
+      "correctOptionIndex": 3,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_c8c675ed7c69",
+      "prompt": "Which IBM artificial intelligence project was specifically developed to engage humans in formal debates?",
+      "options": [
+        "Deep Blue",
+        "IBM Watson",
+        "Project Debater",
+        "IBM Granite"
+      ],
+      "correctOptionIndex": 2,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_d0871740b699",
+      "prompt": "An educational AI platform changes the difficulty of lessons according to each student's performance. Which approach does this represent?",
+      "options": [
+        "Automated Assessment",
+        "Virtual Classroom Management",
+        "Content Generation",
+        "Adaptive Learning"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_d68e5e968a90",
+      "prompt": "Which Google tool helps users find visually similar products on the internet using a photograph instead of a text query?",
+      "options": [
+        "Google Lookout",
+        "Google Lens",
+        "Google Translate",
+        "NotebookLM"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_e82fe20dc2b4",
+      "prompt": "Which Meta AI model allows users to select and isolate objects within images and videos?",
+      "options": [
+        "Llama",
+        "Segment Anything Model",
+        "MusicGen",
+        "ImageBind"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_ecb223d59365",
+      "prompt": "Which pair received a share of the 2024 Nobel Prize in Chemistry for their work on protein structure prediction?",
+      "options": [
+        "Demis Hassabis and John Jumper",
+        "Geoffrey Hinton and John Hopfield",
+        "Yann LeCun and Yoshua Bengio",
+        "Andrew Ng and Ian Goodfellow"
+      ],
+      "correctOptionIndex": 0,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_f547ec955261",
+      "prompt": "Which AI system learned to master chess, shogi and Go primarily by playing against itself?",
+      "options": [
+        "AlphaZero",
+        "AlphaStar",
+        "AlphaFold",
+        "OpenAI Five"
+      ],
+      "correctOptionIndex": 0,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_fa4e52010d4c",
+      "prompt": "Which AI assistant was introduced across WhatsApp, Instagram, Facebook and Messenger?",
+      "options": [
+        "Gemini",
+        "Meta AI",
+        "Grok",
+        "Claude"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_fbfb1c63f8f8",
+      "prompt": "When AI analyses telescope observations to discover planets orbiting distant stars, which pattern can indicate a planet passing in front of its star?",
+      "options": [
+        "A permanent increase in the star's temperature",
+        "Periodic decreases in the star's brightness",
+        "Continuous increases in the star's size",
+        "Random changes in the telescope's position"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    }
+  ]
+}

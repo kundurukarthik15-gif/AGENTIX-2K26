@@ -25,3 +25,6 @@ _patch.py
 server/question-banks/*.json
 # ...except the shipped championship bank (generated from content/questions by `npm run bank`)
 !server/question-banks/agentix_ai_bank.json
+!server/question-banks/round_1_batch_1.json
+!server/question-banks/round_1_batch_2.json
+!server/question-banks/round_2_batch_1.json

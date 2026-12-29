@@ -1,0 +1,2179 @@
+{
+  "setId": "round_1_batch_2",
+  "title": "Round 1 — Batch 2",
+  "subject": "General",
+  "description": "Exported from Supabase question bank Round_1_Batch_2_Questions.json",
+  "allocateCount": 30,
+  "questions": [
+    {
+      "id": "q_002dc67d9e42",
+      "prompt": "What does OCR technology extract from a scanned page or photograph?",
+      "options": [
+        "Printed or handwritten text",
+        "Camera model",
+        "Wi-Fi signal strength",
+        "Color gradients"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_00b0ffb12abe",
+      "prompt": "Which of the following is a classic real-world application of Generative AI?",
+      "options": [
+        "A basic thermostat turning on a furnace when a temperature threshold is reached.",
+        "A traditional rule-based spam filter checking emails for specific blacklisted words.",
+        "ChatGPT producing tailored textual answers and code suggestions.",
+        "A relational database fetching records that strictly match a user's exact query key."
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_012741c785b0",
+      "prompt": "What does “deep” in Deep Learning refer to?",
+      "options": [
+        "Data Size",
+        "Multiple layers of learned representations",
+        "Digital Speed",
+        "Dual Processors"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_02226b10b854",
+      "prompt": "Consider the following statements:\n1. Machine Learning is a subset of Artificial Intelligence.\n2. Deep Learning is a subset of Machine Learning.\n3. Traditional rule-based programs learn automatically from raw data without human rules.\nWhich statements are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_0230c870d5c7",
+      "prompt": "What does RAG stand for in Generative AI?",
+      "options": [
+        "Retrieval-Assisted Generation",
+        "Reasoning-Augmented Generation",
+        "Retrieval-Augmented Generation",
+        "Retrieval-Aware Generation"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_057649199616",
+      "prompt": "Which open-source Deep Learning framework was developed by Google?",
+      "options": [
+        "TensorFlow",
+        "Photoshop",
+        "MySQL",
+        "AutoCAD"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_058065a05559",
+      "prompt": "Which robotics company created the backflipping humanoid robot \"Atlas\"?",
+      "options": [
+        "Unitree",
+        "Boston Dynamics",
+        "Tesla",
+        "Agility Robotics"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_0a258fa6aa72",
+      "prompt": "What is the basic idea behind Few-Shot Prompting highlighted with GPT-3 in 2020?",
+      "options": [
+        "Asking the model to solve a task without demonstrations",
+        "Placing a few sample input-output pairs inside the prompt box",
+        "Updating model parameters using a small labeled dataset",
+        "Providing a role and task description without examples"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_0cad13dcbead",
+      "prompt": "Which AI technique identifies the locations and classes of objects in an image?",
+      "options": [
+        "Image Classification",
+        "Object Detection",
+        "Image Captioning",
+        "Image-Level Recognition"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_0ea66aa054fa",
+      "prompt": "In which athletics event did a humanoid robot demonstrate a 2.88-metre clearance at the August 2026 World Humanoid Robot Games?",
+      "options": [
+        "Long Jump",
+        "High Jump",
+        "Pole Vault",
+        "Triple Jump"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_0f7fc839cdf7",
+      "prompt": "Which of the following statements about ML datasets is INCORRECT?",
+      "options": [
+        "Training data teaches the model patterns from examples.",
+        "Testing data checks performance on unseen examples.",
+        "Input columns like age and income are called targets.",
+        "Data cleaning fixes typos, duplicates, and missing cells."
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_101881cd8878",
+      "prompt": "Which popular design platform includes Magic Studio, allowing users to generate images, remove backgrounds, and resize graphics with text prompts?",
+      "options": [
+        "HeyGen studio",
+        "Canva platform",
+        "Reclaim planner",
+        "Fathom recorder"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_1450c53de25e",
+      "prompt": "What is the basic difference between Narrow AI and General AI (AGI)?",
+      "options": [
+        "Narrow AI is designed for one specific task, while General AI would be able to perform any intellectual task a human can.",
+        "Narrow AI runs on small phones, while General AI runs only on laptops.",
+        "Narrow AI only works offline, while General AI only works on TV.",
+        "There is no difference between them."
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_17a9279664be",
+      "prompt": "Which of the following is NOT inherently an AI application?",
+      "options": [
+        "Chatbots",
+        "A conventional relational DBMS executing basic SQL queries",
+        "Face recognition system",
+        "Recommendation system"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_17ed22f0f7f5",
+      "prompt": "After performing an action, why does an AI agent evaluate the result?",
+      "options": [
+        "To check whether the action achieved the intended outcome",
+        "To restart the entire workflow",
+        "To generate a new user instruction",
+        "To avoid further actions"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_190ee75f0d89",
+      "prompt": "Which of the following statements about Artificial Intelligence is INCORRECT?",
+      "options": [
+        "Narrow AI is designed to perform specific tasks.",
+        "The Dartmouth AI workshop was held in 1956.",
+        "Artificial General Intelligence is a standard, established capability of ordinary smartphones.",
+        "Alan Turing proposed the imitation game in 1950."
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_1e523a7f9aec",
+      "prompt": "Which company developed the Llama family of AI models?",
+      "options": [
+        "Google",
+        "IBM",
+        "Amazon",
+        "Meta"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_217cd860ab12",
+      "prompt": "What is an ensemble model?",
+      "options": [
+        "A single model trained on a resampled dataset",
+        "A model with additional hidden layers",
+        "A model that combines the predictions of multiple models",
+        "A single neural network trained using multiple loss functions"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_21c94172fda0",
+      "prompt": "What is the primary objective of the pre-training stage when creating a Large Language Model?",
+      "options": [
+        "Fine-tuning final network layers on a tiny dataset of custom customer support tickets.",
+        "Training a reward model to rank human-preferred responses.",
+        "Learning broad language patterns from large, diverse training datasets using a token-prediction objective.",
+        "Aligning model outputs strictly with human safety preferences using reward models."
+      ],
+      "correctOptionIndex": 2,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_239a533f2039",
+      "prompt": "A model estimates tomorrow's temperature as 29.5°C. What type of task is this?",
+      "options": [
+        "Binary Classification",
+        "Multi-class Classification",
+        "Regression",
+        "Clustering"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_26cd1d2ee924",
+      "prompt": "Which of the following is not a type of AI?",
+      "options": [
+        "Relational database",
+        "Theory of Mind",
+        "Reactive Machines",
+        "Weak AI"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_2884879eb28c",
+      "prompt": "Which event is conventionally regarded as the founding event of artificial intelligence as an academic field?",
+      "options": [
+        "1961, Computer and Computer Sense",
+        "The 1956 Dartmouth workshop",
+        "1950, Computing Machinery and Intelligence",
+        "1949, Donald O, The organization of Behavior"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_2cdf8d10c67f",
+      "prompt": "Which sequence best represents a conceptual execution loop for an AI agent after receiving a goal?",
+      "options": [
+        "Plan → Act → Observe → Reflect/Re-plan",
+        "Plan → Observe → Reflect → Terminate without acting",
+        "Act → Terminate → Observe → Plan",
+        "Observe → Execute → Terminate before reviewing results"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_2ddc17f5fabf",
+      "prompt": "Which Japanese company built the iconic early humanoid robot \"ASIMO\"?",
+      "options": [
+        "Sony",
+        "Honda",
+        "Toyota",
+        "Panasonic"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_2e6718aef24b",
+      "prompt": "An agricultural drone analyzes photos of farmland with a deep neural network to detect leaf disease and signs of irrigation problems. Which technology pairing is applied?",
+      "options": [
+        "Computer Vision + Deep Learning",
+        "Natural Language Processing + Deep Learning",
+        "Computer Vision + Association Rule Mining",
+        "Speech Recognition + Reinforcement Learning"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_2e99bf287e5a",
+      "prompt": "Which technique improves an LLM's reasoning ability by prompting it to break down a complex problem into intermediate, step-by-step thoughts before giving a final answer?",
+      "options": [
+        "Few-Shot Prompting without reasoning steps",
+        "Self-Consistency with multiple direct answers",
+        "Chain-of-Thought (CoT) Prompting",
+        "Role Prompting"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_3229c897e717",
+      "prompt": "Which type of AI agent operates using predefined condition-action rules?",
+      "options": [
+        "Learning Agent",
+        "Simple Reflex Agent",
+        "Utility-Based Agent",
+        "Goal-Based Agent"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_34b77728be24",
+      "prompt": "In a Generative Adversarial Network (GAN), what are the two competing neural networks called?",
+      "options": [
+        "Generator and Discriminator",
+        "Actor and Critic",
+        "Encoder and Decoder",
+        "Teacher and Student"
+      ],
+      "correctOptionIndex": 0,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_37130271a388",
+      "prompt": "What does NLP stand for?",
+      "options": [
+        "Neural Logic Programming",
+        "Natural Language Processing",
+        "Network Learning Protocol",
+        "Numerical Language Prediction"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_3941eec5959c",
+      "prompt": "In which year did AlphaGo defeat Lee Sedol?",
+      "options": [
+        "2015",
+        "2016",
+        "2017",
+        "2018"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_39bd4301353b",
+      "prompt": "Which event saw humanoid robots break Usain Bolt's 100m record in August 2026?",
+      "options": [
+        "Tokyo Robot Expo",
+        "World Humanoid Robot Games",
+        "RoboCup Finals",
+        "DARPA Challenge"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_3afc3a132389",
+      "prompt": "What does the acronym \"LLM\" stand for in Generative AI?",
+      "options": [
+        "Linear Logic Machine",
+        "Large Language Model",
+        "Layered Learning Mechanism",
+        "Latent Linguistic Matrix"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_3d55731941c3",
+      "prompt": "In which year did Alan Turing publish his famous paper introducing the “Imitation Game” (later known as the Turing Test)?",
+      "options": [
+        "In 1965, during the first major international robotics conference",
+        "In 1950, inside the journal Mind to explore machine intelligence",
+        "In 1941, while building early electronic banking calculators",
+        "In 1978, as part of a textbook on personal desktop computers"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_42b027fc0b3d",
+      "prompt": "What does CNN stand for?",
+      "options": [
+        "Central Neural Network",
+        "Connected Numerical Network",
+        "Convolutional Neural Network",
+        "Computational Network Node"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_43abd4804b10",
+      "prompt": "What is a \"stochastic\" AI environment?",
+      "options": [
+        "One with deterministic transitions despite incomplete observations",
+        "One involving randomness or uncertainty in outcomes",
+        "One with changing but completely predictable state transitions",
+        "One in which every action has the same known result"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_4585c139692e",
+      "prompt": "Which AI coding assistant, launched by GitHub in collaboration with OpenAI, suggests code within editors?",
+      "options": [
+        "GitHub Copilot",
+        "GitHub Pages",
+        "Git Bash",
+        "GitLab Runner"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_466def9967f2",
+      "prompt": "Which term is used for describing the judgmental or commonsense part of problem solving?",
+      "options": [
+        "Heuristic",
+        "Deductive inference",
+        "Exhaustive search",
+        "Formal proof"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_499aacdaf076",
+      "prompt": "In which year was GPT-1 introduced?",
+      "options": [
+        "2015",
+        "2020",
+        "2017",
+        "2018"
+      ],
+      "correctOptionIndex": 3,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_4a081ce1c4bd",
+      "prompt": "Which technique trains a smaller \"student\" model to mimic a huge \"teacher\" model?",
+      "options": [
+        "Magnitude Pruning",
+        "Knowledge Distillation",
+        "Weight Sharing",
+        "Post-Training Quantization"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_4cf3584dbf07",
+      "prompt": "Which text-to-image model was released in 2022 by Stability AI and its research collaborators with publicly available model weights?",
+      "options": [
+        "Midjourney",
+        "Stable Diffusion",
+        "Imagen",
+        "Firefly"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_4de2c3910059",
+      "prompt": "Which combination has been a major driver of advances in modern machine learning?",
+      "options": [
+        "Increased availability of manually written expert-system rules alone",
+        "The availability of massive datasets (Big Data) and powerful parallel computing hardware like GPUs",
+        "Replacing statistical approaches entirely with fixed rule-based software",
+        "Relying exclusively on faster single-core execution of traditional algorithms"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_4f016889c8bd",
+      "prompt": "A robot vacuum remembers the locations of obstacles it has already detected and uses this information along with its current sensor readings to decide where to move. Which agent type best describes it?",
+      "options": [
+        "Simple Reflex Agent",
+        "Model-Based Reflex Agent",
+        "Utility-Based Agent",
+        "Goal-Based Agent"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_500aaf380b1e",
+      "prompt": "Which hypothetical category of AI would surpass human cognitive capabilities across virtually all intellectual domains?",
+      "options": [
+        "Weak AI",
+        "Narrow AI",
+        "Limited Memory AI",
+        "Artificial Superintelligence (ASI)"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_5075ff9b0467",
+      "prompt": "According to the Beijing Humanoid Robot Innovation Center, which two other running distances besides 100 m saw Tiangong robots record times faster than the corresponding human records in August 2026?",
+      "options": [
+        "110m Hurdles",
+        "400m and 1,500m",
+        "Shot Put",
+        "Marathon"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_507ce7f709d3",
+      "prompt": "Who created the concept of the \"Turing Test\" in 1950?",
+      "options": [
+        "Charles Babbage",
+        "Ada Lovelace",
+        "Marvin Minsky",
+        "Alan Turing"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_52d74233a6b2",
+      "prompt": "What does data privacy protect?",
+      "options": [
+        "The number of model layers",
+        "Graphics-card speed",
+        "Personal and sensitive information",
+        "Hidden method"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_541bbf474b74",
+      "prompt": "Which of the following is a prominent AI tool specifically designed for generating realistic images from text prompts?",
+      "options": [
+        "Midjourney",
+        "Tableau",
+        "Wireshark",
+        "Docker"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_559ff9ead2ee",
+      "prompt": "Which famous image dataset sparked the 2012 Deep Learning boom with AlexNet?",
+      "options": [
+        "MNIST",
+        "ImageNet",
+        "CIFAR-10",
+        "COCO"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_5664417780ac",
+      "prompt": "Which of the following is a subset of Artificial Intelligence?",
+      "options": [
+        "Web Hosting",
+        "Computer Networking",
+        "Operating Systems",
+        "Machine Learning"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_5675465bc0d4",
+      "prompt": "Which architecture was introduced in the 2017 research paper \"Attention Is All You Need\"?",
+      "options": [
+        "Transformer",
+        "Convolutional sequence-to-sequence network",
+        "LSTM encoder-decoder",
+        "GRU encoder-decoder"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_57bea644ce54",
+      "prompt": "An agent divides a trip-booking request into comparing transport, selecting a booking tool, and reserving a ticket. Which workflow activity is this?",
+      "options": [
+        "Observation",
+        "Task decomposition",
+        "Evaluation",
+        "Completion"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_57fa4c28691a",
+      "prompt": "What is the main objective of responsible AI?",
+      "options": [
+        "Eliminate all human involvement",
+        "Increase hardware costs",
+        "Collect unlimited personal information",
+        "Develop AI that is safe, fair and accountable"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_59487032e22c",
+      "prompt": "Regarding Data Science and Machine Learning, which statement is accurate?",
+      "options": [
+        "Data Science uses statistics, analysis, and ML to extract insights from data.",
+        "Data Science is limited to training predictive models, while ML covers all data analysis",
+        "Machine Learning is limited to cleaning and visualizing historical data",
+        "Data Science and Machine Learning have identical objectives and methods"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_5a775ae997fc",
+      "prompt": "Asking an AI a task with zero examples in the prompt is called:",
+      "options": [
+        "Few-Shot Prompting",
+        "Zero-Shot Prompting",
+        "One-Shot Prompting",
+        "Chain-of-Thought Prompting with examples"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_5b0329abe4f7",
+      "prompt": "Which city hosted the 2nd World Humanoid Robot Games in August 2026?",
+      "options": [
+        "Seoul",
+        "Beijing",
+        "Tokyo",
+        "Singapore"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_5c65d427c079",
+      "prompt": "Which of the following represents the correct order of AI types based on increasing intelligence capabilities?",
+      "options": [
+        "AGI → ANI → ASI",
+        "ASI → AGI → ANI",
+        "ANI → AGI → ASI",
+        "ANI → ASI → AGI"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_5ee1b6cf4c0b",
+      "prompt": "Assertion (A): Traditional programming requires manually writing rules to process data.\nReason (R): Arthur Samuel coined the term \"Machine Learning\" in 1959 at IBM.",
+      "options": [
+        "Both A and R are true, and R is the correct explanation of A.",
+        "Both A and R are true, but R is NOT the correct explanation of A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_60d555e2c948",
+      "prompt": "Which AI technology enables virtual assistants to respond using an artificial human-like voice?",
+      "options": [
+        "Text-to-Speech",
+        "Speech-to-Text",
+        "Text Classification",
+        "Optical Character Recognition"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_6203ee5a6580",
+      "prompt": "Regarding Logistic Regression versus Linear Regression, which statement is correct?",
+      "options": [
+        "Linear Regression and Logistic Regression both predict continuous target values",
+        "Logistic regression is typically used for classification; linear regression predicts continuous numerical values.",
+        "Linear Regression is used for classification; Logistic Regression predicts numeric target values",
+        "Both algorithms predict categories using a logistic function"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_62c010a28767",
+      "prompt": "An AI-powered car detects pedestrians, reads road signs and chooses a safe route. Which application is this?",
+      "options": [
+        "Smart Home Automation",
+        "Travel Planning",
+        "Autonomous Vehicle",
+        "Smart Agriculture"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_64161315b123",
+      "prompt": "In which year was GPT-4 introduced?",
+      "options": [
+        "2023",
+        "2021",
+        "2022",
+        "2024"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_66199417001e",
+      "prompt": "Which AI tool is an AI-powered code editor based on Visual Studio Code?",
+      "options": [
+        "Perplexity",
+        "Cursor",
+        "Gamma",
+        "NotebookLM"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_670ebbcc2d59",
+      "prompt": "Which algorithm is primarily used for clustering?",
+      "options": [
+        "Linear Regression",
+        "Logistic Regression",
+        "K-Means",
+        "Naive Bayes"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_68bec5d52b55",
+      "prompt": "In which year did GitHub Copilot become generally available?",
+      "options": [
+        "2022",
+        "2021",
+        "2024",
+        "2023"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_69a44f35ef76",
+      "prompt": "What is the primary purpose of Prompt Engineering?",
+      "options": [
+        "Retraining the underlying neural network layers using gradient descent on custom datasets.",
+        "Indexing text documents inside a vector database for semantic similarity matching.",
+        "Designing and refining input prompts to elicit desired outputs without altering model weights.",
+        "Pruning unneeded weights from deep networks to lower hardware footprint."
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_69c0fc8bfded",
+      "prompt": "Match each AI milestone with its year.\n1. Turing publishes the imitation game paper\n2. Dartmouth AI workshop takes place\n3. ELIZA is developed\n4. Deep Blue defeats Kasparov in a match\nP. 1997   Q. 1950   R. 1956   S. 1966",
+      "options": [
+        "1-Q, 2-R, 3-S, 4-P",
+        "1-R, 2-Q, 3-P, 4-S",
+        "1-Q, 2-S, 3-R, 4-P",
+        "1-P, 2-R, 3-S, 4-Q"
+      ],
+      "correctOptionIndex": 0,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_6ae899a9a530",
+      "prompt": "Which of the following is a popular Machine Learning library?",
+      "options": [
+        "Bootstrap",
+        "HTML",
+        "CSS",
+        "Scikit-learn"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_6deec116cb69",
+      "prompt": "What is a chatbot primarily designed to do?",
+      "options": [
+        "Repair hardware",
+        "Format hard disks",
+        "Communicate with users",
+        "Increase internet speed"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_6e42eee75f49",
+      "prompt": "Which branch of Artificial Intelligence enables computers to learn from data and improve their performance without being explicitly programmed for every task?",
+      "options": [
+        "Robotics",
+        "Computer Vision",
+        "Machine Learning",
+        "Expert Systems"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_6e640fee1445",
+      "prompt": "Which AI system defeated top human players in StarCraft II?",
+      "options": [
+        "AlphaGo",
+        "AlphaStar",
+        "MuZero",
+        "AlphaZero"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_70d0f6435076",
+      "prompt": "In which year was Claude officially introduced by Anthropic?",
+      "options": [
+        "2020",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_7458007146f1",
+      "prompt": "Which capability helps an AI agent improve its performance through experience?",
+      "options": [
+        "Perceiving",
+        "Learning",
+        "Observing",
+        "None of the mentioned"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_7670f9715828",
+      "prompt": "Which option lists only standard machine learning algorithms?",
+      "options": [
+        "Linear Regression, SQL JOIN, Naive Bayes",
+        "K-Means, Data Encryption, Decision Tree",
+        "Naive Bayes, File Compression, Linear Regression",
+        "Linear Regression, K-Means, Naive Bayes"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_77663a90adc6",
+      "prompt": "Which programming language is widely used in AI development?",
+      "options": [
+        "HTML",
+        "CSS",
+        "XML",
+        "Python"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_77e7c6a4ac1a",
+      "prompt": "Which AI tool is specifically designed to generate presentations from text instructions?",
+      "options": [
+        "Gamma",
+        "DeepSeek",
+        "ElevenLabs",
+        "Suno"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_7911e1e573d1",
+      "prompt": "What is exploration versus exploitation?",
+      "options": [
+        "Measuring prediction accuracy versus measuring reward",
+        "Selecting labels versus selecting input features",
+        "Trying new actions versus using actions already known to work",
+        "Training a model versus deploying the trained model"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_7c7447a20f61",
+      "prompt": "A navigation agent selects a route solely to reach a specified destination, without optimizing trade-offs such as time or comfort. Which type of agent is primarily involved?",
+      "options": [
+        "Learning Agent",
+        "Utility-Based Agent",
+        "Simple Reflex Agent",
+        "Goal-Based Agent"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_83503b77a0b9",
+      "prompt": "Which of the following is a popular open-source Python library widely used for Deep Learning?",
+      "options": [
+        "Microsoft Excel",
+        "PyTorch",
+        "Adobe Photoshop",
+        "DeepLearner"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_843321acc63a",
+      "prompt": "Which AI coding assistant was launched by Codeium as a major rival to Cursor?",
+      "options": [
+        "Windsurf",
+        "Jenkins",
+        "Docker",
+        "Postman"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_88a3cec74c5b",
+      "prompt": "In which year did IBM Deep Blue defeat Garry Kasparov?",
+      "options": [
+        "1995",
+        "1996",
+        "1998",
+        "1997"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_89586fcdabe8",
+      "prompt": "Which application can help plan trips and book hotels?",
+      "options": [
+        "Financial Monitoring",
+        "Software Development",
+        "Customer Support",
+        "Travel Planning"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_8d5b1d44a900",
+      "prompt": "Which of the following best describes the primary goal of Artificial Intelligence in real-world software?",
+      "options": [
+        "Replacing all computer hardware with faster silicon processor chips",
+        "Compressing large media files so they take less storage space on disk",
+        "Protecting local networks by blocking unauthorized incoming web traffic",
+        "Enabling machines to perform tasks requiring human-like reasoning and learning"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_8fa89cef2796",
+      "prompt": "Which Adobe generative AI model family does Adobe describe as trained on licensed material, including Adobe Stock, and public-domain content?",
+      "options": [
+        "Sensei",
+        "Firefly",
+        "Spark",
+        "Creative Cloud"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_90a305a986b9",
+      "prompt": "Which city hosted the International Winter AI Olympiad (IAIO) in February 2026?",
+      "options": [
+        "Ljubljana, Slovenia",
+        "Oslo, Norway",
+        "Vienna, Austria",
+        "Helsinki, Finland"
+      ],
+      "correctOptionIndex": 0,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_9110d5c26f33",
+      "prompt": "Two AI agents compete against each other for the highest score in a shared environment. Which interaction type best describes this setup?",
+      "options": [
+        "Collaborative",
+        "Hierarchical",
+        "Independent (non-interacting)",
+        "Competitive"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_911df7295ac4",
+      "prompt": "In the conventional capability-based taxonomy, which category includes currently deployed specialized systems rather than hypothetical human-level or superhuman general intelligence?",
+      "options": [
+        "Sentient AI",
+        "Artificial Superintelligence (ASI)",
+        "Artificial Narrow Intelligence (ANI)",
+        "Artificial General Intelligence (AGI)"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_9297f29b35e6",
+      "prompt": "Which video-generation model family from Google DeepMind is designed to generate videos from prompts?",
+      "options": [
+        "Imagen",
+        "Veo",
+        "Chirp",
+        "MusicLM"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_94ecc595d37e",
+      "prompt": "In which year did Apple introduce Siri as an iPhone feature?",
+      "options": [
+        "2007",
+        "2013",
+        "2011",
+        "2015"
+      ],
+      "correctOptionIndex": 2,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_9529d30348bc",
+      "prompt": "What term describes the phenomenon where a generative AI model confidently produces false or fabricated information?",
+      "options": [
+        "Drift",
+        "Ghosting",
+        "Hallucination",
+        "Dreaming"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_956b10521ef3",
+      "prompt": "Which distance race did Honor’s Lightning robot win in Beijing in April 2026, recording a time faster than the men’s human benchmark?",
+      "options": [
+        "100m Sprint",
+        "Half Marathon",
+        "10,000m Track",
+        "Ironman Triathlon"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_97f9845fc3a2",
+      "prompt": "In the introductory AI memory-based taxonomy, why can a typical self-driving car be classified as Limited Memory AI?",
+      "options": [
+        "They use only the present sensor frame and discard all recent observations",
+        "They temporarily observe and store data like speed and distance of nearby cars to make immediate driving decisions",
+        "They permanently store every past trip and make decisions using all previous trips",
+        "They rely solely on a pre-programmed route without updating environmental observations"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_98f2347094f6",
+      "prompt": "What is \"Training Data\" in Machine Learning?",
+      "options": [
+        "The final exam given to a model after it is deployed to users",
+        "The dataset used to teach a machine learning model how to recognize patterns and make predictions",
+        "The software code used to build the user interface of an app",
+        "The hardware specifications of the computer running the algorithm"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_99279a3c0e5d",
+      "prompt": "Which AI system defeated world chess champion Garry Kasparov in a 1997 match?",
+      "options": [
+        "AlphaGo",
+        "Deep Thought",
+        "IBM Watson",
+        "Deep Blue"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_9a19e289d113",
+      "prompt": "How do recommendation systems on streaming platforms like Netflix or Spotify primarily operate?",
+      "options": [
+        "By ranking all items solely according to worldwide popularity",
+        "By analyzing user behavior, viewing history, and preferences of similar users to predict what you might like",
+        "By assigning recommendations only from a fixed chronological catalogue",
+        "By ranking items solely according to advertised prices"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_9a8e3b092426",
+      "prompt": "What is the primary purpose of face embeddings in a modern facial recognition system?",
+      "options": [
+        "To store the raw image file without processing it",
+        "To translate text labels into another language",
+        "To represent facial characteristics numerically for identity comparison",
+        "To predict the next audio sample"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_9b25775a2315",
+      "prompt": "What is the main purpose of Retrieval-Augmented Generation (RAG) when building modern AI assistants?",
+      "options": [
+        "Adapting the model's weights to one particular domain",
+        "Grounding AI answers using external documents",
+        "Expanding the model's context window during pre-training",
+        "Filtering candidate tokens using a sampling threshold"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_9e307590bce9",
+      "prompt": "Match each AI concept with its description.\n1. Sensor\n2. Actuator\n3. Heuristic\n4. Percept\nP. Acts on the environment\nQ. Practical rule or estimate that guides search\nR. Detects changes in the environment\nS. Information received by an agent at a given moment",
+      "options": [
+        "1-P, 2-R, 3-S, 4-Q",
+        "1-R, 2-P, 3-Q, 4-S",
+        "1-Q, 2-S, 3-R, 4-P",
+        "1-R, 2-Q, 3-P, 4-S"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_a03f5c613008",
+      "prompt": "Which of the following is a common application of computer vision in medical radiology?",
+      "options": [
+        "Printing physical copies of X-ray films",
+        "Analyzing medical images, such as X-rays, CT or MRI scans, for clinically relevant findings",
+        "Scheduling hospital ambulance drivers",
+        "Cleaning surgical instruments automatically"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_a1882ae4118d",
+      "prompt": "In an AI agent, what are \"Actuators\"?",
+      "options": [
+        "Wi-Fi antennas",
+        "Components that allow the AI to take action in the environment (e.g., robotic arms, wheels, speakers)",
+        "Hard drives that store files",
+        "Cameras that record video"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_a4a8c2c24c6c",
+      "prompt": "Which AI chatbot and assistant was developed by Anthropic with a strong emphasis on AI safety and Constitutional AI?",
+      "options": [
+        "Claude",
+        "Perplexity",
+        "Jasper",
+        "Bard"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_a6202cbcdf40",
+      "prompt": "Which open-weights model family is released by Google alongside Gemini?",
+      "options": [
+        "Llama",
+        "Gemma",
+        "Claude",
+        "Grok"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_a7c414a85628",
+      "prompt": "Which branch of AI focuses specifically on helping computers read, understand, translate, and respond in human languages?",
+      "options": [
+        "Computer Vision (CV)",
+        "Natural Language Processing (NLP)",
+        "Robotic Motion Control (RMC)",
+        "Relational Database Design (RDD)"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_aae9e02f6284",
+      "prompt": "What does an agent receive in reinforcement learning?",
+      "options": [
+        "A fixed label for every feature",
+        "A reward or penalty signal",
+        "A word embedding",
+        "A database schema"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_aaec6ef571ac",
+      "prompt": "An AI system processes invoices, updates company records and routes approval requests without manual handling. Which application is this?",
+      "options": [
+        "Supply-Chain Management",
+        "Financial Monitoring",
+        "Customer Service Automation",
+        "Business Process Automation"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_ab82425fe1e6",
+      "prompt": "Why might a generative AI model give different answers to the same prompt on different attempts?",
+      "options": [
+        "The model must update its parameters after every response",
+        "The model always uses a deterministic decoding strategy",
+        "The model removes all context between individual output tokens",
+        "Generation can involve probabilistic choices"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_abe9d53c1f9c",
+      "prompt": "Which company developed the Watson AI system?",
+      "options": [
+        "IBM",
+        "Meta",
+        "Apple",
+        "Adobe"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_ae8595344ebb",
+      "prompt": "Which AI concept focuses on giving human-understandable reasons for model decisions?",
+      "options": [
+        "Explainable AI",
+        "Generative AI",
+        "Adversarial AI",
+        "Autonomous AI"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_b1d03d2c28df",
+      "prompt": "Which AI technology is commonly used in self-driving cars to interpret camera images?",
+      "options": [
+        "Blockchain",
+        "Word Processing",
+        "File Compression",
+        "Computer Vision"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_b239b68c4f6f",
+      "prompt": "Which OpenAI text-to-image model was released in 2022 as the successor to the original DALL-E?",
+      "options": [
+        "DALL-E",
+        "DALL-E 2",
+        "GLIDE",
+        "DALL-E 3"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_b2ac8e67cbf3",
+      "prompt": "A streaming service notices you watch many sci-fi thrillers and suggests a new sci-fi movie. Which AI concept is this?",
+      "options": [
+        "Collaborative filtering based only on similar users",
+        "Content-Based Recommendation",
+        "Popularity-based recommendation across all users",
+        "Random exploration without using viewing history"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_b7483e799973",
+      "prompt": "A developer takes an existing trained AI model and further trains it using medical documents. What is this process called?",
+      "options": [
+        "Prompt Engineering",
+        "Retrieval-Augmented Generation",
+        "In-context Learning",
+        "Fine-Tuning"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_b771ad6ac0f6",
+      "prompt": "What is the primary purpose of backpropagation?",
+      "options": [
+        "Compute gradients of the loss with respect to network parameters",
+        "Initialize neural-network parameters before training",
+        "Select the next batch of examples from the training dataset",
+        "Calculate predictions by passing inputs only in the forward direction"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_b7eda93e9c0d",
+      "prompt": "In an online AI assistant, what does time to first response (time-to-first-token latency) measure?",
+      "options": [
+        "The total cost of the monthly subscription",
+        "The delay from submitting a prompt to receiving the first generated response token",
+        "The maximum number of words the AI knows",
+        "The brightness of the chat interface"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_b8840cbe6024",
+      "prompt": "What is \"AI Bias\"?",
+      "options": [
+        "When an AI system prefers fast computers",
+        "When an AI turns off automatically",
+        "When an AI system produces systematically unfair or prejudiced outcomes, for example due to biased training data",
+        "When an AI uses too much electricity"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_bbba32a8b05f",
+      "prompt": "Which company developed the AI assistant Grok?",
+      "options": [
+        "Apple",
+        "Anthropic",
+        "xAI",
+        "IBM"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_bc0d7796ce54",
+      "prompt": "Why is fairness important when building AI systems?",
+      "options": [
+        "To prevent models from using data",
+        "To make every prediction identical",
+        "To guarantee that errors never occur",
+        "To reduce unjustified differences in outcomes"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_bd0d9037e7ef",
+      "prompt": "In AI environments, what does \"partially observable\" mean?",
+      "options": [
+        "The agent observes the entire state but action outcomes are unpredictable",
+        "Sensors do not reveal the full environment state",
+        "The agent observes the entire state but cannot access future rewards",
+        "The agent has full access to the state but limited computation time"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_bd385771bacb",
+      "prompt": "Which term means attributing human traits, emotions or intentions to AI systems?",
+      "options": [
+        "Automation bias",
+        "Anthropomorphism",
+        "Algorithmic bias",
+        "Confirmation bias"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_be999d644d57",
+      "prompt": "What is \"Synthetic Data\"?",
+      "options": [
+        "Handwritten notes",
+        "Corrupted database entries",
+        "Artificially generated data created by algorithms rather than collected from real-world events",
+        "Data printed on synthetic paper"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_bfb6f9d9a907",
+      "prompt": "What is computer vision?",
+      "options": [
+        "A database query language",
+        "An email management system",
+        "The field that enables computers to interpret images and videos",
+        "An audio compression method"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_c19c66d995e0",
+      "prompt": "Which resource provides the examples from which most modern machine learning systems learn patterns?",
+      "options": [
+        "Optical fiber",
+        "Electricity only",
+        "Data",
+        "Plastic"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_c5907ae8a3c9",
+      "prompt": "A developer uses an AI tool to review code, suggest improvements and identify programming errors. Which application is this?",
+      "options": [
+        "AI Research Assistant",
+        "Software Development Agent",
+        "Business Process Automation",
+        "Customer Support Agent"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_c6991d7234be",
+      "prompt": "What was the name later given to Alan Turing’s “Imitation Game”?",
+      "options": [
+        "LISP",
+        "The Turing Test",
+        "The Halting Problem",
+        "The Chinese Room"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_c6eacaccd42c",
+      "prompt": "An AI agent checks available information before deciding what to do. Which step is this?",
+      "options": [
+        "Observe the environment",
+        "Select an action after deciding on a strategy",
+        "Execute the chosen action",
+        "Evaluate the outcome of an action"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_ca6fa0ff669c",
+      "prompt": "A retail store analyzes millions of receipts without predefined categories to discover natural groups of shoppers (e.g., \"weekend bulk buyers\" vs. \"daily commuters\"). What is this?",
+      "options": [
+        "Unsupervised Clustering",
+        "Supervised Regression",
+        "Supervised Classification",
+        "Reinforcement Learning"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_cab5e9c44796",
+      "prompt": "Which learning method discovers patterns in unlabelled data?",
+      "options": [
+        "Supervised Learning",
+        "Reinforcement Learning",
+        "Transfer Learning",
+        "Unsupervised Learning"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_cd21f53f591c",
+      "prompt": "In which year was the Dartmouth summer research workshop on Artificial Intelligence held?",
+      "options": [
+        "1950 at MIT in Cambridge",
+        "1956 at Dartmouth College",
+        "1950 at Stanford University",
+        "1971 at Carnegie Mellon"
+      ],
+      "correctOptionIndex": 1,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_cf0cf874a598",
+      "prompt": "Which search strategy follows one path all the way down before backtracking?",
+      "options": [
+        "Breadth-first search (BFS)",
+        "Uniform-cost search",
+        "Depth-first search (DFS)",
+        "Bidirectional search"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_cfda1aede773",
+      "prompt": "Assertion (A): Zero-shot prompting requires giving the AI five to ten examples before asking a question.\nReason (R): Few-shot prompting provides a few examples inside the prompt to guide the AI's output.",
+      "options": [
+        "Both A and R are true, and R is the correct explanation of A.",
+        "Both A and R are true, but R is NOT the correct explanation of A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_d02ccfdb4043",
+      "prompt": "What is Hugging Face primarily known for in the AI community?",
+      "options": [
+        "A platform primarily focused on designing prompts for one proprietary chatbot",
+        "Serving as a central open-source hub and platform for sharing pre-trained AI models, datasets, and demos",
+        "A cloud service primarily designed for relational database queries",
+        "A framework primarily designed for distributed data processing"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_d3fb85418b28",
+      "prompt": "Which search strategy explores all nodes at a given depth before moving to the next depth?",
+      "options": [
+        "Breadth-first search",
+        "Depth-first search",
+        "Hill climbing",
+        "Uniform-cost search"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_d60096619254",
+      "prompt": "A home system learns preferred settings and manages lights, fans and air conditioning automatically. Which application is this?",
+      "options": [
+        "Smart Home Automation",
+        "Personal AI Assistant",
+        "Autonomous Vehicle",
+        "Business Process Automation"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_d61555b810a1",
+      "prompt": "Which AI calendar scheduling tool offers a Focus Time feature that automatically protects or reschedules dedicated work blocks?",
+      "options": [
+        "Reclaim.ai tool",
+        "Calendly scheduling tool",
+        "Doodle meeting poll",
+        "World Time Buddy time-zone planner"
+      ],
+      "correctOptionIndex": 0,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_d71bf1c718a8",
+      "prompt": "An AI agent notices that its action produced an incorrect result and tries another approach. What is this corrective step called?",
+      "options": [
+        "Task completion",
+        "Task decomposition",
+        "Error correction and re-planning",
+        "Receiving instructions"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_da4d9da9266e",
+      "prompt": "Which of the following is a goal of general AI, rather than a specific narrow AI capability?",
+      "options": [
+        "Face recognition",
+        "Web mining",
+        "Human-level general intelligence",
+        "Spam filtering"
+      ],
+      "correctOptionIndex": 2,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_da8da1aa574f",
+      "prompt": "Which clue may indicate that an online image or video needs additional verification?",
+      "options": [
+        "Unusual visual or audio inconsistencies",
+        "A common screen size",
+        "A familiar file name",
+        "A high battery percentage"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_df681e5de9a6",
+      "prompt": "If a dataset contains 100 images of cats and 100 images of dogs, and each image is labeled “Cat” or “Dog,” which type of learning is used to train a model on it?",
+      "options": [
+        "Supervised Learning",
+        "Unsupervised Learning",
+        "Reinforcement Learning",
+        "Manual Sorting"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_e0109137cdc9",
+      "prompt": "An automated chess engine that learns from prior games but is designed only to play chess is an example of which category of AI?",
+      "options": [
+        "Artificial General Intelligence",
+        "Narrow (Weak) AI",
+        "Artificial Superintelligence",
+        "Self-Aware AI"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_e20695172aa2",
+      "prompt": "Which city hosted the 3rd International Olympiad in Artificial Intelligence (IOAI) in August 2026?",
+      "options": [
+        "Abu Dhabi, UAE",
+        "Astana, Kazakhstan",
+        "New Delhi, India",
+        "Zurich, Switzerland"
+      ],
+      "correctOptionIndex": 1,
+      "points": 3,
+      "difficulty": "hard",
+      "category": "General"
+    },
+    {
+      "id": "q_e57e355f0737",
+      "prompt": "Which company is famous for developing autonomous driving AI and humanoid robots like Optimus?",
+      "options": [
+        "Zoom",
+        "Adobe",
+        "Spotify",
+        "Tesla"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_e58e2525e001",
+      "prompt": "What is a deepfake most likely to involve?",
+      "options": [
+        "Synthetic or altered media that imitates a real person",
+        "A compressed file of actions or document",
+        "A standard text document",
+        "A normal behaviour"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_e6bbfd5f4ede",
+      "prompt": "In which year did xAI first introduce Grok?",
+      "options": [
+        "2022",
+        "2024",
+        "2021",
+        "2023"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_ed5bb6adbbd5",
+      "prompt": "What is the primary function of \"NumPy\" in Python AI development?",
+      "options": [
+        "Producing publication-quality plots and charts",
+        "Performing fast numerical operations on multi-dimensional arrays and matrices",
+        "Managing tabular datasets with labeled rows and columns",
+        "Training and evaluating classification algorithms"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_ef95bde3301c",
+      "prompt": "In tabular datasets, what are \"Features\"?",
+      "options": [
+        "The final output labels the model is trying to predict",
+        "The individual measurable properties or input variables used by the model to make predictions",
+        "The residual errors between predictions and observed targets",
+        "The parameters learned by the model during training"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_f0462fe05c36",
+      "prompt": "Which AI tool turns long videos into viral short vertical clips automatically?",
+      "options": [
+        "OpusClip",
+        "HandBrake",
+        "VLC Player",
+        "OBS Studio"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_f337f54d1bca",
+      "prompt": "In modern Generative AI, what characterizes an 'AI Agent'?",
+      "options": [
+        "A single-turn language model that generates a response without taking actions",
+        "An LLM-driven system that autonomously plans, uses tools, and executes multi-step actions to reach goals.",
+        "A retrieval system that only ranks relevant documents for each query",
+        "A model that passively classifies incoming requests without performing subsequent steps"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_f54b50f17577",
+      "prompt": "Which option lists three standard components of a traditional expert system?",
+      "options": [
+        "Data warehouse, actuator, tokenizer",
+        "Neural network, optimizer, training set",
+        "Router, compiler, file system",
+        "Knowledge base, inference engine, user interface"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_f6547f4e83ca",
+      "prompt": "Which mechanism lets Transformers focus on relevant words in a sentence?",
+      "options": [
+        "Convolution",
+        "Self-Attention",
+        "Recurrent hidden-state updates",
+        "Max Pooling"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_f7959c8601ab",
+      "prompt": "Consider the following statements:\n1. In a dataset, input columns like \"study hours\" and \"attendance\" are called features.\n2. The output column we want the model to predict is called the target or label.\n3. Arthur Samuel coined the term \"Machine Learning\" in 1959.\nWhich statements are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_f8ccec713277",
+      "prompt": "Which set lists relevant factors when designing the learning element of an intelligent agent?",
+      "options": [
+        "Only the hardware clock speed and storage capacity",
+        "Only the number of output labels and the display size",
+        "Only network addresses and permissions",
+        "Components to improve, available feedback, and knowledge representation"
+      ],
+      "correctOptionIndex": 3,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_f9f002456db4",
+      "prompt": "What are the three basic types of layers found in a standard neural network?",
+      "options": [
+        "Input Layer, Hidden Layer(s), and Output Layer",
+        "Start Layer, Middle Layer, and Browser Layer",
+        "Top Layer, Bottom Layer, and Disk Layer",
+        "Text Layer, Font Layer, and Color Layer"
+      ],
+      "correctOptionIndex": 0,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    },
+    {
+      "id": "q_fa29f4ded32d",
+      "prompt": "In AI problem-solving, what is the set of possible states that can be explored from an initial state called?",
+      "options": [
+        "Knowledge base",
+        "State space",
+        "Feature vector",
+        "Reward signal"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_fb1a1aed7c1a",
+      "prompt": "In the standard AI agent architecture model, what two elements together constitute an agent?",
+      "options": [
+        "Program only",
+        "Architecture only",
+        "Both Program and Architecture",
+        "None of the mentioned"
+      ],
+      "correctOptionIndex": 2,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_fd9920e60f98",
+      "prompt": "What are \"Outliers\" in a dataset?",
+      "options": [
+        "Records with incomplete or missing attribute values",
+        "Data points that differ significantly from the rest of the observations",
+        "Records whose values exactly duplicate other observations",
+        "Variables that have little statistical variation"
+      ],
+      "correctOptionIndex": 1,
+      "points": 2,
+      "difficulty": "intermediate",
+      "category": "General"
+    },
+    {
+      "id": "q_ff89a88fbcf7",
+      "prompt": "A company uses AI to track inventory, coordinate warehouses and manage product deliveries. Which application is this?",
+      "options": [
+        "Business Process Automation",
+        "Travel Planning",
+        "Financial Monitoring",
+        "Supply-Chain Management"
+      ],
+      "correctOptionIndex": 3,
+      "points": 1,
+      "difficulty": "basic",
+      "category": "General"
+    }
+  ]
+}
