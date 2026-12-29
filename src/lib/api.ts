@@ -229,6 +229,7 @@ export const api = {
     showResultsAfterSubmit?: boolean;
     showLeaderboard?: boolean;
     allowRetake?: boolean;
+    roundId?: string | null;
     config?: QuizChannelConfig;
     questions?: AdminQuiz['questions'];
   }) =>

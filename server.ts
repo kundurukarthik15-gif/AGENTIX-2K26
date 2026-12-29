@@ -3196,7 +3196,9 @@ async function bootstrapServer() {
       res.status(400).json({ error: 'roundId must be "round_1" or "round_2".' });
       return;
     }
-    const roundId = roundIdRaw || null;
+    const inferredBank = String(req.body?.config?.retrieval?.selectedFiles?.[0] || req.body?.questionBankFile || '');
+    const inferredRoundMatch = inferredBank.match(/^round_(1|2)_batch_\d+\.json$/i);
+    const roundId = roundIdRaw || (inferredRoundMatch ? `round_${inferredRoundMatch[1]}` : null);
     const id = makeId('quiz');
     const rawBankFile = cleanString(req.body?.questionBankFile, 84);
     let questionBankFile: string;
@@ -3468,6 +3470,15 @@ async function bootstrapServer() {
       quiz.title = title;
     }
     if (req.body?.subject !== undefined) quiz.subject = cleanString(req.body.subject, 60) || 'General';
+    if (req.body?.roundId !== undefined) {
+      const roundIdRaw = req.body.roundId === null ? '' : cleanString(req.body.roundId, 20);
+      if (roundIdRaw && roundIdRaw !== 'round_1' && roundIdRaw !== 'round_2') {
+        res.status(400).json({ error: 'roundId must be "round_1", "round_2", or null.' });
+        return;
+      }
+      quiz.roundId = roundIdRaw || null;
+      invalidateCombinedLeaderboardCache();
+    }
     if (req.body?.description !== undefined) quiz.description = cleanString(req.body.description, 400);
 
     const prevPublish = Boolean(quiz.showResultsAfterSubmit || quiz.config.features.displayMarksAfterSubmit);

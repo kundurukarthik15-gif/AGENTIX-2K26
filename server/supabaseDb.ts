@@ -1304,8 +1304,7 @@ export class SupabaseQuizDatabase {
       const batchRes = await this.sb
         .from('quiz_batches')
         .select('id')
-        .eq('round_id', roundId)
-        .eq('show_results_after_submit', 1);
+        .eq('round_id', roundId);
       if (batchRes.error || !batchRes.data || batchRes.data.length === 0) return best;
       const batchIds = (batchRes.data as Array<{ id: unknown }>).map((b) => String(b.id));
 

@@ -618,6 +618,7 @@ export function QuizChannelEditor({
           title: title.trim(),
           subject: subject.trim() || 'Artificial Intelligence',
           description: description.trim(),
+          roundId: competitionRound ?? existingQuiz.roundId ?? null,
           showResultsAfterSubmit: config.features.displayMarksAfterSubmit,
           config: {
             ...config,
@@ -651,6 +652,7 @@ export function QuizChannelEditor({
           shuffleOptions: config.features.shuffleOptions,
           showResultsAfterSubmit: config.features.displayMarksAfterSubmit,
           showLeaderboard: existingQuiz?.showLeaderboard ?? true,
+          roundId: competitionRound ?? existingQuiz?.roundId ?? null,
           config: normalizedConfig,
         };
         if (existingQuiz?.id) {
@@ -693,6 +695,7 @@ export function QuizChannelEditor({
           shuffleQuestions: config.features.shuffleQuestions,
           shuffleOptions: config.features.shuffleOptions,
           showResultsAfterSubmit: config.features.displayMarksAfterSubmit,
+          roundId: competitionRound ?? existingQuiz.roundId ?? null,
           config: normalizedConfig,
         });
         await api.startQuizChannel(existingQuiz.id);
@@ -708,6 +711,7 @@ export function QuizChannelEditor({
           shuffleOptions: config.features.shuffleOptions,
           showResultsAfterSubmit: config.features.displayMarksAfterSubmit,
           showLeaderboard: true,
+          roundId: competitionRound ?? null,
           config: normalizedConfig,
         });
       }

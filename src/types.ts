@@ -235,6 +235,7 @@ export interface AdminQuiz {
   globalDeadlineUtc?: string | null;
   configLocked?: boolean;
   bankVersion?: string | null;
+  roundId?: string | null;
   markingBounds?: MarkingBounds;
   questions: AdminQuestion[];
   createdAt: string;
@@ -475,6 +476,7 @@ export interface AdminAttemptRow {
   answeredCount: number;
   questionCount: number;
   bankVersion?: string | null;
+  roundId?: string | null;
   hasUnsynchronized?: boolean;
   unsynchronizedResponses?: Array<{
     questionId: string;
