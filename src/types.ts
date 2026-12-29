@@ -6,7 +6,8 @@ export type AttemptStatus =
   | 'in_progress'
   | 'submitted'
   | 'auto_submitted'
-  | 'flagged_submitted';
+  | 'flagged_submitted'
+  | 'cancelled';
 
 export type ViolationType =
   | 'TAB_SWITCH'
@@ -58,6 +59,7 @@ export interface MarkingSchemeConfig {
 export interface QuizFeaturesConfig {
   mandatoryFullscreen: boolean;
   tabSwitchDetection: boolean;
+  cancelOnTabSwitch?: boolean;
   fullscreenExitDetection: boolean;
   focusLossDetection: boolean;
   autoSubmitOnViolations: boolean;
@@ -79,6 +81,7 @@ export interface QuizFeaturesConfig {
 export interface StudentExamFeatures {
   mandatoryFullscreen: boolean;
   tabSwitchDetection: boolean;
+  cancelOnTabSwitch?: boolean;
   fullscreenExitDetection: boolean;
   focusLossDetection: boolean;
   autoSubmitOnViolations: boolean;

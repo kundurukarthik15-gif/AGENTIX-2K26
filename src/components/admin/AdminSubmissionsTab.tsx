@@ -49,6 +49,7 @@ export function AdminSubmissionsTab({
   const requestSeq = useRef(0);
   const [selectedAttempt, setSelectedAttempt] = useState<AdminAttemptRow | null>(null);
   const [resetTarget, setResetTarget] = useState<AdminAttemptRow | null>(null);
+  const [reconductTarget, setReconductTarget] = useState<AdminAttemptRow | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -132,6 +133,23 @@ export function AdminSubmissionsTab({
       await onRefresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to reset attempt.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleConfirmReconduct = async () => {
+    if (!reconductTarget) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await api.reconductAttempt(reconductTarget.id);
+      setReconductTarget(null);
+      if (selectedAttempt?.id === reconductTarget.id) setSelectedAttempt(null);
+      await onRefresh();
+      await loadRows();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to reconduct attempt.');
     } finally {
       setBusy(false);
     }
@@ -243,6 +261,7 @@ export function AdminSubmissionsTab({
             { id: 'all', label: 'All' },
             { id: 'in_progress', label: 'Live' },
             { id: 'submitted', label: 'Submitted' },
+            { id: 'cancelled', label: 'Cancelled' },
             { id: 'flagged', label: 'With Violations' },
           ].map((opt) => (
             <button
@@ -298,24 +317,40 @@ export function AdminSubmissionsTab({
                     </td>
                     <td className="py-3 px-3 text-xs text-ink-secondary">{row.quizTitle}</td>
                     <td className="py-3 px-3 text-xs font-semibold">
-                      <span
-                        className={
-                          statusMeta.tone === 'nominal'
-                            ? 'text-nominal'
-                            : statusMeta.tone === 'warning'
-                              ? 'text-warning'
-                              : statusMeta.tone === 'critical'
-                                ? 'text-critical'
-                                : 'text-cyan'
-                        }
-                      >
-                        {statusMeta.label}
-                      </span>
+                      {row.status === 'cancelled' ? (
+                        <div className="space-y-0.5">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-red-500/50 bg-critical-soft px-2.5 py-0.5 text-[11px] font-semibold text-critical">
+                            <ShieldAlert className="h-3 w-3" />
+                            Cancelled — Tab Switch
+                          </span>
+                          {row.submissionReason && (
+                            <p className="font-mono text-[10px] font-normal text-ink-muted">
+                              {row.submissionReason}
+                            </p>
+                          )}
+                        </div>
+                      ) : (
+                        <span
+                          className={
+                            statusMeta.tone === 'nominal'
+                              ? 'text-nominal'
+                              : statusMeta.tone === 'warning'
+                                ? 'text-warning'
+                                : statusMeta.tone === 'critical'
+                                  ? 'text-critical'
+                                  : 'text-cyan'
+                          }
+                        >
+                          {statusMeta.label}
+                        </span>
+                      )}
                     </td>
                     <td className="py-3 px-3 text-right font-mono text-xs font-bold text-ink tabular-nums">
                       {row.status === 'in_progress'
                         ? `${row.answeredCount}/${row.questionCount} ans`
-                        : `${formatMark(row.score)}/${formatMark(row.totalPoints)} (${row.accuracy}%)`}
+                        : row.status === 'cancelled'
+                          ? '—'
+                          : `${formatMark(row.score)}/${formatMark(row.totalPoints)} (${row.accuracy}%)`}
                     </td>
                     <td className="py-3 px-3 text-right font-mono text-xs text-ink-secondary tabular-nums">
                       {row.status === 'in_progress' ? 'Active' : formatDurationCompact(row.elapsedSeconds)}
@@ -360,6 +395,18 @@ export function AdminSubmissionsTab({
                             className="rounded-lg border border-border-strong bg-surface-elevated p-1.5 text-warning hover:bg-warning-soft transition-colors"
                           >
                             <Send className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                        {row.status === 'cancelled' && (
+                          <button
+                            type="button"
+                            onClick={() => setReconductTarget(row)}
+                            disabled={busy}
+                            title="Reconduct quiz with a fresh shuffled paper"
+                            className="flex items-center gap-1 rounded-lg border border-amber-400/50 bg-warning-soft px-2.5 py-1 text-xs font-semibold text-warning hover:bg-amber-500/25 transition-colors whitespace-nowrap shrink-0"
+                          >
+                            <RotateCcw className="h-3 w-3" />
+                            <span>Reconduct Quiz</span>
                           </button>
                         )}
                         <button
@@ -561,6 +608,16 @@ export function AdminSubmissionsTab({
         busy={busy}
         onCancel={() => setResetTarget(null)}
         onConfirm={() => void handleConfirmReset()}
+      />
+
+      <ConfirmModal
+        open={Boolean(reconductTarget)}
+        title="Reconduct quiz?"
+        description={`Reconduct quiz for ${reconductTarget?.studentName || reconductTarget?.specialId || ''}? Old attempt will be voided and a fresh paper will be issued.`}
+        confirmLabel="Reconduct Quiz"
+        busy={busy}
+        onCancel={() => setReconductTarget(null)}
+        onConfirm={() => void handleConfirmReconduct()}
       />
     </div>
   );

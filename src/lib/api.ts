@@ -187,7 +187,10 @@ export const api = {
     ),
   reportViolation: (attemptId: string, type: ViolationType, detail: string) =>
     request<{
+      cancelled?: boolean;
       autoSubmitted: boolean;
+      status?: AttemptStatus;
+      message?: string;
       violationCount: number;
       maxViolations: number;
       attempt?: StudentAttemptPayload;
@@ -358,6 +361,16 @@ export const api = {
     }),
   releaseAttemptSession: (attemptId: string) =>
     request<{ ok: boolean }>(`/api/admin/attempts/${attemptId}/release-session`, {
+      method: 'POST',
+    }),
+  reconductAttempt: (attemptId: string) =>
+    request<{
+      reconducted: boolean;
+      attemptId: string;
+      studentId: string;
+      quizId: string;
+      nextAttemptNumber: number;
+    }>(`/api/admin/attempts/${attemptId}/reconduct`, {
       method: 'POST',
     }),
   deleteAttempt: (attemptId: string) =>
@@ -629,6 +642,8 @@ export function formatAttemptStatus(status: AttemptStatus): {
       return { label: 'Time expired', tone: 'warning' };
     case 'flagged_submitted':
       return { label: 'Auto-submitted (violations)', tone: 'critical' };
+    case 'cancelled':
+      return { label: 'Cancelled — Tab Switch', tone: 'critical' };
     default:
       return { label: String(status), tone: 'neutral' };
   }

@@ -230,7 +230,9 @@ describe('complete exam lifecycle', () => {
   const ip = '192.168.1.50';
 
   it('creates and launches a quiz channel', async () => {
-    quizId = await createAndStartQuiz('Lifecycle Quiz');
+    quizId = await createAndStartQuiz('Lifecycle Quiz', {
+      extraConfig: { features: { cancelOnTabSwitch: false } },
+    });
     const list = await admin.get('/api/admin/quizzes');
     assert.ok(list.body.quizzes.some((q: any) => q.id === quizId && q.status === 'active'));
   });
@@ -342,7 +344,7 @@ describe('complete exam lifecycle', () => {
 
   it('auto-submits flagged attempts when violations reach the configured maximum', async () => {
     const strict = await createAndStartQuiz('Strict Quiz', {
-      extraConfig: { features: { autoSubmitOnViolations: true, maxViolations: 2, tabSwitchDetection: true } },
+      extraConfig: { features: { autoSubmitOnViolations: true, maxViolations: 2, tabSwitchDetection: true, cancelOnTabSwitch: false } },
     });
     await addParticipant('VIOL-1', 'VV-1');
     const { client } = await studentLogin('192.168.1.80', 'VIOL-1', 'VV-1');
@@ -356,6 +358,70 @@ describe('complete exam lifecycle', () => {
     assert.equal(v2.body.autoSubmitted, true);
     const final = await client.get(`/api/student/attempts/${id}`);
     assert.equal(final.body.attempt.status, 'flagged_submitted');
+  });
+
+  it('cancels an attempt immediately on tab switch, blocks student actions, and supports admin-only reconduct', async () => {
+    const tabQuiz = await createAndStartQuiz('Tab Cancel Quiz', {
+      extraConfig: { features: { tabSwitchDetection: true, cancelOnTabSwitch: true, autoSubmitOnViolations: false, maxViolations: 3 } },
+    });
+    await addParticipant('TABC-1', 'TC-1');
+    const { client } = await studentLogin('192.168.1.81', 'TABC-1', 'TC-1');
+    const start1 = await client.post(`/api/student/quizzes/${tabQuiz}/start`, { acknowledgedInstructions: true });
+    assert.equal(start1.status, 201);
+    const attempt1Id = start1.body.attempt.id as string;
+    const firstQ = start1.body.attempt.questions[0];
+
+    // Save 1 answer while active.
+    const saved = await client.put(`/api/student/attempts/${attempt1Id}/answer`, { questionId: firstQ.id, selectedOptionIndex: 0 });
+    assert.equal(saved.status, 200);
+
+    // Tab switch cancels immediately (lowercase 'tab_switch' supported).
+    const vio = await client.post(`/api/student/attempts/${attempt1Id}/violation`, { type: 'tab_switch', detail: 'Switched browser tab' });
+    assert.equal(vio.status, 200);
+    assert.equal(vio.body.cancelled, true);
+    assert.equal(vio.body.status, 'cancelled');
+    assert.match(vio.body.message, /admin/i);
+
+    // Student cannot save answers, heartbeat, submit, or restart.
+    assert.equal((await client.put(`/api/student/attempts/${attempt1Id}/answer`, { questionId: firstQ.id, selectedOptionIndex: 1 })).status, 409);
+    assert.equal((await client.post(`/api/student/attempts/${attempt1Id}/heartbeat`)).status, 409);
+    assert.equal((await client.post(`/api/student/attempts/${attempt1Id}/submit`, { reason: 'manual' })).status, 409);
+    const blockedStart = await client.post(`/api/student/quizzes/${tabQuiz}/start`, { acknowledgedInstructions: true });
+    assert.equal(blockedStart.status, 409);
+    assert.match(blockedStart.body.error, /cancelled/i);
+
+    // Cancelled attempt must NOT appear in leaderboard.
+    const boardBefore = await admin.get(`/api/admin/quizzes/${tabQuiz}/leaderboard`);
+    assert.equal(boardBefore.status, 200);
+    assert.equal(boardBefore.body.leaderboard.length, 0);
+
+    // Student cannot reconduct their own attempt.
+    assert.equal((await client.post(`/api/admin/attempts/${attempt1Id}/reconduct`)).status, 403);
+
+    // Admin reconducts -> supersedes old attempt and authorizes fresh attempt #2.
+    const rec = await admin.post(`/api/admin/attempts/${attempt1Id}/reconduct`);
+    assert.equal(rec.status, 200);
+    assert.equal(rec.body.reconducted, true);
+    assert.equal(rec.body.nextAttemptNumber, 2);
+
+    const start2 = await client.post(`/api/student/quizzes/${tabQuiz}/start`, { acknowledgedInstructions: true });
+    assert.equal(start2.status, 201);
+    assert.equal(start2.body.attempt.attemptNumber, 2);
+    assert.equal(start2.body.attempt.status, 'in_progress');
+    assert.equal(Object.keys(start2.body.attempt.answers || {}).length, 0);
+
+    const attempt2Id = start2.body.attempt.id as string;
+    const sub2 = await client.post(`/api/student/attempts/${attempt2Id}/submit`, { reason: 'manual' });
+    assert.equal(sub2.status, 200);
+
+    const boardAfter = await admin.get(`/api/admin/quizzes/${tabQuiz}/leaderboard`);
+    assert.equal(boardAfter.body.leaderboard.length, 1);
+    assert.equal(boardAfter.body.leaderboard[0].specialId, 'TABC-1');
+
+    const logs = await admin.get('/api/admin/audit-logs?limit=200');
+    const actions = new Set(logs.body.logs.map((l: any) => l.action));
+    assert.ok(actions.has('ATTEMPT_CANCELLED_TAB_SWITCH'));
+    assert.ok(actions.has('reconduct_attempt'));
   });
 });
 
@@ -406,7 +472,7 @@ describe('admin dashboards (SQL aggregation, paging, search)', () => {
     const rows = everything.body.attempts as any[];
     const kpis = overview.body.kpis;
     assert.equal(kpis.inProgressAttempts, rows.filter((r) => r.status === 'in_progress').length);
-    assert.equal(kpis.totalSubmissions, rows.filter((r) => r.status !== 'in_progress').length);
+    assert.equal(kpis.totalSubmissions, rows.filter((r) => r.status !== 'in_progress' && r.status !== 'cancelled').length);
     assert.equal(kpis.totalViolations, rows.reduce((n, r) => n + r.violationCount, 0));
     assert.ok(overview.body.recentSubmissions.length <= 6);
     assert.ok(overview.body.recentViolations.length <= 8);
@@ -415,7 +481,7 @@ describe('admin dashboards (SQL aggregation, paging, search)', () => {
     for (const q of quizzes.body.quizzes) {
       const mine = rows.filter((r) => r.quizId === q.id && !r.isSuperseded);
       assert.equal(q.stats.totalAttempts, mine.length, q.title);
-      assert.equal(q.stats.submittedCount, mine.filter((r) => r.status !== 'in_progress').length, q.title);
+      assert.equal(q.stats.submittedCount, mine.filter((r) => r.status !== 'in_progress' && r.status !== 'cancelled').length, q.title);
       assert.equal(q.stats.inProgressCount, mine.filter((r) => r.status === 'in_progress').length, q.title);
     }
 

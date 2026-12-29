@@ -40,6 +40,7 @@ export interface MarkingSchemeConfig {
 export interface QuizFeaturesConfig {
   mandatoryFullscreen: boolean;
   tabSwitchDetection: boolean;
+  cancelOnTabSwitch: boolean;
   fullscreenExitDetection: boolean;
   focusLossDetection: boolean;
   autoSubmitOnViolations: boolean;
@@ -205,6 +206,7 @@ export function createDefaultQuizConfig(overrides?: {
     features: {
       mandatoryFullscreen: true,
       tabSwitchDetection: true,
+      cancelOnTabSwitch: true,
       fullscreenExitDetection: true,
       focusLossDetection: true,
       autoSubmitOnViolations: true,
@@ -405,6 +407,10 @@ export function normalizeQuizConfig(
       tabSwitchDetection: bool(
         rawFeatures.tabSwitchDetection,
         fallback.features.tabSwitchDetection
+      ),
+      cancelOnTabSwitch: bool(
+        rawFeatures.cancelOnTabSwitch,
+        fallback.features.cancelOnTabSwitch ?? true
       ),
       fullscreenExitDetection: bool(
         rawFeatures.fullscreenExitDetection,

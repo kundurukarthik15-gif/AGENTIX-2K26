@@ -41,7 +41,7 @@ before(async () => {
           very_hard: { positive: 4, negative: 0 },
         },
       },
-      features: { shuffleQuestions: true, shuffleOptions: true, maxViolations: 5 },
+      features: { shuffleQuestions: true, shuffleOptions: true, maxViolations: 5, cancelOnTabSwitch: false },
       schedule: { startAtUtc: iso(-60_000), globalDeadlineUtc: iso(3_600_000) },
     },
   });

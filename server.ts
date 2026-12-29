@@ -648,7 +648,7 @@ async function buildLeaderboard(quizId: string) {
 
   for (const att of quizAttempts) {
     if (att.isSuperseded) continue;
-    if (att.status === 'in_progress') continue;
+    if (att.status === 'in_progress' || att.status === 'cancelled') continue;
     const student = participantsById.get(att.studentId);
     if (!student) continue;
     const prev = bestByStudent.get(att.studentId);
@@ -796,6 +796,7 @@ function serializeAttemptForStudent(attempt: StoredAttempt, quiz: StoredQuiz) {
     features: {
       mandatoryFullscreen: features.mandatoryFullscreen,
       tabSwitchDetection: features.tabSwitchDetection,
+      cancelOnTabSwitch: features.cancelOnTabSwitch !== false,
       fullscreenExitDetection: features.fullscreenExitDetection,
       focusLossDetection: features.focusLossDetection,
       autoSubmitOnViolations: features.autoSubmitOnViolations,
@@ -1897,12 +1898,16 @@ async function bootstrapServer() {
         }
       }
 
-      // Attempt is finalized (submitted / auto_submitted / flagged_submitted).
+      // Attempt is finalized (submitted / auto_submitted / flagged_submitted / cancelled).
       // Only an explicit, unused admin reattempt authorization permits starting a new attempt.
       if (!await database.hasUnusedRetakeAuthorization(studentId, quiz.id)) {
         res.status(409).json({
           error:
-            existingAttempt.status === 'flagged_submitted' ? TERMINATED_MSG : SINGLE_ATTEMPT_MSG,
+            existingAttempt.status === 'cancelled'
+              ? 'Attempt was cancelled. Administrator must reconduct before you can retake.'
+              : existingAttempt.status === 'flagged_submitted'
+                ? TERMINATED_MSG
+                : SINGLE_ATTEMPT_MSG,
           attemptStatus: existingAttempt.status,
           attempt: serializeAttemptForStudent(existingAttempt, quiz),
         });
@@ -1910,6 +1915,18 @@ async function bootstrapServer() {
       }
       consumingReattemptAuth = true;
       nextAttemptNumber = (existingAttempt.attemptNumber || 1) + 1;
+    } else {
+      // If a prior attempt was superseded (e.g. admin reconduct), continue incrementing attemptNumber.
+      const priorForQuiz = (await database.listAttemptsByQuiz(quiz.id)).filter(
+        (a) => a.studentId === studentId
+      );
+      if (priorForQuiz.length > 0) {
+        const maxNum = Math.max(...priorForQuiz.map((a) => a.attemptNumber || 1));
+        nextAttemptNumber = maxNum + 1;
+        if (await database.hasUnusedRetakeAuthorization(studentId, quiz.id)) {
+          consumingReattemptAuth = true;
+        }
+      }
     }
 
     // Block starting a second concurrent quiz under the same Participant ID
@@ -2039,14 +2056,16 @@ async function bootstrapServer() {
       await database.runTransaction(async () => {
         const raced = await database.getAttemptByStudentAndQuiz(studentId, quiz.id);
         if (consumingReattemptAuth) {
-          if (!raced || raced.status === 'in_progress') {
+          if (raced && raced.status === 'in_progress') {
             throw new Error('UNIQUE_ATTEMPT_EXISTS');
           }
           const consumed = await database.consumeRetakeAuthorization(studentId, quiz.id);
           if (!consumed) {
             throw new Error('UNIQUE_ATTEMPT_EXISTS');
           }
-          await database.supersedeAttempt(raced.id);
+          if (raced) {
+            await database.supersedeAttempt(raced.id);
+          }
           await database.insertAttempt(attempt);
           await database.insertAuditLog({
             action: 'REATTEMPT_STARTED',
@@ -2058,7 +2077,7 @@ async function bootstrapServer() {
             reason: `Started authorized reattempt #${nextAttemptNumber}`,
             metadata: {
               quizTitle: quiz.title,
-              previousAttemptId: raced.id,
+              previousAttemptId: raced?.id ?? null,
               attemptNumber: nextAttemptNumber,
             },
           });
@@ -2125,6 +2144,14 @@ async function bootstrapServer() {
       res.status(404).json({ error: 'Quiz not found.' });
       return;
     }
+    if (attempt.status === 'cancelled') {
+      res.status(409).json({
+        ok: false,
+        status: 'cancelled',
+        error: 'Attempt cancelled. Contact administrator to reconduct.',
+      });
+      return;
+    }
     if ((await finalizeIfExpired(attempt, quiz)) || attempt.status !== 'in_progress') {
       res.json({ ok: false, status: attempt.status, serverNow: new Date().toISOString() });
       return;
@@ -2169,6 +2196,13 @@ async function bootstrapServer() {
       res.status(409).json({
         error: 'Time expired and your examination was automatically submitted. Late responses are flagged for administrator review.',
         attempt: serializeAttemptForStudent(attempt, quiz),
+      });
+      return;
+    }
+    if (attempt.status === 'cancelled') {
+      res.status(409).json({
+        error: 'Attempt cancelled. Contact administrator to reconduct.',
+        status: 'cancelled',
       });
       return;
     }
@@ -2238,6 +2272,13 @@ async function bootstrapServer() {
       });
       return;
     }
+    if (attempt.status === 'cancelled') {
+      res.status(409).json({
+        error: 'Attempt cancelled. Contact administrator to reconduct.',
+        status: 'cancelled',
+      });
+      return;
+    }
     if (attempt.status !== 'in_progress') {
       res.status(409).json({ error: 'This attempt has already been submitted.' });
       return;
@@ -2278,6 +2319,18 @@ async function bootstrapServer() {
       });
       return;
     }
+    if (attempt.status === 'cancelled') {
+      res.json({
+        cancelled: true,
+        autoSubmitted: false,
+        status: 'cancelled',
+        violationCount: attempt.violations.length,
+        maxViolations: features.maxViolations,
+        message: 'Quiz cancelled due to tab switching. Only admin can reconduct.',
+        attempt: serializeAttemptForStudent(attempt, quiz),
+      });
+      return;
+    }
     if (attempt.status !== 'in_progress') {
       res.json({
         autoSubmitted: true,
@@ -2288,8 +2341,10 @@ async function bootstrapServer() {
       return;
     }
 
-    const rawType = cleanString(req.body?.type, 40) as ViolationType;
-    const type: ViolationType = VALID_VIOLATION_TYPES.has(rawType) ? rawType : 'TAB_SWITCH';
+    const rawType = cleanString(req.body?.type, 40).toUpperCase();
+    const mappedType =
+      rawType === 'VISIBILITY_HIDDEN' ? 'TAB_SWITCH' : (rawType as ViolationType);
+    const type: ViolationType = VALID_VIOLATION_TYPES.has(mappedType) ? mappedType : 'TAB_SWITCH';
 
     // Respect per-channel detection toggles
     if (
@@ -2330,6 +2385,38 @@ async function bootstrapServer() {
 
     attempt.violationCount = attempt.violations.length;
 
+    // Immediate server-authoritative cancellation on tab switch (default ON unless explicitly false)
+    const cancelOnTabSwitch = features.cancelOnTabSwitch !== false;
+    if (type === 'TAB_SWITCH' && cancelOnTabSwitch && attempt.status === 'in_progress') {
+      attempt.status = 'cancelled';
+      attempt.submissionReason = 'tab_switch_violation';
+      attempt.activeSessionHash = null;
+      attempt.submittedAt = null;
+      await database.updateAttempt(attempt);
+      invalidateCombinedLeaderboardCache();
+      const student = await database.getParticipantById(attempt.studentId);
+      await database.insertAuditLog({
+        action: 'ATTEMPT_CANCELLED_TAB_SWITCH',
+        actor: student?.specialId || attempt.studentId,
+        targetStudentId: attempt.studentId,
+        targetSpecialId: student?.specialId ?? null,
+        quizId: quiz.id,
+        attemptId: attempt.id,
+        reason: 'Attempt automatically cancelled due to tab switching.',
+        metadata: { violationCount: attempt.violationCount, detail },
+      });
+      res.json({
+        cancelled: true,
+        autoSubmitted: false,
+        status: 'cancelled',
+        violationCount: attempt.violationCount,
+        maxViolations: features.maxViolations,
+        message: 'Quiz cancelled due to tab switching. Only admin can reconduct.',
+        attempt: serializeAttemptForStudent(attempt, quiz),
+      });
+      return;
+    }
+
     const shouldAutoSubmit =
       features.autoSubmitOnViolations &&
       (features.maxViolations === 0
@@ -2362,6 +2449,13 @@ async function bootstrapServer() {
     const quiz = await database.getQuizById(attempt.quizId);
     if (!quiz) {
       res.status(404).json({ error: 'Quiz not found.' });
+      return;
+    }
+    if (attempt.status === 'cancelled') {
+      res.status(409).json({
+        error: 'Attempt cancelled. Contact administrator to reconduct.',
+        status: 'cancelled',
+      });
       return;
     }
     if (attempt.status === 'in_progress') {
@@ -3097,6 +3191,12 @@ async function bootstrapServer() {
     }
     const statusRaw = cleanString(req.body?.status, 16);
     const requestedStatus: QuizStatus = statusRaw === 'active' || statusRaw === 'closed' ? statusRaw : 'draft';
+    const roundIdRaw = cleanString(req.body?.roundId, 20);
+    if (roundIdRaw && roundIdRaw !== 'round_1' && roundIdRaw !== 'round_2') {
+      res.status(400).json({ error: 'roundId must be "round_1" or "round_2".' });
+      return;
+    }
+    const roundId = roundIdRaw || null;
     const id = makeId('quiz');
     const rawBankFile = cleanString(req.body?.questionBankFile, 84);
     let questionBankFile: string;
@@ -3187,6 +3287,7 @@ async function bootstrapServer() {
       globalDeadlineUtc: config.schedule.globalDeadlineUtc,
       configLocked: config.configLocked,
       bankVersion,
+      roundId,
       createdAt: nowIso,
       updatedAt: nowIso,
     };
@@ -3774,11 +3875,20 @@ async function bootstrapServer() {
     }
   });
 
-  app.get('/api/admin/students', requireAdmin, async (_req, res) => {
+  app.get('/api/admin/students', requireAdmin, async (req, res) => {
     await finalizeAllExpiredAttempts();
+    const search = cleanString(req.query.search, 80).toLowerCase();
     const participants = await database.listParticipants();
+    const filtered = search
+      ? participants.filter(
+          (s) =>
+            s.name.toLowerCase().includes(search) ||
+            s.specialId.toLowerCase().includes(search) ||
+            s.registrationNumber.toLowerCase().includes(search)
+        )
+      : participants;
     const context = await buildParticipantStatsContext();
-    const list = await Promise.all(participants.map((s) => serializeParticipant(s, true, context)));
+    const list = await Promise.all(filtered.map((s) => serializeParticipant(s, true, context)));
     res.json({
       students: list,
       counts: await database.countParticipants(),
@@ -3789,6 +3899,14 @@ async function bootstrapServer() {
     const specialId = cleanString(req.body?.specialId, 40).toUpperCase().replace(/\s+/g, '-');
     const receiptNumber = cleanString(req.body?.receiptNumber, 60).toUpperCase();
     const batchId = cleanString(req.body?.batchId, 20) || 'batch_1';
+    const name = cleanString(req.body?.name, 120);
+    const registrationNumber = cleanString(req.body?.registrationNumber, 60);
+    const branch = cleanString(req.body?.branch, 60);
+    const year = cleanString(req.body?.year, 20);
+    const classroom = cleanString(req.body?.classroom, 60);
+    const section = cleanString(req.body?.section, 60) || classroom || branch;
+    const rawPin = typeof req.body?.pin === 'string' ? req.body.pin.trim() : '';
+    const pinHash = rawPin ? hashPassword(rawPin) : null;
 
     if (!specialId || !/^[A-Z0-9_-]{3,40}$/.test(specialId)) {
       res.status(400).json({ error: 'Participant ID must be 3–40 letters, numbers, hyphens, or underscores.' });
@@ -3807,16 +3925,16 @@ async function bootstrapServer() {
     const participant: StoredParticipant = {
       id: makeId('stu'),
       specialId,
-      name: cleanString(req.body?.name, 120),
-      registrationNumber: '',
+      name,
+      registrationNumber,
       receiptNumber,
-      branch: '',
-      year: '',
-      classroom: '',
-      section: '',
+      branch,
+      year,
+      classroom,
+      section,
       batchId,
       active: true,
-      pinHash: null,
+      pinHash,
       createdAt: nowIso,
       updatedAt: nowIso,
     };
@@ -3863,11 +3981,31 @@ async function bootstrapServer() {
     if (req.body?.name !== undefined) {
       student.name = cleanString(req.body.name, 120);
     }
+    if (req.body?.registrationNumber !== undefined) {
+      student.registrationNumber = cleanString(req.body.registrationNumber, 60);
+    }
+    if (req.body?.branch !== undefined) {
+      student.branch = cleanString(req.body.branch, 60);
+    }
+    if (req.body?.year !== undefined) {
+      student.year = cleanString(req.body.year, 20);
+    }
+    if (req.body?.classroom !== undefined) {
+      student.classroom = cleanString(req.body.classroom, 60);
+    }
+    if (req.body?.section !== undefined) {
+      student.section = cleanString(req.body.section, 60);
+    }
     if (req.body?.receiptNumber !== undefined) {
       student.receiptNumber = cleanString(req.body.receiptNumber, 60).toUpperCase();
     }
     if (req.body?.batchId !== undefined) {
       student.batchId = cleanString(req.body.batchId, 20) || 'batch_1';
+    }
+    if (req.body?.clearPin === true) {
+      student.pinHash = null;
+    } else if (typeof req.body?.pin === 'string' && req.body.pin.trim()) {
+      student.pinHash = hashPassword(req.body.pin.trim());
     }
     if (req.body?.active !== undefined) {
       student.active = Boolean(req.body.active);
@@ -4006,6 +4144,13 @@ async function bootstrapServer() {
       res.status(404).json({ error: 'Quiz not found.' });
       return;
     }
+    if (attempt.status === 'cancelled') {
+      res.status(409).json({
+        error: 'Attempt is cancelled and must be reconducted instead of force-submitted.',
+        status: 'cancelled',
+      });
+      return;
+    }
     if (attempt.status === 'in_progress') {
       gradeAttempt(attempt, quiz, 'auto_submitted', 'admin_force_submit');
       await database.updateAttempt(attempt);
@@ -4046,6 +4191,65 @@ async function bootstrapServer() {
       reason: 'Administrator released attempt session lock.',
     });
     res.json({ ok: true });
+  });
+
+  app.post('/api/admin/attempts/:attemptId/reconduct', requireAdmin, async (req, res) => {
+    const attempt = await database.getAttemptById(req.params.attemptId);
+    if (!attempt) {
+      res.status(404).json({ error: 'Attempt not found.' });
+      return;
+    }
+    const canReconduct =
+      attempt.status === 'cancelled' ||
+      attempt.submissionReason === 'tab_switch_violation' ||
+      (attempt.status === 'flagged_submitted' && attempt.submissionReason === 'violation');
+    if (!canReconduct) {
+      res.status(409).json({
+        error: 'Only cancelled or violation-terminated attempts can be reconducted.',
+      });
+      return;
+    }
+    const quiz = await database.getQuizById(attempt.quizId);
+    if (!quiz) {
+      res.status(404).json({ error: 'Quiz not found.' });
+      return;
+    }
+    const student = await database.getParticipantById(attempt.studentId);
+    if (attempt.activeSessionHash) {
+      sessionCache.delete(attempt.activeSessionHash);
+    }
+    let nextAttemptNumber = (attempt.attemptNumber || 1) + 1;
+    await database.runTransaction(async () => {
+      await database.supersedeAttempt(attempt.id);
+      await database.grantRetakeAuthorization(attempt.studentId, quiz.id, {
+        authorizedBy: getAdminLoginId(),
+        reason: 'Reconducted cancelled attempt.',
+        previousAttemptId: attempt.id,
+      });
+      await database.insertAuditLog({
+        action: 'reconduct_attempt',
+        actor: getAdminLoginId(),
+        targetStudentId: attempt.studentId,
+        targetSpecialId: student?.specialId ?? null,
+        quizId: quiz.id,
+        attemptId: attempt.id,
+        reason: 'Administrator reconducted cancelled attempt; fresh paper authorized.',
+        metadata: {
+          quizTitle: quiz.title,
+          previousStatus: attempt.status,
+          previousReason: attempt.submissionReason,
+          nextAttemptNumber,
+        },
+      });
+    });
+    invalidateCombinedLeaderboardCache();
+    res.json({
+      reconducted: true,
+      attemptId: attempt.id,
+      studentId: attempt.studentId,
+      quizId: quiz.id,
+      nextAttemptNumber,
+    });
   });
 
   app.delete('/api/admin/attempts/:attemptId', requireAdmin, async (req, res) => {

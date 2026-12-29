@@ -51,10 +51,16 @@ export function ProctoredQuiz({
     count: number;
   } | null>(null);
   const [shortcutNotice, setShortcutNotice] = useState<string | null>(null);
+  const [cancelledMessage, setCancelledMessage] = useState<string | null>(
+    initialAttempt.status === 'cancelled'
+      ? 'Quiz cancelled due to tab switching. Contact administrator to reconduct.'
+      : null
+  );
 
   const features = {
     mandatoryFullscreen: attempt.features?.mandatoryFullscreen ?? true,
     tabSwitchDetection: attempt.features?.tabSwitchDetection ?? true,
+    cancelOnTabSwitch: attempt.features?.cancelOnTabSwitch ?? true,
     fullscreenExitDetection: attempt.features?.fullscreenExitDetection ?? true,
     focusLossDetection: attempt.features?.focusLossDetection ?? true,
     autoSubmitOnViolations: attempt.features?.autoSubmitOnViolations ?? true,
@@ -79,11 +85,59 @@ export function ProctoredQuiz({
     return Math.max(0, Math.ceil((expiresAtMsRef.current - nowServer) / 1000));
   });
 
-  const finishedRef = useRef(false);
+  const finishedRef = useRef(initialAttempt.status !== 'in_progress');
+  const cancelledRef = useRef(initialAttempt.status === 'cancelled');
   const reportingRef = useRef(false);
   const lastReportAtRef = useRef(0);
   const answersRef = useRef(answers);
   answersRef.current = answers;
+
+  const lockAsCancelled = useCallback((message?: string) => {
+    if (cancelledRef.current) return;
+    cancelledRef.current = true;
+    finishedRef.current = true;
+    setActiveWarning(null);
+    setConfirmOpen(false);
+    setCancelledMessage(
+      message || 'Quiz cancelled due to tab switching. Contact administrator to reconduct.'
+    );
+    void exitFullscreen();
+  }, []);
+
+  const cancelForTabSwitch = useCallback(
+    (detail: string) => {
+      if (cancelledRef.current || finishedRef.current) return;
+      lockAsCancelled(
+        'Quiz cancelled due to tab switching. Contact administrator to reconduct.'
+      );
+      // Use fetch with keepalive + CSRF header (never navigator.sendBeacon).
+      void fetch(`/api/student/attempts/${attempt.id}/violation`, {
+        method: 'POST',
+        keepalive: true,
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'AgentixQuiz',
+        },
+        body: JSON.stringify({ type: 'tab_switch', detail }),
+      })
+        .then(async (r) => {
+          const data = (await r.json().catch(() => null)) as {
+            cancelled?: boolean;
+            message?: string;
+            violationCount?: number;
+          } | null;
+          if (typeof data?.violationCount === 'number') {
+            setViolationCount(data.violationCount);
+          }
+          if (data?.message) setCancelledMessage(data.message);
+        })
+        .catch(() => {
+          // Overlay remains locked even if request is interrupted.
+        });
+    },
+    [attempt.id, lockAsCancelled]
+  );
 
   const finalizeExam = useCallback(
     async (completed: StudentAttemptPayload) => {
@@ -131,7 +185,7 @@ export function ProctoredQuiz({
 
   const triggerViolation = useCallback(
     async (type: ViolationType, detail: string) => {
-      if (finishedRef.current || reportingRef.current) return;
+      if (finishedRef.current || cancelledRef.current || reportingRef.current) return;
       const now = Date.now();
       if (now - lastReportAtRef.current < 1200) {
         return;
@@ -142,6 +196,10 @@ export function ProctoredQuiz({
         const res = await api.reportViolation(attempt.id, type, detail);
         if (typeof res.violationCount === 'number') {
           setViolationCount(res.violationCount);
+        }
+        if (res.cancelled || res.status === 'cancelled') {
+          lockAsCancelled(res.message);
+          return;
         }
         if (res.autoSubmitted && res.attempt) {
           await finalizeExam(res.attempt);
@@ -162,12 +220,13 @@ export function ProctoredQuiz({
         reportingRef.current = false;
       }
     },
-    [attempt.id, finalizeExam, violationCount]
+    [attempt.id, finalizeExam, lockAsCancelled, violationCount]
   );
 
   // Timer tick from server-calibrated clock
   useEffect(() => {
     const tick = () => {
+      if (finishedRef.current || cancelledRef.current) return;
       const nowServer = Date.now() + serverOffsetRef.current;
       const left = Math.max(0, Math.ceil((expiresAtMsRef.current - nowServer) / 1000));
       setRemainingSeconds(left);
@@ -183,8 +242,13 @@ export function ProctoredQuiz({
   // Configurable Anti-Tab-Switch, Focus Loss, Fullscreen Exit & Shortcut Lockdown
   useEffect(() => {
     const onVisibilityChange = () => {
-      if (features.tabSwitchDetection && document.hidden && !finishedRef.current) {
-        void triggerViolation('TAB_SWITCH', 'Switched away from the exam tab or minimized browser.');
+      const hidden = document.visibilityState === 'hidden' || document.hidden === true;
+      if (features.tabSwitchDetection && hidden && !finishedRef.current && !cancelledRef.current) {
+        if (features.cancelOnTabSwitch) {
+          cancelForTabSwitch('Switched away from the exam tab or minimized browser.');
+        } else {
+          void triggerViolation('TAB_SWITCH', 'Switched away from the exam tab or minimized browser.');
+        }
       }
     };
 
@@ -288,6 +352,8 @@ export function ProctoredQuiz({
     };
   }, [
     attempt.id,
+    cancelForTabSwitch,
+    features.cancelOnTabSwitch,
     features.copyPasteRestrictions,
     features.focusLossDetection,
     features.fullscreenExitDetection,
@@ -300,6 +366,7 @@ export function ProctoredQuiz({
   ]);
 
   const handleSelectOption = async (questionId: string, optionIdx: number) => {
+    if (finishedRef.current || cancelledRef.current) return;
     setAnswers((prev) => ({ ...prev, [questionId]: optionIdx }));
     setSaveError(null);
     try {
@@ -309,6 +376,10 @@ export function ProctoredQuiz({
       try {
         const refreshed = await api.getAttempt(attempt.id);
         setAttempt(refreshed.attempt);
+        if (refreshed.attempt.status === 'cancelled') {
+          lockAsCancelled();
+          return;
+        }
         if (refreshed.attempt.status !== 'in_progress') {
           await finalizeExam(refreshed.attempt);
           return;
@@ -321,7 +392,7 @@ export function ProctoredQuiz({
   };
 
   const handleClearResponse = async (questionId: string) => {
-    if (!features.clearResponse) return;
+    if (!features.clearResponse || finishedRef.current || cancelledRef.current) return;
     setAnswers((prev) => {
       const next = { ...prev };
       delete next[questionId];
@@ -724,8 +795,36 @@ export function ProctoredQuiz({
         </div>
       </div>
 
+      {/* Blocking Cancelled Overlay (non-dismissible; only admin can reconduct) */}
+      {cancelledMessage && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 backdrop-blur-md"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="cancelled-alert-title"
+        >
+          <div className="w-full max-w-md overflow-hidden rounded-2xl border border-red-500/70 bg-[#0C1324] shadow-2xl shadow-red-950/60">
+            <div className="h-[3px] bg-gradient-to-r from-red-600 via-rose-500 to-red-600" />
+            <div className="p-7 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-red-500/50 bg-critical-soft text-critical">
+                <ShieldAlert className="h-6 w-6" />
+              </div>
+              <h2 id="cancelled-alert-title" className="mt-4 font-display text-xl font-bold text-critical">
+                Quiz Cancelled
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                {cancelledMessage}
+              </p>
+              <p className="mt-4 rounded-lg border border-border-hairline bg-[#080F1E] px-3 py-2 font-mono text-xs text-ink-muted">
+                Attempt locked · Violations recorded: {violationCount}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Blocking Violation Warning Overlay */}
-      {activeWarning && (
+      {activeWarning && !cancelledMessage && (
         <div
           className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
           role="alertdialog"

@@ -208,6 +208,7 @@ export class SupabaseQuizDatabase {
       config_json: q.config, start_at_utc: q.startAtUtc ?? null,
       global_deadline_utc: q.globalDeadlineUtc ?? null,
       config_locked: q.configLocked ? 1 : 0, bank_version: q.bankVersion ?? null,
+      round_id: q.roundId ?? null,
       created_at: q.createdAt, updated_at: q.updatedAt,
     }), 'insertQuiz');
   }
@@ -224,6 +225,7 @@ export class SupabaseQuizDatabase {
       config_json: q.config, start_at_utc: q.startAtUtc ?? null,
       global_deadline_utc: q.globalDeadlineUtc ?? null,
       config_locked: q.configLocked ? 1 : 0, bank_version: q.bankVersion ?? null,
+      ...(q.roundId !== undefined ? { round_id: q.roundId } : {}),
       updated_at: q.updatedAt,
     }).eq('id', q.id), 'updateQuiz');
   }
@@ -575,7 +577,7 @@ export class SupabaseQuizDatabase {
         description: `Imported from ${payload.filename}`,
         allocated_round: payload.roundLabel ?? null, version,
         question_count: validated.length,
-        difficulty_stats: JSON.stringify(difficultyStats),
+        difficulty_stats: difficultyStats,
         created_at: now, updated_at: now,
       })
       .select()
@@ -781,15 +783,15 @@ export class SupabaseQuizDatabase {
   async getAttemptTotals(): Promise<{ submitted: number; inProgress: number; flagged: number; totalViolations: number }> {
     const { data, error } = await this.sb.from('quiz_attempts').select('status, violation_count');
     if (error || !data) return { submitted: 0, inProgress: 0, flagged: 0, totalViolations: 0 };
-    const submitted = data.filter((r) => r.status !== 'in_progress').length;
+    const submitted = data.filter((r) => r.status !== 'in_progress' && r.status !== 'cancelled').length;
     const inProgress = data.filter((r) => r.status === 'in_progress').length;
-    const flagged = data.filter((r) => r.status !== 'in_progress' && (r.status === 'flagged_submitted' || Number(r.violation_count) > 0)).length;
+    const flagged = data.filter((r) => r.status !== 'in_progress' && (r.status === 'flagged_submitted' || r.status === 'cancelled' || Number(r.violation_count) > 0)).length;
     const totalViolations = data.reduce((sum, r) => sum + Number(r.violation_count || 0), 0);
     return { submitted, inProgress, flagged, totalViolations };
   }
 
   async listRecentCompletedAttempts(limit: number): Promise<StoredAttempt[]> {
-    const { data, error } = await this.sb.from('quiz_attempts').select('*').neq('status', 'in_progress').order('submitted_at', { ascending: false, nullsFirst: true }).limit(Math.max(1, Math.floor(limit)));
+    const { data, error } = await this.sb.from('quiz_attempts').select('*').neq('status', 'in_progress').neq('status', 'cancelled').order('submitted_at', { ascending: false, nullsFirst: true }).limit(Math.max(1, Math.floor(limit)));
     if (error || !data) return [];
     return data.map((r) => this.mapAttempt(r));
   }
@@ -824,11 +826,11 @@ export class SupabaseQuizDatabase {
     }
     const map = new Map<string, { total: number; submitted: number; inProgress: number; flagged: number; unsynchronized: number; averageAccuracy: number }>();
     for (const [qid, rows] of grouped) {
-      const submitted = rows.filter((r) => r.status !== 'in_progress').length;
+      const submitted = rows.filter((r) => r.status !== 'in_progress' && r.status !== 'cancelled').length;
       const inProgress = rows.filter((r) => r.status === 'in_progress').length;
-      const flagged = rows.filter((r) => r.status === 'flagged_submitted' || Number(r.violation_count) > 0).length;
+      const flagged = rows.filter((r) => r.status === 'flagged_submitted' || r.status === 'cancelled' || Number(r.violation_count) > 0).length;
       const unsynchronized = rows.filter((r) => parseBool(r.has_unsynchronized)).length;
-      const submittedRows = rows.filter((r) => r.status !== 'in_progress');
+      const submittedRows = rows.filter((r) => r.status !== 'in_progress' && r.status !== 'cancelled');
       const avgAcc = submittedRows.length > 0 ? Math.round(submittedRows.reduce((s, r) => s + Number(r.accuracy || 0), 0) / submittedRows.length) : 0;
       map.set(qid, { total: rows.length, submitted, inProgress, flagged, unsynchronized, averageAccuracy: avgAcc });
     }
@@ -848,10 +850,10 @@ export class SupabaseQuizDatabase {
     }
     const map = new Map<string, { attemptsCount: number; submittedCount: number; hasActive: boolean; totalViolations: number; averageAccuracy: number | null }>();
     for (const [sid, rows] of grouped) {
-      const submittedCount = rows.filter((r) => r.status !== 'in_progress').length;
+      const submittedCount = rows.filter((r) => r.status !== 'in_progress' && r.status !== 'cancelled').length;
       const hasActive = rows.some((r) => r.status === 'in_progress');
       const totalViolations = rows.reduce((sum, r) => sum + Number(r.violation_count || 0), 0);
-      const submittedRows = rows.filter((r) => r.status !== 'in_progress');
+      const submittedRows = rows.filter((r) => r.status !== 'in_progress' && r.status !== 'cancelled');
       const avgAcc = submittedRows.length > 0 ? Math.round(submittedRows.reduce((s, r) => s + Number(r.accuracy || 0), 0) / submittedRows.length) : null;
       map.set(sid, { attemptsCount: rows.length, submittedCount, hasActive, totalViolations, averageAccuracy: submittedRows.length > 0 ? avgAcc : null });
     }
@@ -873,7 +875,7 @@ export class SupabaseQuizDatabase {
   }
 
   async getLeaderboardFingerprint(quizId: string): Promise<string> {
-    const { data: attempts } = await this.sb.from('quiz_attempts').select('submitted_at, score, violation_count, elapsed_seconds, is_superseded').eq('quiz_batch_id', quizId).neq('status', 'in_progress');
+    const { data: attempts } = await this.sb.from('quiz_attempts').select('submitted_at, score, violation_count, elapsed_seconds, is_superseded').eq('quiz_batch_id', quizId).neq('status', 'in_progress').neq('status', 'cancelled');
     const { data: participants } = await this.sb.from('participants').select('updated_at');
     const { data: quiz } = await this.sb.from('quiz_batches').select('updated_at').eq('id', quizId).maybeSingle();
     const aCount = attempts?.length ?? 0;
@@ -949,7 +951,7 @@ export class SupabaseQuizDatabase {
     if (bankVersion) config.bankVersion = bankVersion;
     if (typeof row.start_at_utc === 'string' && row.start_at_utc) config.schedule.startAtUtc = row.start_at_utc;
     if (typeof row.global_deadline_utc === 'string' && row.global_deadline_utc) config.schedule.globalDeadlineUtc = row.global_deadline_utc;
-    return { id, title: String(row.title), subject: String(row.subject), description: String(row.description || ''), status: (row.status as QuizStatus) || 'draft', durationMinutes: Number(row.duration_minutes || 15), maxViolations, shuffleQuestions: config.features.shuffleQuestions, shuffleOptions: config.features.shuffleOptions, showResultsAfterSubmit: config.features.displayMarksAfterSubmit, showLeaderboard: Number(row.show_leaderboard) === 1, allowRetake: Number(row.allow_retake) === 1, questionBankFile: safeFile, allocateCount, config, startAtUtc: config.schedule.startAtUtc, globalDeadlineUtc: config.schedule.globalDeadlineUtc, configLocked: config.configLocked, bankVersion: config.bankVersion, createdAt: String(row.created_at), updatedAt: String(row.updated_at) };
+    return { id, title: String(row.title), subject: String(row.subject), description: String(row.description || ''), status: (row.status as QuizStatus) || 'draft', durationMinutes: Number(row.duration_minutes || 15), maxViolations, shuffleQuestions: config.features.shuffleQuestions, shuffleOptions: config.features.shuffleOptions, showResultsAfterSubmit: config.features.displayMarksAfterSubmit, showLeaderboard: Number(row.show_leaderboard) === 1, allowRetake: Number(row.allow_retake) === 1, questionBankFile: safeFile, allocateCount, config, startAtUtc: config.schedule.startAtUtc, globalDeadlineUtc: config.schedule.globalDeadlineUtc, configLocked: config.configLocked, bankVersion: config.bankVersion, roundId: typeof row.round_id === 'string' && row.round_id ? row.round_id : null, createdAt: String(row.created_at), updatedAt: String(row.updated_at) };
   }
 
   private mapAttempt(row: Record<string, unknown>): StoredAttempt {
@@ -1363,30 +1365,28 @@ export class SupabaseQuizDatabase {
     correctCount: number; incorrectCount: number; unansweredCount: number;
     elapsedSeconds: number;
   }): Promise<void> {
+    const rowValues = {
+      attempt_id: payload.attemptId,
+      score: Number(payload.score ?? 0),
+      total_points: Number(payload.totalPoints ?? 0),
+      accuracy: Math.round(Number(payload.accuracy ?? 0)),
+      rank: Math.round(Number(payload.rank ?? 0)),
+      correct_count: Math.round(Number(payload.correctCount ?? 0)),
+      incorrect_count: Math.round(Number(payload.incorrectCount ?? 0)),
+      unanswered_count: Math.round(Number(payload.unansweredCount ?? 0)),
+      elapsed_seconds: Math.round(Number(payload.elapsedSeconds ?? 0)),
+      created_at: new Date().toISOString(),
+    };
     const existing = await this.sb.from('round2_leaderboard').select('id').eq('round_id', payload.roundId).eq('student_id', payload.studentId).maybeSingle();
     if (existing.data) {
-      assertOk(await this.sb.from('round2_leaderboard').update({
-        attempt_id: payload.attemptId, score: payload.score, total_points: payload.totalPoints,
-        accuracy: payload.accuracy, rank: payload.rank, correct_count: payload.correctCount,
-        incorrect_count: payload.incorrectCount, unanswered_count: payload.unansweredCount,
-        elapsed_seconds: payload.elapsedSeconds, created_at: new Date().toISOString(),
-      }).eq('id', existing.data.id), 'saveRound2Leaderboard.update');
+      assertOk(await this.sb.from('round2_leaderboard').update(rowValues).eq('id', existing.data.id), 'saveRound2Leaderboard.update');
       return;
     }
     assertOk(await this.sb.from('round2_leaderboard').insert({
       id: makeId('r2lb'),
       round_id: payload.roundId,
       student_id: payload.studentId,
-      attempt_id: payload.attemptId,
-      score: payload.score,
-      total_points: payload.totalPoints,
-      accuracy: payload.accuracy,
-      rank: payload.rank,
-      correct_count: payload.correctCount,
-      incorrect_count: payload.incorrectCount,
-      unanswered_count: payload.unansweredCount,
-      elapsed_seconds: payload.elapsedSeconds,
-      created_at: new Date().toISOString(),
+      ...rowValues,
     }), 'saveRound2Leaderboard.insert');
   }
 

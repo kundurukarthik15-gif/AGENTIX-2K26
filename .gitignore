@@ -6,12 +6,22 @@ coverage/
 *.log
 
 # Secrets
+.env
+.env.local
+.env.*.local
 .env*
 !.env.example
 
 # Runtime state: database, question banks created in the app, backups. Never commit participant data.
+data/
 data/*
 !data/.gitkeep
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.aistudio/
+proctordesk.zip
+_patch.py
 server/question-banks/*.json
 # ...except the shipped championship bank (generated from content/questions by `npm run bank`)
 !server/question-banks/agentix_ai_bank.json

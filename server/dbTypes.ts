@@ -6,7 +6,8 @@ export type AttemptStatus =
   | 'in_progress'
   | 'submitted'
   | 'auto_submitted'
-  | 'flagged_submitted';
+  | 'flagged_submitted'
+  | 'cancelled';
 export type ViolationType =
   | 'TAB_SWITCH'
   | 'WINDOW_BLUR'
@@ -44,6 +45,7 @@ export interface StoredQuiz {
   globalDeadlineUtc: string | null;
   configLocked: boolean;
   bankVersion: string | null;
+  roundId?: string | null;
   createdAt: string;
   updatedAt: string;
 }

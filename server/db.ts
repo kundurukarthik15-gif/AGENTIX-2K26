@@ -25,7 +25,8 @@ export type AttemptStatus =
   | 'in_progress'
   | 'submitted'
   | 'auto_submitted'
-  | 'flagged_submitted';
+  | 'flagged_submitted'
+  | 'cancelled';
 export type ViolationType =
   | 'TAB_SWITCH'
   | 'WINDOW_BLUR'
@@ -63,6 +64,7 @@ export interface StoredQuiz {
   globalDeadlineUtc: string | null;
   configLocked: boolean;
   bankVersion: string | null;
+  roundId?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -1127,7 +1129,7 @@ export class QuizDatabase {
     }
     const quizIds = quizRows.map((r) => String(r.id));
     const placeholders = quizIds.map(() => '?').join(',');
-    const attemptRows = this.db.prepare(`SELECT a.*, p.special_id, p.name, p.batch_id FROM attempts a JOIN participants p ON a.student_id = p.id WHERE a.quiz_id IN (${placeholders}) AND a.status != 'in_progress' AND a.is_superseded = 0 ORDER BY a.score DESC, a.elapsed_seconds ASC`).all(...quizIds) as Array<Record<string, unknown>>;
+    const attemptRows = this.db.prepare(`SELECT a.*, p.special_id, p.name, p.batch_id FROM attempts a JOIN participants p ON a.student_id = p.id WHERE a.quiz_id IN (${placeholders}) AND a.status != 'in_progress' AND a.status != 'cancelled' AND a.is_superseded = 0 ORDER BY a.score DESC, a.elapsed_seconds ASC`).all(...quizIds) as Array<Record<string, unknown>>;
     const totalParticipants = attemptRows.length;
     const qualified = attemptRows.filter((r) => Number(r.score) > 0);
     const totalQualified = Math.min(totalParticipants, 50);
@@ -1273,7 +1275,7 @@ export class QuizDatabase {
     const row = this.db
       .prepare(
         `SELECT 1 AS found FROM attempts
-         WHERE student_id = ? AND quiz_id = ? AND status != 'in_progress' AND is_superseded = 0
+         WHERE student_id = ? AND quiz_id = ? AND status != 'in_progress' AND status != 'cancelled' AND is_superseded = 0
          LIMIT 1`
       )
       .get(studentId, quizId) as { found: number } | undefined;
@@ -1775,9 +1777,9 @@ export class QuizDatabase {
     const row = this.db
       .prepare(
         `SELECT
-           COUNT(*) FILTER (WHERE status != 'in_progress') AS submitted,
+           COUNT(*) FILTER (WHERE status != 'in_progress' AND status != 'cancelled') AS submitted,
            COUNT(*) FILTER (WHERE status = 'in_progress') AS in_progress,
-           COUNT(*) FILTER (WHERE status != 'in_progress' AND (status = 'flagged_submitted' OR violation_count > 0)) AS flagged,
+           COUNT(*) FILTER (WHERE status != 'in_progress' AND (status IN ('flagged_submitted', 'cancelled') OR violation_count > 0)) AS flagged,
            COALESCE(SUM(violation_count), 0) AS total_violations
          FROM attempts`
       )
@@ -1793,7 +1795,7 @@ export class QuizDatabase {
   listRecentCompletedAttempts(limit: number): StoredAttempt[] {
     const rows = this.db
       .prepare(
-        `SELECT * FROM attempts WHERE status != 'in_progress'
+        `SELECT * FROM attempts WHERE status != 'in_progress' AND status != 'cancelled'
          ORDER BY COALESCE(submitted_at, '') DESC LIMIT ?`
       )
       .all(Math.max(1, Math.floor(limit))) as Array<Record<string, unknown>>;
@@ -1841,11 +1843,11 @@ export class QuizDatabase {
       .prepare(
         `SELECT quiz_id,
            COUNT(*) AS total,
-           COUNT(*) FILTER (WHERE status != 'in_progress') AS submitted,
+           COUNT(*) FILTER (WHERE status != 'in_progress' AND status != 'cancelled') AS submitted,
            COUNT(*) FILTER (WHERE status = 'in_progress') AS in_progress,
-           COUNT(*) FILTER (WHERE status = 'flagged_submitted' OR violation_count > 0) AS flagged,
+           COUNT(*) FILTER (WHERE status IN ('flagged_submitted', 'cancelled') OR violation_count > 0) AS flagged,
            COUNT(*) FILTER (WHERE has_unsynchronized = 1) AS unsynchronized,
-           AVG(accuracy) FILTER (WHERE status != 'in_progress') AS avg_accuracy
+           AVG(accuracy) FILTER (WHERE status != 'in_progress' AND status != 'cancelled') AS avg_accuracy
          FROM attempts WHERE is_superseded = 0 GROUP BY quiz_id`
       )
       .all() as Array<Record<string, number | string | null>>;
@@ -1872,10 +1874,10 @@ export class QuizDatabase {
       .prepare(
         `SELECT student_id,
            COUNT(*) AS attempts_count,
-           COUNT(*) FILTER (WHERE status != 'in_progress') AS submitted_count,
+           COUNT(*) FILTER (WHERE status != 'in_progress' AND status != 'cancelled') AS submitted_count,
            COUNT(*) FILTER (WHERE status = 'in_progress') AS active_count,
            COALESCE(SUM(violation_count), 0) AS total_violations,
-           AVG(accuracy) FILTER (WHERE status != 'in_progress') AS avg_accuracy
+           AVG(accuracy) FILTER (WHERE status != 'in_progress' AND status != 'cancelled') AS avg_accuracy
          FROM attempts WHERE is_superseded = 0 ${studentId ? 'AND student_id = ?' : ''}
          GROUP BY student_id`
       )
@@ -1925,7 +1927,7 @@ export class QuizDatabase {
         `SELECT COUNT(*) AS c, COALESCE(MAX(submitted_at), '') AS m, COALESCE(SUM(score), 0) AS s,
                 COALESCE(SUM(violation_count), 0) AS v, COALESCE(SUM(is_superseded), 0) AS sup,
                 COALESCE(SUM(elapsed_seconds), 0) AS t
-         FROM attempts WHERE quiz_id = ? AND status != 'in_progress'`
+         FROM attempts WHERE quiz_id = ? AND status != 'in_progress' AND status != 'cancelled'`
       )
       .get(quizId) as Record<string, number | string>;
     const p = this.db
