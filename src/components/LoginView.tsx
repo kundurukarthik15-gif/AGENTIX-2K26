@@ -3,7 +3,8 @@ import { ArrowRight, KeyRound, Lock, ReceiptText } from 'lucide-react';
 import { EVENT_INFO } from '../config/event';
 import { ApiError, api } from '../lib/api';
 import type { StudentProfile } from '../types';
-import { SKILLFORGE_LOGO_PATH, VIGNAN_LOGO_PATH } from './BrandLogo';
+import { SKILLFORGE_LOGO_PATH, SKILLFORGE_URL, VIGNAN_LOGO_PATH } from './BrandLogo';
+import { ExternalLink } from 'lucide-react';
 import { SiteFooter } from './SiteFooter';
 
 interface LoginViewProps {
@@ -170,17 +171,31 @@ export function LoginView({ onStudentLogin, onAdminLogin }: LoginViewProps) {
           </div>
 
           {/* Upper-right: SkillForge logo + centered label */}
-          <div className="order-2 md:order-3 flex flex-col items-center justify-self-end select-none">
+          <a
+            href={SKILLFORGE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit SkillForge"
+            className="group relative order-2 md:order-3 flex flex-col items-center justify-self-end select-none cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/70"
+          >
             <img
               src={SKILLFORGE_LOGO_PATH}
               alt="SkillForge"
               referrerPolicy="no-referrer"
-              className="h-12 sm:h-14 md:h-16 lg:h-[76px] w-auto object-contain block"
+              className="h-12 sm:h-14 md:h-16 lg:h-[76px] w-auto object-contain block transition-transform duration-200 group-hover:scale-105"
             />
             <span className="mt-1.5 font-display text-[11px] sm:text-xs lg:text-[13px] font-extrabold tracking-[0.06em] text-ink text-center whitespace-nowrap">
               SkillForge
             </span>
-          </div>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-full right-0 mt-2 z-50 flex items-center gap-2 rounded-xl border border-cyan/40 bg-[#0B1120]/95 px-2.5 py-1.5 shadow-lg shadow-black/50 backdrop-blur-md opacity-0 scale-95 origin-top-right transition-all duration-200 group-hover:opacity-100 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:scale-100 whitespace-nowrap"
+            >
+              <img src={SKILLFORGE_LOGO_PATH} alt="" className="h-5 w-5 rounded-md object-contain shrink-0" />
+              <span className="font-display text-xs font-bold tracking-tight text-ink">SkillForge</span>
+              <ExternalLink className="h-3 w-3 text-cyan shrink-0" />
+            </span>
+          </a>
 
           {/* Center column starting from the top of the screen between both logos */}
           <div className="order-3 md:order-2 col-span-2 md:col-span-1 flex flex-col items-center text-center md:pt-1">

@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { ExternalLink } from 'lucide-react';
 
 export const VIGNAN_LOGO_PATH = '/assets/aistudio/image_5b8fca9d.png';
 export const SKILLFORGE_LOGO_PATH = '/assets/aistudio/image_3352a559.png';
+export const SKILLFORGE_URL = 'https://www.skillforge.net.in/';
 
 interface VignanLogoProps {
   size?: 'xs' | 'sm' | 'md' | 'lg';
@@ -42,12 +44,14 @@ interface SkillForgeLogoProps {
   size?: 'xs' | 'sm' | 'md' | 'lg';
   showClubTag?: boolean;
   iconOnly?: boolean;
+  tooltipPosition?: 'top' | 'bottom';
 }
 
 export function SkillForgeLogo({
   size = 'md',
   showClubTag = true,
   iconOnly = false,
+  tooltipPosition = 'bottom',
 }: SkillForgeLogoProps) {
   const [failed, setFailed] = useState(false);
 
@@ -60,22 +64,56 @@ export function SkillForgeLogo({
           ? 'h-14 w-14 sm:h-16 sm:w-16 md:h-[72px] md:w-[72px] lg:h-[80px] lg:w-[80px]'
           : 'h-9 w-9 sm:h-10 sm:w-10';
 
+  const tooltipPlacement =
+    tooltipPosition === 'top'
+      ? 'bottom-full mb-2 right-0 origin-bottom-right'
+      : 'top-full mt-2 right-0 origin-top-right';
+
+  const previewBadge = (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute ${tooltipPlacement} z-50 flex items-center gap-2 rounded-xl border border-cyan/40 bg-[#0B1120]/95 px-2.5 py-1.5 shadow-lg shadow-black/50 backdrop-blur-md opacity-0 scale-95 transition-all duration-200 group-hover:opacity-100 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:scale-100 whitespace-nowrap`}
+    >
+      {!failed ? (
+        <img
+          src={SKILLFORGE_LOGO_PATH}
+          alt=""
+          className="h-5 w-5 rounded-md object-contain shrink-0"
+        />
+      ) : (
+        <span className="font-mono text-[10px] font-bold text-cyan">SF</span>
+      )}
+      <span className="font-display text-xs font-bold tracking-tight text-ink">
+        SkillForge
+      </span>
+      <ExternalLink className="h-3 w-3 text-cyan shrink-0" />
+    </span>
+  );
+
   if (iconOnly) {
-    if (failed) {
-      return (
-        <span className="font-mono text-sm font-bold text-cyan whitespace-nowrap shrink-0">
-          SF
-        </span>
-      );
-    }
     return (
-      <img
-        src={SKILLFORGE_LOGO_PATH}
-        alt="SkillForge Club Logo"
-        referrerPolicy="no-referrer"
-        onError={() => setFailed(true)}
-        className={`${imgSize} w-auto object-contain block shrink-0 select-none`}
-      />
+      <a
+        href={SKILLFORGE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit SkillForge"
+        className="group relative inline-flex items-center rounded-lg shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/70"
+      >
+        {failed ? (
+          <span className="font-mono text-sm font-bold text-cyan whitespace-nowrap shrink-0 transition-transform duration-200 group-hover:scale-105">
+            SF
+          </span>
+        ) : (
+          <img
+            src={SKILLFORGE_LOGO_PATH}
+            alt="SkillForge Club Logo"
+            referrerPolicy="no-referrer"
+            onError={() => setFailed(true)}
+            className={`${imgSize} w-auto object-contain block shrink-0 select-none transition-transform duration-200 group-hover:scale-105`}
+          />
+        )}
+        {previewBadge}
+      </a>
     );
   }
 
@@ -89,14 +127,20 @@ export function SkillForgeLogo({
           : 'text-[15px] sm:text-base';
 
   return (
-    <div className="inline-flex items-center gap-2.5 shrink-0">
+    <a
+      href={SKILLFORGE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Visit SkillForge"
+      className="group relative inline-flex items-center gap-2.5 rounded-lg shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/70"
+    >
       {!failed ? (
         <img
           src={SKILLFORGE_LOGO_PATH}
           alt="SkillForge Club Logo"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
-          className={`${imgSize} w-auto object-contain shrink-0 block select-none`}
+          className={`${imgSize} w-auto object-contain shrink-0 block select-none transition-transform duration-200 group-hover:scale-105`}
         />
       ) : (
         <div
@@ -117,7 +161,8 @@ export function SkillForgeLogo({
           </p>
         )}
       </div>
-    </div>
+      {previewBadge}
+    </a>
   );
 }
 

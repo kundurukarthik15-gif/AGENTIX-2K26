@@ -45,7 +45,7 @@ export function SiteFooter() {
 
           {/* Right: SkillForge Club promotional branding only */}
           <div className="md:col-span-3 flex md:justify-end">
-            <SkillForgeLogo size="xs" />
+            <SkillForgeLogo size="xs" tooltipPosition="top" />
           </div>
         </div>
       </div>

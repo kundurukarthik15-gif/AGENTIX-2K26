@@ -3,6 +3,7 @@ import { AdminDashboard, type AdminSection } from './components/admin/AdminDashb
 import { AdminLoginView } from './components/admin/AdminLoginView';
 import { LoginView } from './components/LoginView';
 import { ProctoredQuiz } from './components/ProctoredQuiz';
+import { SkillForgeBadge } from './components/SkillForgeBadge';
 import { StudentPortal } from './components/StudentPortal';
 import { SubmissionConfirmationView } from './components/SubmissionConfirmationView';
 import { ApiError, api } from './lib/api';
@@ -147,105 +148,116 @@ export default function App() {
     navigate('/admin/login', true);
   }, [navigate]);
 
-  // Brief server-verification loading state (never flashes protected admin UI)
-  if (auth.status === 'checking') {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-arena-canvas text-ink-secondary">
-        <p className="font-mono text-xs tracking-[0.2em] text-cyan">VERIFYING SESSION...</p>
-      </div>
-    );
-  }
+  const isTakingQuiz = auth.status === 'student' && examState.kind === 'taking_quiz';
 
-  // Dedicated Administrator Login Route: /admin/login
-  if (isAdminLoginPath(pathname)) {
-    if (auth.status === 'admin') {
-      return null;
-    }
-    return (
-      <AdminLoginView
-        accessNotice={adminNotice}
-        onSuccess={(envManaged) => {
-          setAdminNotice(null);
-          setAuth({ status: 'admin', envManaged });
-          navigate('/admin/overview', true);
-        }}
-      />
-    );
-  }
-
-  // Protected Administrator Routes: /admin and /admin/*
-  if (isAdminPath(pathname)) {
-    if (auth.status !== 'admin') {
-      return null;
-    }
-    const activeSection = parseAdminSection(pathname);
-    return (
-      <AdminDashboard
-        envManaged={auth.envManaged}
-        activeSection={activeSection}
-        onSectionChange={(sec) => navigate(`/admin/${sec}`)}
-        onUnauthorized={handleAdminUnauthorized}
-        onLogout={() => void handleLogout()}
-      />
-    );
-  }
-
-  // Participant Portal (/, or any non-admin path)
-  if (auth.status === 'student') {
-    if (examState.kind === 'taking_quiz') {
+  const renderView = () => {
+    // Brief server-verification loading state (never flashes protected admin UI)
+    if (auth.status === 'checking') {
       return (
-        <ProctoredQuiz
-          initialAttempt={examState.attempt}
-          initialFullscreenRestricted={examState.fullscreenRestricted}
-          studentName={auth.student.name}
-          studentSpecialId={auth.student.specialId}
-          onComplete={(completedAttempt) =>
-            setExamState({ kind: 'submitted', attempt: completedAttempt })
-          }
+        <div className="min-h-screen flex items-center justify-center bg-arena-canvas text-ink-secondary">
+          <p className="font-mono text-xs tracking-[0.2em] text-cyan">VERIFYING SESSION...</p>
+        </div>
+      );
+    }
+
+    // Dedicated Administrator Login Route: /admin/login
+    if (isAdminLoginPath(pathname)) {
+      if (auth.status === 'admin') {
+        return null;
+      }
+      return (
+        <AdminLoginView
+          accessNotice={adminNotice}
+          onSuccess={(envManaged) => {
+            setAdminNotice(null);
+            setAuth({ status: 'admin', envManaged });
+            navigate('/admin/overview', true);
+          }}
         />
       );
     }
 
-    if (examState.kind === 'submitted') {
+    // Protected Administrator Routes: /admin and /admin/*
+    if (isAdminPath(pathname)) {
+      if (auth.status !== 'admin') {
+        return null;
+      }
+      const activeSection = parseAdminSection(pathname);
       return (
-        <SubmissionConfirmationView
-          student={auth.student}
-          attempt={examState.attempt}
-          onBackToPortal={() => setExamState({ kind: 'portal' })}
+        <AdminDashboard
+          envManaged={auth.envManaged}
+          activeSection={activeSection}
+          onSectionChange={(sec) => navigate(`/admin/${sec}`)}
+          onUnauthorized={handleAdminUnauthorized}
           onLogout={() => void handleLogout()}
         />
       );
     }
 
+    // Participant Portal (/, or any non-admin path)
+    if (auth.status === 'student') {
+      if (examState.kind === 'taking_quiz') {
+        return (
+          <ProctoredQuiz
+            initialAttempt={examState.attempt}
+            initialFullscreenRestricted={examState.fullscreenRestricted}
+            studentName={auth.student.name}
+            studentSpecialId={auth.student.specialId}
+            onComplete={(completedAttempt) =>
+              setExamState({ kind: 'submitted', attempt: completedAttempt })
+            }
+          />
+        );
+      }
+
+      if (examState.kind === 'submitted') {
+        return (
+          <SubmissionConfirmationView
+            student={auth.student}
+            attempt={examState.attempt}
+            onBackToPortal={() => setExamState({ kind: 'portal' })}
+            onLogout={() => void handleLogout()}
+          />
+        );
+      }
+
+      return (
+        <StudentPortal
+          student={auth.student}
+          onStartAttempt={(attempt, fullscreenRestricted) =>
+            setExamState({
+              kind: 'taking_quiz',
+              attempt,
+              fullscreenRestricted,
+            })
+          }
+          onLogout={() => void handleLogout()}
+        />
+      );
+    }
+
+    // Default: Unified sign-in (candidates enter exam portal; verified admin credentials route to /admin/overview)
     return (
-      <StudentPortal
-        student={auth.student}
-        onStartAttempt={(attempt, fullscreenRestricted) =>
-          setExamState({
-            kind: 'taking_quiz',
-            attempt,
-            fullscreenRestricted,
-          })
-        }
-        onLogout={() => void handleLogout()}
+      <LoginView
+        onStudentLogin={(student) => {
+          setAuth({ status: 'student', student });
+          setExamState({ kind: 'portal' });
+          navigate('/', true);
+        }}
+        onAdminLogin={(envManaged) => {
+          setAdminNotice(null);
+          setAuth({ status: 'admin', envManaged });
+          setExamState({ kind: 'portal' });
+          navigate('/admin/overview', true);
+        }}
       />
     );
-  }
+  };
 
-  // Default: Unified sign-in (candidates enter exam portal; verified admin credentials route to /admin/overview)
   return (
-    <LoginView
-      onStudentLogin={(student) => {
-        setAuth({ status: 'student', student });
-        setExamState({ kind: 'portal' });
-        navigate('/', true);
-      }}
-      onAdminLogin={(envManaged) => {
-        setAdminNotice(null);
-        setAuth({ status: 'admin', envManaged });
-        setExamState({ kind: 'portal' });
-        navigate('/admin/overview', true);
-      }}
-    />
+    <>
+      {renderView()}
+      <SkillForgeBadge hidden={isTakingQuiz} />
+    </>
   );
 }
